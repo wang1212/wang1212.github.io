@@ -12,7 +12,7 @@ const config = {
 
   title: "不如怀念",
   tagline: "记录 分享 交流 思考",
-  url: "https://wang1212.github.io",
+  url: "https://wang1212.dev",
   baseUrl: "/",
   favicon: "img/favicon.ico",
 
@@ -122,7 +122,7 @@ const config = {
           // { to: '/record', label: '记录', position: 'left' },
           { to: "/timeline", label: "历程", position: "left" },
           {
-            href: "https://wang1212.github.io/awesome-favorites-list",
+            href: "https://wang1212.dev/awesome-favorites-list",
             label: "精选资源",
             position: "right",
           },
@@ -160,15 +160,15 @@ const config = {
             items: [
               {
                 label: "Awesome Favorites List",
-                href: "https://wang1212.github.io/awesome-favorites-list",
+                href: "https://wang1212.dev/awesome-favorites-list",
               },
               {
                 label: "The Book Of Ruby (ZH)",
-                href: "https://wang1212.github.io/the-book-of-ruby",
+                href: "https://wang1212.dev/the-book-of-ruby",
               },
               {
                 label: "Apache ECharts APIs Guide",
-                href: "https://wang1212.github.io/echarts-api-docs",
+                href: "https://wang1212.dev/echarts-api-docs",
               },
             ],
           },
