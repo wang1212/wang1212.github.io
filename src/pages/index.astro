@@ -5,16 +5,12 @@ import PostList from '../components/PostList.astro';
 import SocialIcon from '../components/SocialIcon.astro';
 import { author } from '../data/author';
 import { projects } from '../data/projects';
-import { formatDate, getPosts } from '../lib/posts';
+import { getPosts } from '../lib/posts';
 
 const posts = await getPosts();
 const latestPosts = [...posts]
   .sort((a, b) => b.update.getTime() - a.update.getTime())
   .slice(0, 8);
-const latestUpdate = posts.reduce(
-  (latest, post) => (post.update > latest ? post.update : latest),
-  new Date(0)
-);
 ---
 
 <StarlightPage
@@ -62,16 +58,6 @@ const latestUpdate = posts.reduce(
         <a class="home-action" href="/blog/tags/">标签</a>
         <a class="home-action" href="/timeline/">历程</a>
       </div>
-      <dl class="home-stats">
-        <div>
-          <dt>文章</dt>
-          <dd>{posts.length}</dd>
-        </div>
-        <div>
-          <dt>最近更新</dt>
-          <dd>{formatDate(latestUpdate)}</dd>
-        </div>
-      </dl>
     </section>
     <section class="home-projects" aria-labelledby="home-projects-title">
       <div class="home-section-head">
@@ -101,7 +87,10 @@ const latestUpdate = posts.reduce(
     <section class="home-latest" aria-labelledby="home-latest-title">
       <div class="home-section-head">
         <h2 id="home-latest-title">最新文章</h2>
-        <a href="/archive/">全部文章 <ArrowIcon /></a>
+        <div class="home-section-meta">
+          <span>{posts.length} 篇</span>
+          <a href="/archive/">全部文章 <ArrowIcon /></a>
+        </div>
       </div>
       <PostList posts={latestPosts} />
     </section>
