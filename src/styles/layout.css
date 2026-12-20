@@ -52,6 +52,16 @@
   padding-top: var(--layout-nav-clearance);
 }
 
+.site-shell:has(.home-page) .site-main {
+  padding-top: 0;
+}
+
+.site-shell:has(.home-page) .header-pill:not(.is-scrolled) {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
 html:has(.site-shell.has-article-toc) {
   scroll-padding-top: calc(1.5rem + var(--layout-nav-clearance));
 }

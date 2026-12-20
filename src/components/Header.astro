@@ -73,9 +73,13 @@ const isCurrent = (href: string) => pathname === href;
   const headerPill = document.querySelector<HTMLElement>('.header-pill');
 
   if (headerPill) {
+    const homeHero = document.querySelector<HTMLElement>('.home-hero');
     let ticking = false;
     const syncScrolled = () => {
-      headerPill.classList.toggle('is-scrolled', window.scrollY > 8);
+      const show = homeHero
+        ? homeHero.getBoundingClientRect().bottom <= 96
+        : window.scrollY > 8;
+      headerPill.classList.toggle('is-scrolled', show);
       ticking = false;
     };
 
@@ -89,6 +93,7 @@ const isCurrent = (href: string) => pathname === href;
       },
       { passive: true }
     );
+    window.addEventListener('resize', syncScrolled, { passive: true });
   }
 
   if (dialog && toggle) {
@@ -142,6 +147,8 @@ const isCurrent = (href: string) => pathname === href;
     box-sizing: border-box;
     pointer-events: auto;
     transition:
+      opacity 0.2s ease,
+      visibility 0.2s ease,
       background-color 0.2s ease,
       border-color 0.2s ease,
       box-shadow 0.2s ease;
