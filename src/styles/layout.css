@@ -3,6 +3,10 @@
 /* ========== 布局变量 ========== */
 
 :root {
+  --layout-nav-top: 0.5rem;
+  --layout-nav-height: 3rem;
+  --layout-nav-gap: 0.5rem;
+  --layout-nav-clearance: calc(var(--layout-nav-top) + var(--layout-nav-height) + var(--layout-nav-gap));
   --layout-article-width: 50rem;
   --layout-article-pad-x: 1rem;
   --layout-article-gap: 1.5rem;
@@ -29,21 +33,18 @@
 .site-header {
   z-index: var(--sl-z-index-navbar);
   position: fixed;
-  inset-inline-start: 0;
+  inset-inline: 0;
   inset-block-start: 0;
-  width: 100%;
-  height: var(--sl-nav-height);
-  border-bottom: 1px solid var(--sl-color-hairline-shade);
-  padding: var(--sl-nav-pad-y) var(--sl-nav-pad-x);
-  background-color: var(--sl-color-bg-nav);
+  padding: var(--layout-nav-top) var(--sl-nav-pad-x) 0;
   box-sizing: border-box;
+  pointer-events: none;
 }
 
 .site-main {
   flex: 1 0 auto;
   display: flex;
   flex-direction: column;
-  padding-top: var(--sl-nav-height);
+  padding-top: var(--layout-nav-clearance);
 }
 
 .site-shell.has-article-toc {
@@ -51,26 +52,20 @@
 }
 
 .site-shell.has-article-toc .site-main {
-  padding-top: calc(var(--sl-nav-height) + var(--layout-mobile-toc-height));
+  padding-top: calc(var(--layout-nav-clearance) + var(--layout-mobile-toc-height));
 }
 
 html:has(.site-shell.has-article-toc) {
-  scroll-padding-top: calc(1.5rem + var(--sl-nav-height) + var(--layout-mobile-toc-height));
+  scroll-padding-top: calc(1.5rem + var(--layout-nav-clearance) + var(--layout-mobile-toc-height));
 }
 
 @media (min-width: 90rem) {
   .site-shell.has-article-toc .site-main {
-    padding-top: var(--sl-nav-height);
+    padding-top: var(--layout-nav-clearance);
   }
 
   html:has(.site-shell.has-article-toc) {
-    scroll-padding-top: calc(1.5rem + var(--sl-nav-height));
-  }
-}
-
-@media (max-width: 49.999rem) {
-  .site-header {
-    padding-block: 0.3125rem;
+    scroll-padding-top: calc(1.5rem + var(--layout-nav-clearance));
   }
 }
 
@@ -97,6 +92,8 @@ html:has(.site-shell.has-article-toc) {
   font-family: var(--sl-font-mono);
   font-size: var(--sl-text-sm);
   line-height: 1;
+  white-space: nowrap;
+  flex-shrink: 0;
   color: var(--theme-header-fg);
   background-color: var(--sl-color-gray-6);
   border: 1px solid var(--sl-color-hairline);
@@ -202,7 +199,7 @@ html:has(.site-shell.has-article-toc) {
     );
     width: var(--layout-toc-width);
     height: 100vh;
-    padding-top: var(--sl-nav-height);
+    padding-top: var(--layout-nav-clearance);
     overflow-y: auto;
     scrollbar-width: none;
     font-family: var(--sl-font-mono);

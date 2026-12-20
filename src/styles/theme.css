@@ -35,6 +35,7 @@
   --theme-control-height: 2rem;
   --theme-control-radius: 2rem;
   --theme-control-font-size: 0.8rem;
+  --theme-shadow-nav: 0 1px 2px rgba(0, 0, 0, 0.04), 0 6px 20px rgba(0, 0, 0, 0.06);
   --theme-shadow-menu: 0 8px 24px rgba(0, 0, 0, 0.12);
 }
 
@@ -46,5 +47,6 @@
   --theme-accent-high: var(--brand-100);
   --theme-accent-contrast: #0d1117;
   --theme-heat-empty: #21262d;
+  --theme-shadow-nav: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.35);
   --theme-shadow-menu: 0 8px 24px rgba(0, 0, 0, 0.35);
 }
