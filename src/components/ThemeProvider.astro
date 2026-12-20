@@ -1,0 +1,14 @@
+{/* This is intentionally inlined to avoid FOUC. */}
+<script is:inline>
+	(() => {
+		const storedTheme =
+			typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme');
+		const systemTheme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+		const theme = storedTheme === 'light' || storedTheme === 'dark'
+			? storedTheme
+			: storedTheme === 'auto'
+				? systemTheme
+				: 'dark';
+		document.documentElement.dataset.theme = theme;
+	})();
+</script>
