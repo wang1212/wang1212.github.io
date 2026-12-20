@@ -178,6 +178,7 @@ a:hover {
   --ec-frm-trmBg: var(--sl-color-gray-7);
   --ec-frm-edTabBarBg: var(--sl-color-gray-6);
   --ec-frm-trmTtbBg: var(--sl-color-gray-6);
+  --ec-frm-edTabBarBrdBtmCol: var(--sl-color-hairline);
   --ec-frm-edActTabIndTopCol: transparent;
   --ec-frm-edActTabIndBtmCol: transparent;
 }
@@ -187,6 +188,12 @@ a:hover {
 }
 
 .expressive-code .frame.has-title:not(.is-terminal) .title {
+  flex: 1;
+  min-width: 0;
+  padding-block: 0.4rem;
+  font-family: var(--sl-font-mono);
+  font-size: 0.78rem;
+  color: var(--sl-color-gray-3);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
