@@ -18,8 +18,9 @@ export const collections = {
   docs: defineCollection({
     loader: docsLoader({
       generateId: ({ entry }) => {
-        const clean = entry.replace(/^blog\//, '');
-        return `blog/${postId(clean)}`;
+        const clean = entry.replace(/\\/g, '/').replace(/\.(md|mdx)$/, '');
+        if (!clean.startsWith('blog/')) return clean;
+        return `blog/${postId(clean.slice('blog/'.length))}`;
       },
     }),
     schema: docsSchema({

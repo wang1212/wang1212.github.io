@@ -1,0 +1,40 @@
+---
+import DefaultTwoColumnContent from '@astrojs/starlight/components/TwoColumnContent.astro';
+import MobileTableOfContents from '@astrojs/starlight/components/MobileTableOfContents.astro';
+import TableOfContents from '@astrojs/starlight/components/TableOfContents.astro';
+import { isBlogPost, isDocsPage } from '../lib/route';
+
+const route = Astro.locals.starlightRoute;
+const blogPost = isBlogPost(route);
+const docsPage = isDocsPage(route);
+---
+
+{
+  blogPost ? (
+    <div class="article-layout">
+      <div class="article-main">
+        <slot />
+      </div>
+      {route.toc && (
+        <>
+          <aside class="article-toc">
+            <div class="article-toc-inner">
+              <TableOfContents />
+            </div>
+          </aside>
+          <div class="article-toc-mobile">
+            <MobileTableOfContents />
+          </div>
+        </>
+      )}
+    </div>
+  ) : docsPage ? (
+    <DefaultTwoColumnContent>
+      <slot />
+    </DefaultTwoColumnContent>
+  ) : (
+    <div class="page-layout">
+      <slot />
+    </div>
+  )
+}

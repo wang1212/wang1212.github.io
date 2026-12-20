@@ -129,15 +129,11 @@
 
 /* ========== 文章目录 ========== */
 
-.right-sidebar {
-  border-inline-start: none;
-}
-
-.right-sidebar-panel {
+.article-toc {
   font-family: var(--sl-font-mono);
 }
 
-.right-sidebar-panel :where(h2) {
+.article-toc :where(h2) {
   margin-bottom: 0.6rem;
   font-family: var(--sl-font-mono);
   font-size: 0.8rem;
@@ -145,7 +141,7 @@
   color: var(--sl-color-white);
 }
 
-.right-sidebar-panel :where(a) {
+.article-toc :where(a) {
   padding-block: 0.3rem;
   font-family: var(--sl-font-mono);
   font-size: 0.78rem;
@@ -153,8 +149,8 @@
   text-decoration: none;
 }
 
-.right-sidebar-panel :where(a):hover,
-.right-sidebar-panel :where(a)[aria-current='true'] {
+.article-toc :where(a):hover,
+.article-toc :where(a)[aria-current='true'] {
   color: var(--sl-color-text-accent);
   text-decoration: none;
 }
@@ -196,6 +192,21 @@ mobile-starlight-toc a:hover {
 
 
 /* ========== 文章头部 / 作者 ========== */
+
+.article-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  margin-bottom: 1.5rem;
+}
+
+.article-title {
+  margin: 0;
+  font-size: var(--sl-text-h1);
+  line-height: var(--sl-line-height-headings);
+  font-weight: 600;
+  color: var(--sl-color-white);
+}
 
 .article-meta {
   display: flex;
@@ -970,10 +981,6 @@ mobile-starlight-toc a:hover {
 
 
 /* ========== 首页文章列表（对齐旧版） ========== */
-
-.content-panel:has(.post-list-page) .sl-container {
-  max-width: 58rem;
-}
 
 .post-list-page {
   padding-top: 0.5rem;

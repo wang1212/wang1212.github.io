@@ -3,14 +3,38 @@ import DefaultMarkdownContent from '@astrojs/starlight/components/MarkdownConten
 import ImageZoom from 'starlight-image-zoom/components/ImageZoom.astro';
 import ArticleFooter from './ArticleFooter.astro';
 import ArticleMeta from './ArticleMeta.astro';
+import { isBlogPost, isDocsPage } from '../lib/route';
 
-const { entry } = Astro.locals.starlightRoute;
-const isPost = (entry.data as { date?: unknown }).date !== undefined;
+const route = Astro.locals.starlightRoute;
+const blogPost = isBlogPost(route);
+const docsPage = isDocsPage(route);
+const title = route.entry.data.title;
 ---
 
-<ImageZoom />
-<DefaultMarkdownContent>
-  {isPost && <ArticleMeta />}
-  <slot />
-  {isPost && <ArticleFooter />}
-</DefaultMarkdownContent>
+{
+  blogPost ? (
+    <>
+      <ImageZoom />
+      <article class="article">
+        <header class="article-header">
+          <h1 id="_top" class="article-title">
+            {title}
+          </h1>
+          <ArticleMeta />
+        </header>
+        <div class="sl-markdown-content article-body">
+          <slot />
+        </div>
+        <ArticleFooter />
+      </article>
+    </>
+  ) : docsPage ? (
+    <DefaultMarkdownContent>
+      <slot />
+    </DefaultMarkdownContent>
+  ) : (
+    <div class="page-content">
+      <slot />
+    </div>
+  )
+}

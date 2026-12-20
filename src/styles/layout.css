@@ -1,13 +1,71 @@
-/* Layout: page frame, header, footer and article layout. */
+/* Layout: site shell, header, footer and page templates. */
 
-/* ========== 页面框架 ========== */
+/* ========== 布局变量 ========== */
 
-.content-panel:has(.sl-hide-page-title) {
-  display: none;
+:root {
+  --layout-article-width: 50rem;
+  --layout-article-pad-x: 1rem;
+  --layout-article-gap: 2rem;
+  --layout-toc-width: 15rem;
+  --layout-page-width: 72rem;
+  --layout-list-width: 58rem;
+  --layout-mobile-toc-height: 3rem;
 }
 
-.main-frame main > .content-panel + .content-panel:last-child {
-  border-top: none;
+@media (min-width: 72rem) {
+  :root {
+    --layout-article-pad-x: 1.5rem;
+  }
+}
+
+/* ========== 站点框架 ========== */
+
+.site-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.site-header {
+  z-index: var(--sl-z-index-navbar);
+  position: fixed;
+  inset-inline-start: 0;
+  inset-block-start: 0;
+  width: 100%;
+  height: var(--sl-nav-height);
+  border-bottom: 1px solid var(--sl-color-hairline-shade);
+  padding: var(--sl-nav-pad-y) var(--sl-nav-pad-x);
+  background-color: var(--sl-color-bg-nav);
+  box-sizing: border-box;
+}
+
+.site-main {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  padding-top: var(--sl-nav-height);
+}
+
+.site-shell.has-article-toc {
+  --sl-mobile-toc-height: var(--layout-mobile-toc-height);
+}
+
+.site-shell.has-article-toc .site-main {
+  padding-top: calc(var(--sl-nav-height) + var(--layout-mobile-toc-height));
+}
+
+html:has(.site-shell.has-article-toc) {
+  scroll-padding-top: calc(1.5rem + var(--sl-nav-height) + var(--layout-mobile-toc-height));
+}
+
+@media (min-width: 90rem) {
+  .site-shell.has-article-toc .site-main {
+    padding-top: var(--sl-nav-height);
+  }
+
+  html:has(.site-shell.has-article-toc) {
+    scroll-padding-top: calc(1.5rem + var(--sl-nav-height));
+  }
 }
 
 /* ========== Header ========== */
@@ -82,138 +140,77 @@ site-search dialog {
   font-family: var(--sl-font-mono);
 }
 
+/* ========== 页面模板 ========== */
 
-/* ========== 文章页布局 ========== */
-
-main:has(.article-footer) > .content-panel:first-child {
-  padding-bottom: 0;
+.page-layout,
+.article-layout {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
 }
 
-main:has(.article-footer) > .content-panel:last-child {
-  padding-top: 0.75rem;
+.page-layout main,
+.article-layout main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
 }
 
-main:has(.article-footer) > .content-panel:last-child > .sl-container > .sl-markdown-content {
-  margin-top: 0;
+.page-content {
+  box-sizing: border-box;
+  flex: 1;
+  width: 100%;
+  max-width: calc(var(--layout-page-width) + 2 * var(--layout-article-pad-x));
+  margin-inline: auto;
+  padding: 1.5rem var(--layout-article-pad-x);
 }
 
-/* 无左侧栏：正文独立居中，右侧目录脱离文档流浮动在正文右侧 */
-@media (min-width: 72rem) {
-  html[data-has-toc]:not([data-has-sidebar]) .main-frame > .lg\:sl-flex {
-    justify-content: center;
-  }
-
-  html[data-has-toc]:not([data-has-sidebar]) .main-pane {
-    flex: 0 1 calc(var(--sl-content-width) + 2 * var(--sl-content-pad-x));
-    width: calc(var(--sl-content-width) + 2 * var(--sl-content-pad-x));
-    min-width: 0;
-    margin-inline: auto;
-  }
-
-  html[data-has-toc]:not([data-has-sidebar]) .right-sidebar-container {
-    flex: none;
-    width: 0;
-    margin-inline-start: 0;
-  }
+.page-content:has(.post-list-page) {
+  max-width: calc(var(--layout-list-width) + 2 * var(--layout-article-pad-x));
 }
 
-/* 72rem–90rem 空间不足以浮出目录，显示顶部折叠目录 */
-@media (min-width: 72rem) and (max-width: 89.999rem) {
-  html[data-has-toc]:not([data-has-sidebar]) {
-    --sl-mobile-toc-height: 3rem;
-  }
+/* 文章模板：正文列独立居中，目录浮动在右侧 */
+.article-main {
+  box-sizing: border-box;
+  flex: 1;
+  width: 100%;
+  max-width: calc(var(--layout-article-width) + 2 * var(--layout-article-pad-x));
+  margin-inline: auto;
+  padding: 1.5rem var(--layout-article-pad-x) 0;
+}
 
-  html[data-has-toc]:not([data-has-sidebar]) .right-sidebar {
-    position: static;
-    width: auto;
-    height: auto;
-    padding-top: 0;
-    border-inline-start: 0;
-    overflow: visible;
-  }
+.article-toc {
+  display: none;
+}
 
-  html[data-has-toc]:not([data-has-sidebar]) .right-sidebar > .lg\:sl-hidden {
+.article-toc-mobile {
+  display: block;
+}
+
+@media (min-width: 90rem) {
+  .article-toc {
     display: block;
+    position: fixed;
+    top: 0;
+    inset-inline-start: calc(
+      50% + (var(--layout-article-width) + 2 * var(--layout-article-pad-x)) / 2 +
+        var(--layout-article-gap)
+    );
+    width: var(--layout-toc-width);
+    height: 100vh;
+    padding-top: var(--sl-nav-height);
+    overflow-y: auto;
+    scrollbar-width: none;
+    font-family: var(--sl-font-mono);
   }
 
-  html[data-has-toc]:not([data-has-sidebar]) .right-sidebar-panel {
+  .article-toc-mobile {
     display: none;
   }
 }
 
-/* 宽屏：右侧目录固定浮动，不参与正文列宽与居中计算 */
-@media (min-width: 90rem) {
-  html[data-has-toc]:not([data-has-sidebar]) .right-sidebar {
-    position: fixed;
-    top: 0;
-    inset-inline-start: calc(
-      50% + (var(--sl-content-width) + 2 * var(--sl-content-pad-x)) / 2 + 2rem
-    );
-    width: 15rem;
-    height: 100vh;
-    padding-top: var(--sl-nav-height);
-    border-inline-start: 0;
-    overflow-y: auto;
-    scrollbar-width: none;
-  }
-
-  html[data-has-toc]:not([data-has-sidebar]) .right-sidebar-panel {
-    padding: 1.5rem 1rem;
-  }
-
-  html[data-has-toc]:not([data-has-sidebar]) .right-sidebar-panel .sl-container {
-    width: auto;
-    max-width: none;
-  }
+.article-toc-inner {
+  padding: 1.5rem 1rem;
 }
-
-/* ========== 页脚贴底布局 ========== */
-
-.page > .main-frame {
-  flex: 1 0 auto;
-  display: flex;
-  flex-direction: column;
-}
-
-.main-frame > .lg\:sl-flex {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-}
-
-@media (min-width: 72rem) {
-  .main-frame > .lg\:sl-flex {
-    flex-direction: row;
-  }
-}
-
-.main-frame .main-pane {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-}
-
-.main-frame main {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  padding-bottom: 0;
-}
-
-.main-frame main > .content-panel:last-child {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  padding-bottom: 0;
-}
-
-.main-frame main > .content-panel:last-child > .sl-container {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-}
-
-.main-frame main > .content-panel:last-child > .sl-container > .sl-markdown-content {
-  flex: 1;
-}
-

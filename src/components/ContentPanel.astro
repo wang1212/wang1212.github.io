@@ -1,0 +1,9 @@
+---
+import DefaultContentPanel from '@astrojs/starlight/components/ContentPanel.astro';
+import { isDocsPage } from '../lib/route';
+
+const route = Astro.locals.starlightRoute;
+const docsPage = isDocsPage(route);
+---
+
+{docsPage ? <DefaultContentPanel><slot /></DefaultContentPanel> : <slot />}

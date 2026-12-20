@@ -1,21 +1,44 @@
 ---
+import DefaultPageFrame from '@astrojs/starlight/components/PageFrame.astro';
 import Footer from './Footer.astro';
+import { isBlogPost, isDocsPage } from '../lib/route';
+
+const route = Astro.locals.starlightRoute;
+const docsPage = isDocsPage(route);
+const hasArticleToc = isBlogPost(route) && Boolean(route.toc);
 ---
 
-<div class="page sl-flex">
-  <header class="header"><slot name="header" /></header>
-  <div class="main-frame"><slot /></div>
-  <Footer />
-</div>
+{
+  docsPage ? (
+    <>
+      <DefaultPageFrame>
+        <slot name="header" slot="header" />
+        <slot name="sidebar" slot="sidebar" />
+        <slot />
+      </DefaultPageFrame>
+      <Footer />
+    </>
+  ) : (
+    <div class:list={['site-shell', hasArticleToc && 'has-article-toc']}>
+      <header class="site-header">
+        <slot name="header" />
+      </header>
+      <div class="site-main">
+        <slot />
+      </div>
+      <Footer />
+    </div>
+  )
+}
 
 <style>
   @layer starlight.core {
-    .page {
+    .site-shell {
       flex-direction: column;
       min-height: 100vh;
     }
 
-    .header {
+    .site-header {
       z-index: var(--sl-z-index-navbar);
       position: fixed;
       inset-inline-start: 0;
@@ -24,13 +47,8 @@ import Footer from './Footer.astro';
       height: var(--sl-nav-height);
       border-bottom: 1px solid var(--sl-color-hairline-shade);
       padding: var(--sl-nav-pad-y) var(--sl-nav-pad-x);
-      padding-inline-end: var(--sl-nav-pad-x);
       background-color: var(--sl-color-bg-nav);
-    }
-
-    .main-frame {
-      padding-top: calc(var(--sl-nav-height) + var(--sl-mobile-toc-height));
-      padding-inline-start: var(--sl-content-inline-start);
+      box-sizing: border-box;
     }
   }
 </style>

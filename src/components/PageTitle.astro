@@ -1,22 +1,8 @@
 ---
-const pathname = Astro.url.pathname.replace(/\/+$/, '') || '/';
-const hidden =
-  ['/', '/archive', '/timeline', '/record', '/blog'].includes(pathname) ||
-  /^\/page(\/\d+)?$/.test(pathname) ||
-  /^\/blog\/(page\/\d+|tags\/[^/]+)$/.test(pathname);
-const title = Astro.locals.starlightRoute.entry.data.title;
+import DefaultPageTitle from '@astrojs/starlight/components/PageTitle.astro';
+import { isDocsPage } from '../lib/route';
+
+const route = Astro.locals.starlightRoute;
 ---
 
-{hidden ? <span class="sl-hide-page-title" hidden></span> : <h1 id="_top">{title}</h1>}
-
-<style>
-  @layer starlight.core {
-    h1 {
-      margin-top: 1rem;
-      font-size: var(--sl-text-h1);
-      line-height: var(--sl-line-height-headings);
-      font-weight: 600;
-      color: var(--sl-color-white);
-    }
-  }
-</style>
+{isDocsPage(route) ? <DefaultPageTitle /> : null}
