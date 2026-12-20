@@ -1094,6 +1094,50 @@ site-search dialog {
   }
 }
 
+/* ========== 页脚贴底布局 ========== */
+
+.page > .main-frame {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.main-frame > .lg\:sl-flex {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.main-frame .main-pane {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.main-frame main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 0 !important;
+}
+
+.main-frame main > .content-panel:last-child {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 0 !important;
+}
+
+.main-frame main > .content-panel:last-child > .sl-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.main-frame main > .content-panel:last-child > .sl-container > .sl-markdown-content {
+  flex: 1;
+}
+
 /* ========== 首页文章列表（对齐旧版） ========== */
 
 .content-panel:has(.post-list-page) .sl-container {
