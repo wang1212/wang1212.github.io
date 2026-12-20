@@ -70,6 +70,26 @@ const isCurrent = (href: string) => pathname === href;
 <script>
   const dialog = document.getElementById('mobile-nav') as HTMLDialogElement | null;
   const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
+  const headerPill = document.querySelector<HTMLElement>('.header-pill');
+
+  if (headerPill) {
+    let ticking = false;
+    const syncScrolled = () => {
+      headerPill.classList.toggle('is-scrolled', window.scrollY > 8);
+      ticking = false;
+    };
+
+    syncScrolled();
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(syncScrolled);
+      },
+      { passive: true }
+    );
+  }
 
   if (dialog && toggle) {
     const syncExpanded = () => toggle.setAttribute('aria-expanded', String(dialog.open));
@@ -115,14 +135,22 @@ const isCurrent = (href: string) => pathname === href;
     height: var(--layout-nav-height);
     margin-inline: auto;
     padding: 0 0.75rem 0 1rem;
-    border: 1px solid var(--sl-color-hairline);
+    border: 1px solid transparent;
     border-radius: 999px;
-    background-color: color-mix(in srgb, var(--sl-color-bg-nav) 88%, transparent);
-    backdrop-filter: blur(14px) saturate(1.4);
-    -webkit-backdrop-filter: blur(14px) saturate(1.4);
-    box-shadow: var(--theme-shadow-nav);
+    background-color: transparent;
+    box-shadow: none;
     box-sizing: border-box;
     pointer-events: auto;
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+
+  .header-pill.is-scrolled {
+    border-color: var(--sl-color-hairline);
+    background-color: var(--sl-color-bg-nav);
+    box-shadow: var(--theme-shadow-nav);
   }
 
   .header-pill .header-right {

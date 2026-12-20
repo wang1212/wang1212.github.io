@@ -156,19 +156,17 @@
 }
 
 mobile-starlight-toc nav {
-  top: var(--layout-nav-clearance);
-  inset-inline: var(--sl-nav-pad-x);
-  border: 1px solid var(--sl-color-hairline);
-  border-radius: 1rem;
-  background-color: color-mix(in srgb, var(--sl-color-bg-nav) 88%, transparent);
-  backdrop-filter: blur(14px) saturate(1.4);
-  -webkit-backdrop-filter: blur(14px) saturate(1.4);
-  box-shadow: var(--theme-shadow-nav);
+  top: calc(var(--layout-nav-clearance) - var(--layout-nav-gap));
+  inset-inline: 0;
+  border: 0;
+  border-bottom: 1px solid var(--sl-color-hairline);
+  border-radius: 0;
+  background-color: var(--sl-color-bg-nav);
   font-family: var(--sl-font-mono);
 }
 
 mobile-starlight-toc summary {
-  padding: 0.35rem 0.75rem;
+  padding: 0.5rem 1rem;
   border-bottom: 0;
   font-size: 0.78rem;
 }
@@ -189,12 +187,12 @@ mobile-starlight-toc details[open] .toggle {
 }
 
 mobile-starlight-toc .dropdown {
-  margin: 0 0.5rem 0.5rem;
-  border: 1px solid var(--sl-color-hairline);
-  border-radius: 0.75rem;
+  margin: 0;
+  border: 0;
+  border-top: 1px solid var(--sl-color-hairline);
+  border-radius: 0;
   max-height: calc(85vh - var(--layout-nav-clearance) - var(--sl-mobile-toc-height) - 1rem);
   background-color: var(--sl-color-bg-nav);
-  border-color: var(--sl-color-hairline);
   font-family: var(--sl-font-mono);
 }
 
