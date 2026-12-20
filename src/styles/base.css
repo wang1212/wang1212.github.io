@@ -156,11 +156,6 @@ a:hover {
   border-radius: 3px;
 }
 
-.sl-markdown-content h2 {
-  padding-bottom: 0.3rem;
-  border-bottom: 1px solid var(--sl-color-hairline);
-}
-
 .sl-markdown-content blockquote {
   border-left: 3px solid var(--sl-color-text-accent);
   border-radius: 0;
