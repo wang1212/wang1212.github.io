@@ -17,12 +17,6 @@ const isCurrent = (href: string) => pathname === href;
     <a href="/timeline/" aria-current={isCurrent('/timeline/') ? 'page' : undefined}>历程</a>
   </nav>
   <div class="header-right">
-    <a
-      class="header-external"
-      href="https://wang1212.dev/awesome-favorites-list"
-      target="_blank"
-      rel="noopener noreferrer"
-    >精选资源 <span aria-hidden="true">↗</span></a>
     <ThemeSelect />
     <div class="search-wrap"><Search /></div>
     <button
@@ -70,14 +64,6 @@ const isCurrent = (href: string) => pathname === href;
   <nav class="mobile-nav-links" aria-label="主导航">
     <a href="/archive/" aria-current={isCurrent('/archive/') ? 'page' : undefined}>归档</a>
     <a href="/timeline/" aria-current={isCurrent('/timeline/') ? 'page' : undefined}>历程</a>
-    <a
-      href="https://wang1212.dev/awesome-favorites-list"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      <span>精选资源</span>
-      <span class="mobile-nav-arrow" aria-hidden="true">↗</span>
-    </a>
   </nav>
 </dialog>
 
@@ -121,14 +107,14 @@ const isCurrent = (href: string) => pathname === href;
   }
 
   .header-pill {
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
+    display: flex;
+    align-items: center;
     gap: 0.75rem;
-    width: 100%;
-    max-width: var(--layout-page-width);
+    width: fit-content;
+    max-width: 100%;
     height: var(--layout-nav-height);
     margin-inline: auto;
-    padding: 0 0.75rem;
+    padding: 0 0.75rem 0 1rem;
     border: 1px solid var(--sl-color-hairline);
     border-radius: 999px;
     background-color: color-mix(in srgb, var(--sl-color-bg-nav) 88%, transparent);
@@ -139,16 +125,8 @@ const isCurrent = (href: string) => pathname === href;
     pointer-events: auto;
   }
 
-  .header-pill .title-wrapper {
-    justify-self: start;
-  }
-
-  .header-pill .site-nav {
-    justify-self: center;
-  }
-
   .header-pill .header-right {
-    justify-self: end;
+    margin-inline-start: 0.25rem;
   }
 
   .title-wrapper {
@@ -191,27 +169,7 @@ const isCurrent = (href: string) => pathname === href;
   .header-right {
     display: flex;
     align-items: center;
-    gap: 0.75rem;
-  }
-
-  .header-external {
-    display: none;
-    align-items: center;
-    gap: 0.2rem;
-    padding: 0.4rem 0.6rem;
-    border-radius: 999px;
-    font-family: var(--sl-font-mono);
-    font-size: var(--sl-text-sm);
-    color: var(--theme-header-fg);
-    white-space: nowrap;
-    text-decoration: none;
-    transition: color 0.15s ease, background-color 0.15s ease;
-  }
-
-  .header-external:hover {
-    color: var(--sl-color-white);
-    background-color: var(--sl-color-gray-6);
-    text-decoration: none;
+    gap: 0.5rem;
   }
 
   .search-wrap {
@@ -349,41 +307,8 @@ const isCurrent = (href: string) => pathname === href;
     color: var(--sl-color-text-accent);
   }
 
-  .mobile-nav-arrow {
-    color: var(--sl-color-text-accent);
-  }
-
   :global(body:has(.mobile-nav[open])) {
     overflow: hidden;
-  }
-
-  @media (min-width: 50rem) {
-    .header-external {
-      display: inline-flex;
-    }
-  }
-
-  @media (min-width: 50rem) and (max-width: 71.999rem) {
-    .header-pill {
-      gap: 0.5rem;
-      padding: 0 0.5rem;
-    }
-
-    .site-nav a {
-      padding: 0.35rem 0.65rem;
-    }
-
-    .header-right {
-      gap: 0.4rem;
-    }
-
-    .header-external {
-      padding: 0.35rem 0.4rem;
-    }
-
-    .header-pill :global(site-search > button kbd) {
-      display: none;
-    }
   }
 
   @media (max-width: 49.999rem) {
@@ -392,9 +317,14 @@ const isCurrent = (href: string) => pathname === href;
     }
 
     .header-pill {
-      display: flex;
+      width: 100%;
       justify-content: space-between;
+      gap: 0.5rem;
       padding: 0 0.45rem 0 0.95rem;
+    }
+
+    .header-pill .header-right {
+      margin-inline-start: 0;
     }
 
     .title-wrapper {
