@@ -12,13 +12,15 @@ const links = [
 <footer class="site-footer">
   <div class="inner">
     <div class="topRow">
-      <span class="brand">&gt;_</span>
-      <span class="copyright">© {year} 不如怀念 · Built with Astro &amp; Starlight</span>
+      <span class="brand" aria-hidden="true">&gt;_</span>
+      <span class="site-name">不如怀念</span>
+      <span class="sep" aria-hidden="true">·</span>
+      <span class="copyright">© {year} Built with Astro &amp; Starlight</span>
     </div>
-    <div class="links">
+    <nav class="links" aria-label="页脚链接">
       {links.map((link, i) => (
         <>
-          {i > 0 && <span class="sep">·</span>}
+          {i > 0 && <span class="sep" aria-hidden="true">·</span>}
           <a
             href={link.href}
             class="link"
@@ -27,7 +29,7 @@ const links = [
           >{link.label}</a>
         </>
       ))}
-    </div>
+    </nav>
   </div>
 </footer>
 
@@ -35,8 +37,9 @@ const links = [
   .site-footer {
     box-sizing: border-box;
     width: 100%;
-    padding: 22px 24px;
+    padding: 20px 24px;
     margin-top: 2rem;
+    border-top: 1px solid var(--sl-color-hairline);
     line-height: 1.5;
   }
 
@@ -44,7 +47,7 @@ const links = [
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 6px;
+    gap: 8px;
     font-family: var(--sl-font-mono);
     font-size: 0.75rem;
     color: var(--sl-color-gray-3);
@@ -52,8 +55,11 @@ const links = [
 
   .topRow {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 4px;
+    justify-content: center;
+    gap: 0.25rem 0.4rem;
+    text-align: center;
   }
 
   .brand {
@@ -61,16 +67,25 @@ const links = [
     font-weight: 700;
   }
 
+  .site-name {
+    color: var(--sl-color-white);
+    font-weight: 600;
+  }
+
+  .copyright {
+    color: var(--sl-color-gray-4);
+  }
+
   .links {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 4px;
+    gap: 0.25rem 0.5rem;
   }
 
   .link {
-    color: var(--sl-color-gray-3);
+    color: var(--sl-color-gray-2);
     text-decoration: none;
     transition: color 0.15s ease;
   }
@@ -83,5 +98,11 @@ const links = [
   .sep {
     color: var(--sl-color-gray-4);
     opacity: 0.5;
+  }
+
+  @media (max-width: 49.999rem) {
+    .site-footer {
+      padding-inline: 16px;
+    }
   }
 </style>
