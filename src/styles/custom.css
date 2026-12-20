@@ -136,9 +136,18 @@ a:hover {
 
 /* ========== Header ========== */
 
+.site-title,
+.site-title:hover {
+  text-decoration: none;
+}
+
 .site-title {
   font-family: var(--sl-font-mono);
   font-size: 1.1rem;
+}
+
+.site-title:hover {
+  color: var(--sl-color-text-accent);
 }
 
 .header site-search > button {
@@ -1228,6 +1237,7 @@ site-search dialog {
   display: block !important;
   margin: 0 !important;
   min-width: 0;
+  text-decoration: none !important;
 }
 
 .sl-blog-posts .sl-blog-preview-link .sl-blog-preview-title {
