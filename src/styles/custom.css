@@ -354,22 +354,55 @@ mobile-starlight-toc .dropdown {
 
 /* ========== 博客列表 / 文章页（starlight-blog） ========== */
 
-.sl-blog-tag {
+.sl-blog-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem 0.75rem;
   font-family: var(--sl-font-mono);
-  font-size: 0.68em;
-  border: 1px solid var(--sl-color-hairline);
-  border-radius: 3px;
-  background: transparent;
+}
+
+.sl-blog-tags-list {
+  display: flex !important;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.75rem !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  list-style: none;
+}
+
+.sl-blog-tags-list li {
+  display: inline-flex !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.sl-blog-tag {
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
   color: var(--sl-color-gray-3);
-  padding: 0.05em 0.35em;
+  font-family: var(--sl-font-mono);
+  font-size: 0.78rem !important;
   text-decoration: none;
 }
 
+.sl-blog-tag::before {
+  content: '#';
+  color: var(--sl-color-gray-4);
+}
+
 .sl-blog-tag:hover {
-  border-color: var(--sl-color-text-accent);
-  background: transparent;
+  border: none !important;
+  background: transparent !important;
   color: var(--sl-color-text-accent);
   text-decoration: none;
+}
+
+.sl-blog-tag:hover::before {
+  color: var(--sl-color-text-accent);
 }
 
 .sl-blog-post-footer {
@@ -462,12 +495,14 @@ mobile-starlight-toc .dropdown {
 
 .tag {
   font-family: var(--sl-font-mono);
-  font-size: 0.68em;
+  font-size: 0.72rem;
   color: var(--sl-color-gray-3);
-  border: 1px solid var(--sl-color-hairline);
-  border-radius: 3px;
-  padding: 0.05em 0.35em;
   white-space: nowrap;
+}
+
+.tag::before {
+  content: '#';
+  color: var(--sl-color-gray-4);
 }
 
 .badge {
@@ -818,6 +853,12 @@ mobile-starlight-toc .dropdown {
   transition: color 0.15s ease;
 }
 
+.tag-cloud-item::before {
+  content: '#';
+  margin-right: 0.1em;
+  opacity: 0.6;
+}
+
 .tag-cloud-item:nth-child(3n + 1) {
   color: var(--sl-color-text-accent);
 }
@@ -839,22 +880,27 @@ mobile-starlight-toc .dropdown {
 .tag-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem;
+  gap: 0.5rem 1rem;
   padding: 0.75rem 0;
 }
 
 .tag-list-item {
   display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
+  align-items: baseline;
+  gap: 0.25rem;
   font-family: var(--sl-font-mono);
-  font-size: 0.78rem;
-  padding: 0.25rem 0.7rem;
-  border: 1px solid var(--sl-color-hairline);
-  border-radius: 2rem;
+  font-size: 0.8rem;
+  padding: 0.2rem 0;
+  border: none;
+  border-radius: 0;
   background: transparent;
-  color: var(--sl-color-gray-2);
+  color: var(--sl-color-gray-3);
   cursor: pointer;
+}
+
+.tag-list-item::before {
+  content: '#';
+  color: var(--sl-color-gray-4);
 }
 
 .tag-list-item span {
@@ -864,7 +910,12 @@ mobile-starlight-toc .dropdown {
 
 .tag-list-item:hover,
 .tag-list-item.active {
-  border-color: var(--sl-color-text-accent);
+  border: none;
+  color: var(--sl-color-text-accent);
+}
+
+.tag-list-item:hover::before,
+.tag-list-item.active::before {
   color: var(--sl-color-text-accent);
 }
 
@@ -1397,14 +1448,14 @@ mobile-starlight-toc .dropdown {
 .sl-blog-posts .sl-blog-tags {
   display: flex !important;
   flex-wrap: wrap;
-  gap: 0.3rem !important;
+  gap: 0.4rem 0.75rem !important;
   margin: 0 !important;
 }
 
 .sl-blog-posts .sl-blog-tags-list {
   display: flex !important;
   flex-wrap: wrap;
-  gap: 0.3rem !important;
+  gap: 0.4rem 0.75rem !important;
   margin: 0 !important;
   padding: 0 !important;
   list-style: none !important;
@@ -1423,16 +1474,25 @@ mobile-starlight-toc .dropdown {
 .sl-blog-posts .sl-blog-tag {
   margin: 0 !important;
   font-family: var(--sl-font-mono) !important;
-  font-size: 0.68em !important;
+  font-size: 0.72rem !important;
   color: var(--sl-color-gray-3) !important;
-  border: 1px solid var(--sl-color-hairline) !important;
-  border-radius: 3px !important;
+  border: none !important;
+  border-radius: 0 !important;
   background: transparent !important;
-  padding: 0.05em 0.35em !important;
+  padding: 0 !important;
+}
+
+.sl-blog-posts .sl-blog-tag::before {
+  content: '#';
+  color: var(--sl-color-gray-4);
 }
 
 .sl-blog-posts .sl-blog-tag:hover {
-  border-color: var(--sl-color-text-accent) !important;
+  border: none !important;
   color: var(--sl-color-text-accent) !important;
   background: transparent !important;
+}
+
+.sl-blog-posts .sl-blog-tag:hover::before {
+  color: var(--sl-color-text-accent);
 }
