@@ -97,6 +97,40 @@ main:has(.sl-blog-post-footer) > .content-panel:last-child > .sl-container > .sl
   margin-top: 0;
 }
 
+/* 无左侧栏 + 有右侧目录：正文与目录作为一个整体居中，避免目录列抢占正文宽度 */
+@media (min-width: 72rem) {
+  html[data-has-toc]:not([data-has-sidebar]) .main-frame > .lg\:sl-flex {
+    justify-content: center;
+    gap: 2rem;
+    padding-inline: 1.5rem;
+  }
+
+  html[data-has-toc]:not([data-has-sidebar]) .main-frame .main-pane {
+    flex: 0 1 var(--sl-content-width);
+    width: var(--sl-content-width);
+    min-width: 0;
+  }
+
+  html[data-has-toc]:not([data-has-sidebar]) .right-sidebar-container {
+    flex: 0 0 15rem;
+    width: 15rem;
+    margin-inline-start: 0;
+  }
+
+  html[data-has-toc]:not([data-has-sidebar]) .right-sidebar {
+    width: 15rem;
+  }
+
+  html[data-has-toc]:not([data-has-sidebar]) .right-sidebar-panel {
+    padding: 1.5rem 1rem;
+  }
+
+  html[data-has-toc]:not([data-has-sidebar]) .right-sidebar-panel .sl-container {
+    width: auto;
+    max-width: none;
+  }
+}
+
 /* ========== 页脚贴底布局 ========== */
 
 .page > .main-frame {
