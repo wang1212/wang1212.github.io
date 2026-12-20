@@ -32,6 +32,10 @@
   --theme-heat-3: color-mix(in srgb, var(--theme-accent) 65%, transparent);
   --theme-heat-4: color-mix(in srgb, var(--theme-accent) 90%, transparent);
   --theme-header-fg: var(--sl-color-gray-2);
+  --theme-control-height: 2rem;
+  --theme-control-radius: 2rem;
+  --theme-control-font-size: 0.8rem;
+  --theme-shadow-menu: 0 8px 24px rgba(0, 0, 0, 0.12);
 }
 
 :root[data-theme='dark'] {
@@ -42,4 +46,5 @@
   --theme-accent-high: var(--brand-100);
   --theme-accent-contrast: #0d1117;
   --theme-heat-empty: #21262d;
+  --theme-shadow-menu: 0 8px 24px rgba(0, 0, 0, 0.35);
 }

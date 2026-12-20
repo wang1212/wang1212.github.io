@@ -26,6 +26,7 @@ const iconOptions = options.filter((option) => option.icon);
   class:list={['dropdown-wrap', className]}
   id={id}
   data-value={activeValue}
+  data-label={label}
   data-align={align}
 >
   <button
@@ -35,7 +36,7 @@ const iconOptions = options.filter((option) => option.icon);
     aria-haspopup="listbox"
     aria-expanded="false"
     aria-controls={`${id}-menu`}
-    aria-label={label}
+    aria-label={`${label}：${active?.label ?? ''}`}
   >
     {
       iconOptions.length > 0 && (
@@ -103,6 +104,7 @@ const iconOptions = options.filter((option) => option.icon);
       this.button?.addEventListener('click', this.handleButtonClick);
       this.addEventListener('click', this.handleOptionClick);
       this.addEventListener('keydown', this.handleKeydown);
+      this.addEventListener('focusout', this.handleFocusOut);
       document.addEventListener('pointerdown', this.handleOutsidePointerDown);
       document.addEventListener('keydown', this.handleDocumentKeydown);
     }
@@ -111,6 +113,7 @@ const iconOptions = options.filter((option) => option.icon);
       this.button?.removeEventListener('click', this.handleButtonClick);
       this.removeEventListener('click', this.handleOptionClick);
       this.removeEventListener('keydown', this.handleKeydown);
+      this.removeEventListener('focusout', this.handleFocusOut);
       document.removeEventListener('pointerdown', this.handleOutsidePointerDown);
       document.removeEventListener('keydown', this.handleDocumentKeydown);
     }
@@ -120,7 +123,11 @@ const iconOptions = options.filter((option) => option.icon);
       const next = option?.dataset.dropdownOption ?? '';
       this.dataset.value = next;
       const label = this.querySelector('.dropdown-label');
-      if (label && option) label.textContent = option.dataset.dropdownLabel ?? '';
+      const optionLabel = option?.dataset.dropdownLabel ?? '';
+      if (label) label.textContent = optionLabel;
+      if (this.button) {
+        this.button.setAttribute('aria-label', `${this.dataset.label ?? ''}：${optionLabel}`);
+      }
       this.querySelectorAll<HTMLElement>('.dropdown-icon-glyph').forEach((icon) => {
         icon.hidden = icon.dataset.iconFor !== next;
       });
@@ -166,15 +173,25 @@ const iconOptions = options.filter((option) => option.icon);
     private handleKeydown = (event: KeyboardEvent): void => {
       if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
       event.preventDefault();
+      const step = event.key === 'ArrowDown' ? 1 : -1;
       if (!this.open) {
         this.openMenu();
-        this.focusOption(event.key === 'ArrowDown' ? 0 : this.options.length - 1);
+        this.focusOption(step === 1 ? 0 : this.options.length - 1);
         return;
       }
       const current = this.options.indexOf(document.activeElement as HTMLButtonElement);
-      const step = event.key === 'ArrowDown' ? 1 : -1;
-      const next = (current + step + this.options.length) % this.options.length;
+      const next =
+        current === -1
+          ? step === 1
+            ? 0
+            : this.options.length - 1
+          : (current + step + this.options.length) % this.options.length;
       this.focusOption(next);
+    };
+
+    private handleFocusOut = (event: FocusEvent): void => {
+      if (event.relatedTarget instanceof Node && this.contains(event.relatedTarget)) return;
+      this.close();
     };
 
     private handleOutsidePointerDown = (event: PointerEvent): void => {
