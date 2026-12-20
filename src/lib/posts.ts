@@ -58,6 +58,27 @@ export async function getPosts(): Promise<BlogPost[]> {
     .sort((a, b) => b.date.getTime() - a.date.getTime() || a.title.localeCompare(b.title));
 }
 
+export interface TagGroup {
+  slug: string;
+  label: string;
+  posts: BlogPost[];
+}
+
+export function getTagGroups(posts: BlogPost[]): TagGroup[] {
+  const groups = new Map<string, TagGroup>();
+  for (const post of posts) {
+    for (const tag of post.tags) {
+      const slug = tagSlug(tag);
+      const existing = groups.get(slug);
+      if (existing) existing.posts.push(post);
+      else groups.set(slug, { slug, label: tag, posts: [post] });
+    }
+  }
+  return [...groups.values()].sort(
+    (a, b) => b.posts.length - a.posts.length || a.label.localeCompare(b.label)
+  );
+}
+
 export function getTagCounts(posts: BlogPost[]): Array<[string, number]> {
   const counts = new Map<string, number>();
   for (const post of posts) {

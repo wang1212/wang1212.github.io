@@ -72,6 +72,7 @@ export default defineConfig({
       },
       sidebar: [],
       pagination: false,
+      disable404Route: true,
       tableOfContents: { minHeadingLevel: 2, maxHeadingLevel: 3 },
       routeMiddleware: ['./src/starlightRouteData.ts'],
       customCss: [
@@ -81,6 +82,7 @@ export default defineConfig({
         './src/styles/components.css',
       ],
       components: {
+        Head: './src/components/Head.astro',
         PageFrame: './src/components/PageFrame.astro',
         TwoColumnContent: './src/components/TwoColumnContent.astro',
         ContentPanel: './src/components/ContentPanel.astro',

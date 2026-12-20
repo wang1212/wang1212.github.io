@@ -169,7 +169,8 @@ html:has(.site-shell.has-article-toc) {
   padding: 1.5rem var(--layout-article-pad-x);
 }
 
-.page-content:has(.post-list-page) {
+.page-content:has(.post-list-page),
+.page-content:has(.tag-index) {
   max-width: calc(var(--layout-list-width) + 2 * var(--layout-article-pad-x));
 }
 

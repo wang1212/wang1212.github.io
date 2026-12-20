@@ -1,0 +1,33 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { getPosts, getTagGroups } from '../../../lib/posts';
+
+const groups = getTagGroups(await getPosts());
+---
+
+<StarlightPage
+  frontmatter={{
+    title: '标签',
+    description: '全部文章标签',
+    template: 'splash',
+    pagefind: false,
+  }}
+  hasSidebar={false}
+>
+  <div class="tag-index not-content">
+    <header class="page-hero">
+      <h1 id="_top">标签</h1>
+      <p>共 {groups.length} 个标签</p>
+    </header>
+    <ul class="tag-index-list">
+      {groups.map(({ slug, label, posts }) => (
+        <li>
+          <a href={`/blog/tags/${slug}/`}>
+            <span class="tag-index-name">{label}</span>
+            <span class="tag-index-count">{posts.length}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</StarlightPage>

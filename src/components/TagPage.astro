@@ -1,0 +1,40 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import PostList from './PostList.astro';
+import type { BlogPost } from '../lib/posts';
+
+interface Props {
+  tag: string;
+  slug: string;
+  posts: BlogPost[];
+  total: number;
+  page?: number;
+  totalPages?: number;
+}
+
+const { tag, slug, posts, total, page = 1, totalPages = 1 } = Astro.props;
+const title = page > 1 ? `标签：${tag}（第 ${page} 页）` : `标签：${tag}`;
+---
+
+<StarlightPage
+  frontmatter={{
+    title,
+    description: `标签「${tag}」下的 ${total} 篇文章`,
+    template: 'splash',
+    pagefind: false,
+  }}
+  hasSidebar={false}
+>
+  <div class="not-content">
+    <header class="page-hero">
+      <h1>标签：{tag}</h1>
+      <p>共 {total} 篇文章</p>
+    </header>
+    <PostList
+      posts={posts}
+      page={page}
+      totalPages={totalPages}
+      basePath={`/blog/tags/${slug}`}
+    />
+  </div>
+</StarlightPage>
