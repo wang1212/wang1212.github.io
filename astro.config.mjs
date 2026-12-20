@@ -60,7 +60,7 @@ export default defineConfig({
     }),
     starlight({
       title: '不如怀念',
-      description: '记录 分享 交流 思考',
+      description: '全栈 Builder，探索 AI-native 工作流、软件工艺与一人公司。',
       favicon: '/img/favicon.ico',
       defaultLocale: 'root',
       locales: {

@@ -74,6 +74,11 @@ export function getTagGroups(posts: BlogPost[]): TagGroup[] {
       else groups.set(slug, { slug, label: tag, posts: [post] });
     }
   }
+  for (const group of groups.values()) {
+    group.posts.sort(
+      (a, b) => b.update.getTime() - a.update.getTime() || a.title.localeCompare(b.title)
+    );
+  }
   return [...groups.values()].sort(
     (a, b) => b.posts.length - a.posts.length || a.label.localeCompare(b.label)
   );

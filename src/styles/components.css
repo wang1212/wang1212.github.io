@@ -1473,6 +1473,67 @@ site-search button[data-close-modal] {
   font-variant-numeric: tabular-nums;
 }
 
+.home-projects {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.project-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.project-list li {
+  display: flex;
+}
+
+.project-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  width: 100%;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--sl-color-hairline);
+  border-radius: 0.5rem;
+  text-decoration: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.project-item:hover {
+  border-color: var(--sl-color-text-accent);
+  background-color: var(--sl-color-gray-7);
+  text-decoration: none;
+}
+
+.project-name {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-family: var(--sl-font-mono);
+  font-size: 0.85rem;
+  color: var(--sl-color-white);
+}
+
+.project-item:hover .project-name {
+  color: var(--sl-color-text-accent);
+}
+
+.project-arrow {
+  color: var(--sl-color-gray-4);
+  font-size: 0.72rem;
+}
+
+.project-desc {
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--sl-color-gray-3);
+}
+
 .home-latest {
   display: flex;
   flex-direction: column;
@@ -1503,4 +1564,10 @@ site-search button[data-close-modal] {
 .home-section-head a:hover {
   text-decoration: underline;
   text-underline-offset: 2px;
+}
+
+@media (max-width: 49.999rem) {
+  .project-list {
+    grid-template-columns: 1fr;
+  }
 }
