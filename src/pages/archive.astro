@@ -1,0 +1,422 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { getPosts, getTagCounts, formatDate } from '../lib/posts';
+
+const posts = await getPosts();
+const tagCounts = getTagCounts(posts);
+const serialized = posts.map((p) => ({
+  title: p.title,
+  url: p.url,
+  date: p.date.toISOString(),
+  update: p.update.toISOString(),
+  dateLabel: formatDate(p.date, true),
+  updateLabel: formatDate(p.update, true),
+  tags: p.tags,
+  description: p.description,
+}));
+
+const sortedByUpdate = [...serialized].sort((a, b) => b.update.localeCompare(a.update));
+const groupMap = new Map<string, typeof serialized>();
+for (const post of sortedByUpdate) {
+  const year = String(new Date(post.update).getUTCFullYear());
+  if (!groupMap.has(year)) groupMap.set(year, []);
+  groupMap.get(year)!.push(post);
+}
+const groups = [...groupMap.entries()].sort((a, b) => Number(b[0]) - Number(a[0]));
+const availableYears = [
+  ...new Set(
+    serialized.flatMap((p) => [
+      new Date(p.date).getUTCFullYear(),
+      new Date(p.update).getUTCFullYear(),
+    ])
+  ),
+].sort((a, b) => b - a);
+
+const maxTagCount = Math.max(1, ...tagCounts.map(([, count]) => count));
+const descriptions = [
+  '人不应该是插在花瓶里供人观赏的静物，而是蔓延在草原上随风起舞的韵律。',
+  '其实我们每个人的生活都是一个世界，即使最平凡的人也要为他生活的那个世界而奋斗。',
+  '人一辈子最珍贵的品质其实就两样：一个是热血，一个是天真。',
+  '我们走过的每一步不一定是完美的，但每一步都有值得深思的意义。',
+  '做生活的导演，不成；次之，做演员；再次之，做观众。',
+];
+---
+
+<StarlightPage
+  frontmatter={{
+    title: '岁月留痕',
+    description: '文章归档与统计',
+    pagefind: false,
+  }}
+  hasSidebar={false}
+>
+  <div class="archive-page">
+    <header class="archive-hero">
+      <h1>岁月留痕</h1>
+      <p class="archive-desc">
+        <span id="typed-desc"></span><span class="terminal-cursor">█</span>
+      </p>
+    </header>
+
+    <section class="archive-stats">
+      <div class="archive-toolbar">
+        <div class="archive-modes" role="group" aria-label="统计视图">
+          <button type="button" data-mode="activityCalendar" class="active">活动日历</button>
+          <button type="button" data-mode="tagCloud">标签云</button>
+          <button type="button" data-mode="tagList">标签列表</button>
+        </div>
+        <div class="archive-year-wrap" id="year-wrap">
+          <label for="archive-year">年份</label>
+          <select id="archive-year">
+            {availableYears.map((year) => <option value={year}>{year}年</option>)}
+          </select>
+        </div>
+        <input
+          id="archive-search"
+          class="archive-search"
+          type="search"
+          placeholder="输入关键字搜索..."
+          aria-label="搜索文章"
+        />
+      </div>
+
+      <div id="calendar-view" class="archive-view">
+        <div class="heatmap-months" aria-hidden="true">
+          {Array.from({ length: 12 }, (_, i) => <span>{i + 1}月</span>)}
+        </div>
+        <div id="calendar" class="heatmap"></div>
+        <div class="heatmap-legend">
+          <span>少</span>
+          <i class="heat-0"></i><i class="heat-1"></i><i class="heat-2"></i><i class="heat-3"></i><i class="heat-4"></i>
+          <span>多</span>
+        </div>
+      </div>
+
+      <div id="tagcloud-view" class="archive-view hidden">
+        <div class="tag-cloud">
+          {tagCounts.filter(([, count]) => count > 1).map(([tag, count]) => (
+            <button
+              type="button"
+              class="tag-cloud-item"
+              data-tag={tag}
+              style={`font-size:${(0.85 + (count / maxTagCount) * 1.4).toFixed(2)}rem`}
+            >{tag}</button>
+          ))}
+        </div>
+      </div>
+
+      <div id="taglist-view" class="archive-view hidden">
+        <div class="tag-list">
+          {tagCounts.map(([tag, count]) => (
+            <button type="button" class="tag-list-item" data-tag={tag}>
+              {tag}{count > 1 && <span>{count}</span>}
+            </button>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="archive-list-section">
+      <div class="archive-list-bar">
+        <div class="archive-sort">
+          <button type="button" data-sort="date">发布时间</button>
+          <button type="button" data-sort="update" class="active">更新时间</button>
+        </div>
+        <div class="archive-active-filters" id="archive-filters">
+          <span class="badge" id="archive-count">{serialized.length} 篇</span>
+        </div>
+      </div>
+
+      <div id="archive-list" class="archive-list">
+        {groups.map(([year, yearPosts]) => (
+          <section class="archive-year" data-year={year}>
+            <h2>{year}</h2>
+            <ul>
+              {yearPosts.map((post) => (
+                <li
+                  class="archive-post"
+                  data-date={post.date}
+                  data-update={post.update}
+                  data-tags={JSON.stringify(post.tags)}
+                  data-title={post.title}
+                  data-description={post.description}
+                >
+                  <a href={post.url}>
+                    <span class="archive-post-date">{post.updateLabel}</span>
+                    <span class="archive-post-title">{post.title}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
+    </section>
+  </div>
+
+  <script type="application/json" id="archive-data" set:html={JSON.stringify(serialized)} />
+  <script type="application/json" id="archive-descriptions" set:html={JSON.stringify(descriptions)} />
+</StarlightPage>
+
+<script>
+  const dataEl = document.getElementById('archive-data');
+  const posts = dataEl ? JSON.parse(dataEl.textContent || '[]') : [];
+  const descEl = document.getElementById('archive-descriptions');
+  const descriptions = descEl ? JSON.parse(descEl.textContent || '[]') : [];
+
+  const $ = (sel) => document.querySelector(sel);
+  const $$ = (sel) => [...document.querySelectorAll(sel)];
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  const state = {
+    tag: null,
+    date: null,
+    search: '',
+    sortBy: 'update',
+    mode: 'activityCalendar',
+    calendarYear: Number($('#archive-year')?.value || new Date().getFullYear()),
+    expanded: new Set(),
+  };
+
+  const dayOf = (iso) => iso.slice(0, 10);
+
+  function syncUrl() {
+    const params = new URLSearchParams();
+    if (state.tag) params.set('tag', state.tag);
+    if (state.date) params.set('date', state.date);
+    if (state.search) params.set('search', state.search);
+    const qs = params.toString();
+    history.replaceState(null, '', `${location.pathname}${qs ? `?${qs}` : ''}`);
+  }
+
+  function filteredPosts() {
+    const q = state.search.trim().toLowerCase();
+    return posts.filter((post) => {
+      if (state.tag && !post.tags.includes(state.tag)) return false;
+      if (state.date) {
+        if (dayOf(post.date) !== state.date && dayOf(post.update) !== state.date) return false;
+      }
+      if (q) {
+        const hay = `${post.title} ${post.description} ${post.tags.join(' ')}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+  }
+
+  function renderFilters(count) {
+    const wrap = $('#archive-filters');
+    if (!wrap) return;
+    let html = `<span class="badge">${count} 篇</span>`;
+    if (state.tag) html += `<button type="button" class="badge badge-clear" data-clear="tag">${esc(state.tag)} ×</button>`;
+    if (state.date) html += `<button type="button" class="badge badge-clear" data-clear="date">${esc(state.date)} ×</button>`;
+    if (state.search) html += `<button type="button" class="badge badge-clear" data-clear="search">关键字: ${esc(state.search)} ×</button>`;
+    wrap.innerHTML = html;
+  }
+
+  function renderList() {
+    const list = $('#archive-list');
+    if (!list) return;
+    const filtered = filteredPosts();
+    renderFilters(filtered.length);
+
+    const sorted = [...filtered].sort((a, b) => {
+      const field = state.sortBy === 'date' ? 'date' : 'update';
+      return b[field].localeCompare(a[field]);
+    });
+    const map = new Map();
+    for (const post of sorted) {
+      const year = String(new Date(state.sortBy === 'date' ? post.date : post.update).getUTCFullYear());
+      if (!map.has(year)) map.set(year, []);
+      map.get(year).push(post);
+    }
+    const groups = [...map.entries()].sort((a, b) => Number(b[0]) - Number(a[0]));
+
+    if (groups.length === 0) {
+      list.innerHTML = '<p class="archive-empty">没有匹配的文章</p>';
+      return;
+    }
+
+    list.innerHTML = groups
+      .map(([year, yearPosts]) => {
+        const expanded = state.expanded.has(year);
+        const shown = expanded ? yearPosts : yearPosts.slice(0, 10);
+        const rest = yearPosts.length - shown.length;
+        const items = shown
+          .map((post) => {
+            const label = state.sortBy === 'date' ? post.dateLabel : post.updateLabel;
+            return `<li class="archive-post"><a href="${esc(post.url)}"><span class="archive-post-date">${esc(label)}</span><span class="archive-post-title">${esc(post.title)}</span></a></li>`;
+          })
+          .join('');
+        const more =
+          yearPosts.length > 10
+            ? `<button type="button" class="archive-more" data-expand-year="${year}">${expanded ? '收起部分文章' : `展开其余 ${rest} 篇...`}</button>`
+            : '';
+        return `<section class="archive-year" data-year="${year}"><h2>${year}</h2><ul>${items}</ul>${more}</section>`;
+      })
+      .join('');
+  }
+
+  function renderCalendar() {
+    const container = $('#calendar');
+    if (!container) return;
+    const year = state.calendarYear;
+    const counts = new Map();
+    for (const post of posts) {
+      const seen = new Set();
+      for (const iso of [post.date, post.update]) {
+        const d = dayOf(iso);
+        if (d.startsWith(`${year}-`) && !seen.has(d)) {
+          counts.set(d, (counts.get(d) || 0) + 1);
+          seen.add(d);
+        }
+      }
+    }
+    const first = new Date(Date.UTC(year, 0, 1));
+    const daysInYear = (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0 ? 366 : 365;
+    const offset = first.getUTCDay();
+    const cells = [];
+    for (let i = 0; i < offset; i++) cells.push('<i class="heat-empty"></i>');
+    for (let i = 0; i < daysInYear; i++) {
+      const d = new Date(Date.UTC(year, 0, 1 + i));
+      const iso = d.toISOString().slice(0, 10);
+      const count = counts.get(iso) || 0;
+      const level = count > 4 ? 4 : count;
+      const selected = state.date === iso ? ' selected' : '';
+      const title = `${iso} · ${count} 篇文章`;
+      cells.push(`<i class="heat-${level}${selected}" data-heat-date="${iso}" title="${title}"></i>`);
+    }
+    container.innerHTML = cells.join('');
+  }
+
+  function setTag(tag) {
+    state.tag = state.tag === tag ? null : tag;
+    state.date = null;
+    syncUrl();
+    updateActiveTags();
+    renderCalendar();
+    renderList();
+  }
+
+  function updateActiveTags() {
+    $$('[data-tag]').forEach((el) => el.classList.toggle('active', el.getAttribute('data-tag') === state.tag));
+  }
+
+  // Event delegation
+  document.addEventListener('click', (e) => {
+    const target = e.target instanceof Element ? e.target : null;
+    if (!target) return;
+    const modeBtn = target.closest('[data-mode]');
+    if (modeBtn) {
+      state.mode = modeBtn.getAttribute('data-mode');
+      $$('[data-mode]').forEach((b) => b.classList.toggle('active', b === modeBtn));
+      $('#calendar-view')?.classList.toggle('hidden', state.mode !== 'activityCalendar');
+      $('#tagcloud-view')?.classList.toggle('hidden', state.mode !== 'tagCloud');
+      $('#taglist-view')?.classList.toggle('hidden', state.mode !== 'tagList');
+      $('#year-wrap')?.classList.toggle('hidden', state.mode !== 'activityCalendar');
+      return;
+    }
+    const tagBtn = target.closest('[data-tag]');
+    if (tagBtn) {
+      setTag(tagBtn.getAttribute('data-tag'));
+      return;
+    }
+    const heat = target.closest('[data-heat-date]');
+    if (heat) {
+      const date = heat.getAttribute('data-heat-date');
+      state.date = state.date === date ? null : date;
+      state.tag = null;
+      syncUrl();
+      updateActiveTags();
+      renderCalendar();
+      renderList();
+      return;
+    }
+    const sortBtn = target.closest('[data-sort]');
+    if (sortBtn) {
+      state.sortBy = sortBtn.getAttribute('data-sort');
+      $$('[data-sort]').forEach((b) => b.classList.toggle('active', b === sortBtn));
+      renderList();
+      return;
+    }
+    const clearBtn = target.closest('[data-clear]');
+    if (clearBtn) {
+      const key = clearBtn.getAttribute('data-clear');
+      if (key === 'tag') state.tag = null;
+      if (key === 'date') state.date = null;
+      if (key === 'search') {
+        state.search = '';
+        const input = $('#archive-search');
+        if (input) input.value = '';
+      }
+      syncUrl();
+      updateActiveTags();
+      renderCalendar();
+      renderList();
+      return;
+    }
+    const expandBtn = target.closest('[data-expand-year]');
+    if (expandBtn) {
+      const year = expandBtn.getAttribute('data-expand-year');
+      if (state.expanded.has(year)) state.expanded.delete(year);
+      else state.expanded.add(year);
+      renderList();
+    }
+  });
+
+  $('#archive-year')?.addEventListener('change', (e) => {
+    state.calendarYear = Number(e.target.value);
+    renderCalendar();
+  });
+
+  $('#archive-search')?.addEventListener('input', (e) => {
+    state.search = e.target.value;
+    syncUrl();
+    renderList();
+  });
+
+  // Initialize from URL
+  const params = new URLSearchParams(location.search);
+  state.tag = params.get('tag');
+  state.date = params.get('date');
+  state.search = params.get('search') || '';
+  const searchInput = $('#archive-search');
+  if (searchInput && state.search) searchInput.value = state.search;
+
+  updateActiveTags();
+  renderCalendar();
+  renderList();
+
+  // Terminal typewriter
+  const typedEl = $('#typed-desc');
+  if (typedEl && descriptions.length > 0) {
+    let descIndex = 0;
+    let charIndex = 0;
+    let deleting = false;
+    const tick = () => {
+      const text = descriptions[descIndex];
+      if (!deleting) {
+        charIndex++;
+        typedEl.textContent = text.slice(0, charIndex);
+        if (charIndex >= text.length) {
+          deleting = true;
+          setTimeout(tick, 5000);
+          return;
+        }
+        setTimeout(tick, 40);
+      } else {
+        charIndex -= 3;
+        typedEl.textContent = text.slice(0, Math.max(0, charIndex));
+        if (charIndex <= 0) {
+          deleting = false;
+          descIndex = (descIndex + 1) % descriptions.length;
+          charIndex = 0;
+          setTimeout(tick, 300);
+          return;
+        }
+        setTimeout(tick, 15);
+      }
+    };
+    tick();
+  }
+</script>

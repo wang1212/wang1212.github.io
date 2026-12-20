@@ -1,0 +1,88 @@
+---
+const year = new Date().getFullYear();
+const links = [
+  { href: '/blog/', label: '博客' },
+  { href: '/archive/', label: '归档' },
+  { href: '/timeline/', label: '历程' },
+  { href: '/record/', label: '记录' },
+  { href: '/blog/rss.xml', label: 'RSS' },
+  { href: 'https://github.com/wang1212', label: 'GitHub' },
+  { href: 'https://gitee.com/i_wang1212', label: 'Gitee' },
+  { href: 'mailto:mrwang1212@126.com', label: 'Email' },
+];
+---
+
+<footer class="site-footer">
+  <div class="inner">
+    <div class="topRow">
+      <span class="brand">&gt;_</span>
+      <span class="copyright">© {year} 不如怀念 · Built with Astro &amp; Starlight</span>
+    </div>
+    <div class="links">
+      {links.map((link, i) => (
+        <>
+          {i > 0 && <span class="sep">·</span>}
+          <a
+            href={link.href}
+            class="link"
+            target={link.href.startsWith('http') ? '_blank' : undefined}
+            rel={link.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+          >{link.label}</a>
+        </>
+      ))}
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--sl-color-hairline);
+    padding: 1.5rem;
+    margin-top: 2rem;
+  }
+
+  .inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: var(--sl-font-mono);
+    font-size: 0.8rem;
+    color: var(--sl-color-gray-3);
+  }
+
+  .topRow {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+  }
+
+  .brand {
+    color: var(--sl-color-text-accent);
+    font-weight: 700;
+  }
+
+  .links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.3rem;
+  }
+
+  .link {
+    color: var(--sl-color-gray-2);
+    text-decoration: none;
+    transition: color 0.15s ease;
+  }
+
+  .link:hover {
+    color: var(--sl-color-text-accent);
+    text-decoration: none;
+  }
+
+  .sep {
+    color: var(--sl-color-gray-4);
+    opacity: 0.5;
+  }
+</style>

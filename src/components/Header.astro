@@ -1,0 +1,79 @@
+---
+import Search from '@astrojs/starlight/components/Search.astro';
+import SiteTitle from '@astrojs/starlight/components/SiteTitle.astro';
+import SocialIcons from '@astrojs/starlight/components/SocialIcons.astro';
+import ThemeSelect from '@astrojs/starlight/components/ThemeSelect.astro';
+import LanguageSelect from '@astrojs/starlight/components/LanguageSelect.astro';
+---
+
+<div class="header">
+  <div class="title-wrapper sl-flex"><SiteTitle /></div>
+  <nav class="site-nav" aria-label="主导航">
+    <a href="/blog/">博客</a>
+    <a href="/archive/">归档</a>
+    <a href="/timeline/">历程</a>
+    <a href="/record/">记录</a>
+  </nav>
+  <div class="sl-flex print:hidden"><Search /></div>
+  <div class="sl-hidden md:sl-flex print:hidden right-group">
+    <div class="sl-flex social-icons"><SocialIcons /></div>
+    <ThemeSelect />
+    <LanguageSelect />
+  </div>
+</div>
+
+<style>
+  .header {
+    display: flex;
+    gap: var(--sl-nav-gap);
+    justify-content: space-between;
+    align-items: center;
+    height: 100%;
+  }
+
+  .title-wrapper {
+    overflow: clip;
+    padding: 0.25rem;
+    margin: -0.25rem;
+    min-width: 0;
+  }
+
+  .site-nav {
+    display: none;
+    align-items: center;
+    gap: 1rem;
+    font-family: var(--sl-font-mono);
+    font-size: var(--sl-text-sm);
+    white-space: nowrap;
+  }
+
+  .site-nav a {
+    color: var(--sl-color-gray-2);
+    text-decoration: none;
+    transition: color 0.15s ease;
+  }
+
+  .site-nav a:hover {
+    color: var(--sl-color-text-accent);
+  }
+
+  .right-group,
+  .social-icons {
+    gap: 1rem;
+    align-items: center;
+  }
+
+  .social-icons::after {
+    content: '';
+    height: 2rem;
+    border-inline-end: 1px solid var(--sl-color-hairline);
+  }
+
+  @media (min-width: 50rem) {
+    .site-nav {
+      display: flex;
+      margin-inline-end: auto;
+      padding-inline-start: 1rem;
+    }
+  }
+</style>
