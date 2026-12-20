@@ -152,6 +152,11 @@ const links = [
     return target.closest<HTMLElement>('.expressive-code .frame.has-title .title');
   };
 
+  const findAnchorLink = (target: EventTarget | null) => {
+    if (!(target instanceof Element)) return null;
+    return target.closest<HTMLAnchorElement>('.sl-markdown-content .sl-anchor-link');
+  };
+
   document.addEventListener('click', async (event) => {
     const button = findCopyButton(event.target);
     if (button) {
@@ -160,11 +165,22 @@ const links = [
     }
 
     const title = findCodeTitle(event.target);
-    if (!title || window.getSelection()?.toString()) return;
-    const text = title.textContent?.trim();
-    if (!text || !(await copyText(text))) return;
-    title.classList.add('is-copied');
-    window.setTimeout(() => title.classList.remove('is-copied'), 1500);
+    if (title) {
+      if (window.getSelection()?.toString()) return;
+      const text = title.textContent?.trim();
+      if (!text || !(await copyText(text))) return;
+      title.classList.add('is-copied');
+      window.setTimeout(() => title.classList.remove('is-copied'), 1500);
+      return;
+    }
+
+    const anchor = findAnchorLink(event.target);
+    if (!anchor) return;
+    const href = anchor.getAttribute('href');
+    if (!href) return;
+    if (!(await copyText(new URL(href, window.location.href).href))) return;
+    anchor.classList.add('is-copied');
+    window.setTimeout(() => anchor.classList.remove('is-copied'), 1500);
   });
 
   const observer = new MutationObserver((mutations) => {
