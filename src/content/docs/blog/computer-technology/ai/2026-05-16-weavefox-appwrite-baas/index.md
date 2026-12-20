@@ -1,8 +1,8 @@
 ---
 title: WeaveFox AI 全栈应用交付架构解析：Appwrite BaaS
 date: 2026-05-16 13:39:00
-update: 2026-05-16 13:39:00
-lastUpdated: 2026-05-16 13:39:00
+update: 2026-12-20 13:18:32
+lastUpdated: 2026-12-20 13:18:32
 authors: wang1212
 tags:
   - "计算机技术"
@@ -20,6 +20,7 @@ excerpt: "在 Weavefox 中，通过 Vibe Coding 方式可以构建 AI 全栈应�
 在 Weavefox 中，通过 Vibe Coding 方式可以构建 AI 全栈应用——即支持后端逻辑与持久化存储，实现从“一段前端代码”到“一个线上运行产品”的端到端交付，支撑这些实现的背后是 AI 时代的应用基建 BaaS（Backend as a Service）。
 
 ![cloud](/blog-assets/computer-technology/ai/2026-05-16-weavefox-appwrite-baas/img-cloud.png)
+
 WeaveFox 目前已经深度接入 OceanBase 托管的 Appwrite 服务，并通过用户授权的方式集成 Supabase 服务。
 
 ## BaaS 是什么？
