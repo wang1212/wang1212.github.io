@@ -66,8 +66,7 @@ const descriptions = [
           <button type="button" data-mode="tagList">标签列表</button>
         </div>
         <div class="archive-year-wrap" id="year-wrap">
-          <label for="archive-year">年份</label>
-          <select id="archive-year">
+          <select id="archive-year" aria-label="年份">
             {availableYears.map((year) => <option value={year}>{year}年</option>)}
           </select>
         </div>
