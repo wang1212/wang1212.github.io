@@ -1619,7 +1619,8 @@ site-search button[data-close-modal] {
   color: var(--theme-accent-contrast);
 }
 
-.home-projects {
+.home-projects,
+.home-products {
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
