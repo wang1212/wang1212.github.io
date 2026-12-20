@@ -1,0 +1,72 @@
+---
+import SocialIcon from './SocialIcon.astro';
+import { author } from '../data/author';
+
+interface Props {
+  headingLevel?: 'h1' | 'h2';
+}
+
+const { headingLevel = 'h1' } = Astro.props;
+const Heading = headingLevel;
+---
+
+<article class="profile-card" aria-label={`${author.name} 的名片`}>
+  <div class="profile-card-bar" aria-hidden="true">
+    <span class="profile-card-dots"><span></span><span></span><span></span></span>
+    <span class="profile-card-path">~/wang1212</span>
+  </div>
+  <div class="profile-card-body">
+    <a
+      class="profile-card-avatar-link"
+      href={author.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={author.name}
+    >
+      <img
+        class="profile-card-avatar"
+        src={author.picture}
+        alt={author.name}
+        width="104"
+        height="104"
+        loading="eager"
+      />
+    </a>
+    <div class="profile-card-info">
+      <p class="profile-card-eyebrow"><span aria-hidden="true">$</span> whoami</p>
+      <Heading class="profile-card-name">{author.name}</Heading>
+      <p class="profile-card-meta">
+        <a
+          class="profile-card-handle"
+          href={author.url}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {author.handle}
+        </a>
+        <span class="profile-card-sep" aria-hidden="true">/</span>
+        <span class="profile-card-title">{author.title}</span>
+      </p>
+      <p class="profile-card-bio">{author.bio}</p>
+    </div>
+  </div>
+  <div class="profile-card-foot">
+    <div class="profile-card-socials">
+      {
+        author.socials.map((social) => (
+          <a
+            class="profile-card-social"
+            href={social.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={social.label}
+            title={social.label}
+          >
+            <SocialIcon icon={social.icon} size={18} />
+          </a>
+        ))
+      }
+    </div>
+    <span class="profile-card-site">{author.site}</span>
+  </div>
+</article>

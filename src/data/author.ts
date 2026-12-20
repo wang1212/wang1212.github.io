@@ -8,7 +8,9 @@ export const author = {
   name: '不如怀念',
   handle: '@wang1212',
   title: '全栈 Builder',
-  picture: '/img/authors/wang1212.png',
+  bio: '探索 AI-native 工作流、独立开发与一人公司实践。',
+  site: 'wang1212.dev',
+  picture: '/img/authors/wang1212.jpg',
   url: 'https://github.com/wang1212',
   socials: [
     { label: 'GitHub', href: 'https://github.com/wang1212', icon: 'github' },

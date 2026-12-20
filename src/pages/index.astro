@@ -2,8 +2,7 @@
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import ArrowIcon from '../components/ArrowIcon.astro';
 import PostList from '../components/PostList.astro';
-import SocialIcon from '../components/SocialIcon.astro';
-import { author } from '../data/author';
+import ProfileCard from '../components/ProfileCard.astro';
 import { projects } from '../data/projects';
 import { getPosts } from '../lib/posts';
 
@@ -24,33 +23,7 @@ const latestPosts = [...posts]
 >
   <div class="home-page not-content">
     <section class="home-hero">
-      <p class="home-eyebrow"><span aria-hidden="true">$</span> whoami</p>
-      <h1 class="home-title">不如怀念</h1>
-      <div class="home-socials">
-        <a
-          class="home-handle"
-          href={author.url}
-          target="_blank"
-          rel="noopener noreferrer"
-        >{author.handle}</a>
-        <span class="home-social-links">
-          {author.socials.map((social) => (
-            <a
-              class="home-social"
-              href={social.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={social.label}
-              title={social.label}
-            >
-              <SocialIcon icon={social.icon} />
-            </a>
-          ))}
-        </span>
-      </div>
-      <p class="home-bio">
-        全栈 Builder，探索 AI-native 工作流、独立开发与一人公司实践。
-      </p>
+      <ProfileCard />
       <div class="home-actions">
         <a class="home-action home-action-primary" href="/archive/">
           浏览文章 <ArrowIcon />
