@@ -1,7 +1,7 @@
 export interface AuthorSocial {
   label: string;
   href: string;
-  icon: 'github' | 'x' | 'reddit' | 'globe';
+  icon: 'github' | 'x' | 'reddit' | 'xiaohongshu';
 }
 
 export const author = {
@@ -17,7 +17,7 @@ export const author = {
     {
       label: '小红书',
       href: 'https://www.xiaohongshu.com/user/profile/5e4130cb00000000010023fd',
-      icon: 'globe',
+      icon: 'xiaohongshu',
     },
   ] satisfies AuthorSocial[],
 };
