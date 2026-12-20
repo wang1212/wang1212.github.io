@@ -3,10 +3,9 @@ import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import PostList from '../components/PostList.astro';
 import SocialIcon from '../components/SocialIcon.astro';
 import { author } from '../data/author';
-import { formatDate, getPosts, getTagGroups } from '../lib/posts';
+import { formatDate, getPosts } from '../lib/posts';
 
 const posts = await getPosts();
-const tagGroups = getTagGroups(posts);
 const latestPosts = posts.slice(0, 8);
 const latestUpdate = posts.reduce(
   (latest, post) => (post.update > latest ? post.update : latest),
@@ -61,10 +60,6 @@ const latestUpdate = posts.reduce(
         <div>
           <dt>文章</dt>
           <dd>{posts.length}</dd>
-        </div>
-        <div>
-          <dt>标签</dt>
-          <dd>{tagGroups.length}</dd>
         </div>
         <div>
           <dt>最近更新</dt>
