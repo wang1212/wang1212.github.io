@@ -7,7 +7,7 @@ export async function GET(context: APIContext) {
   const site = context.site ?? 'https://wang1212.dev';
   return rss({
     title: '不如怀念 | 博客',
-    description: '记录 分享 交流 思考',
+    description: '全栈 Builder，探索 AI-native 工作流、独立开发与一人公司实践。',
     site,
     customData: '<language>zh-CN</language>',
     items: posts.map((post) => ({

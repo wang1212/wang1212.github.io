@@ -100,7 +100,14 @@ export default defineConfig({
         starlightImageZoom(),
         starlightLlmsTxt({
           projectName: '不如怀念',
-          description: '个人技术博客，记录 分享 交流 思考。',
+          description: '全栈 Builder，探索 AI-native 工作流、独立开发与一人公司实践。',
+          details:
+            '个人技术博客，内容以中文为主，覆盖 AI 与 Agent 工程、Web 前端、数据可视化、工具实践和个人记录。',
+          optionalLinks: [
+            { label: '首页', url: 'https://wang1212.dev/', description: '个人名片、在做产品、项目与最新文章' },
+            { label: '归档', url: 'https://wang1212.dev/archive/', description: '全部文章索引，支持标签筛选与搜索' },
+            { label: '名片', url: 'https://wang1212.dev/whoami/', description: '个人名片页，支持下载 PNG 与获取嵌入代码' },
+          ],
         }),
       ],
     }),
