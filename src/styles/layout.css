@@ -13,7 +13,6 @@
   --layout-toc-width: 15rem;
   --layout-page-width: 72rem;
   --layout-list-width: 58rem;
-  --layout-mobile-toc-height: 3rem;
 }
 
 @media (min-width: 72rem) {
@@ -53,26 +52,8 @@
   padding-top: var(--layout-nav-clearance);
 }
 
-.site-shell.has-article-toc {
-  --sl-mobile-toc-height: var(--layout-mobile-toc-height);
-}
-
-.site-shell.has-article-toc .site-main {
-  padding-top: calc(var(--layout-nav-clearance) + var(--layout-mobile-toc-height));
-}
-
 html:has(.site-shell.has-article-toc) {
-  scroll-padding-top: calc(1.5rem + var(--layout-nav-clearance) + var(--layout-mobile-toc-height));
-}
-
-@media (min-width: 90rem) {
-  .site-shell.has-article-toc .site-main {
-    padding-top: var(--layout-nav-clearance);
-  }
-
-  html:has(.site-shell.has-article-toc) {
-    scroll-padding-top: calc(1.5rem + var(--layout-nav-clearance));
-  }
+  scroll-padding-top: calc(1.5rem + var(--layout-nav-clearance));
 }
 
 /* ========== Header ========== */

@@ -156,43 +156,61 @@
 }
 
 mobile-starlight-toc nav {
-  top: calc(var(--layout-nav-clearance) - var(--layout-nav-gap));
-  inset-inline: 0;
-  border: 0;
-  border-bottom: 1px solid var(--sl-color-hairline);
-  border-radius: 0;
+  top: auto;
+  bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+  inset-inline: auto;
+  right: 1rem;
+  border: 1px solid var(--theme-nav-border);
+  border-radius: 999px;
   background-color: var(--sl-color-bg-nav);
+  box-shadow: var(--theme-shadow-nav);
   font-family: var(--sl-font-mono);
 }
 
 mobile-starlight-toc summary {
-  padding: 0.5rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: auto;
+  padding: 0.55rem 0.85rem;
   border-bottom: 0;
   font-size: 0.78rem;
 }
 
 mobile-starlight-toc .toggle {
-  padding: 0.35rem 0.6rem 0.35rem 0.8rem;
-  border: 1px solid var(--sl-color-hairline);
-  border-radius: var(--theme-control-radius);
-  background-color: var(--sl-color-gray-6);
+  gap: 0.35rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background-color: transparent;
   color: var(--sl-color-text);
   font-family: var(--sl-font-mono);
   font-size: 0.78rem;
 }
 
 mobile-starlight-toc details[open] .toggle {
-  border-color: var(--theme-accent);
-  color: var(--theme-accent);
+  border: 0;
+  color: var(--sl-color-text-accent);
+}
+
+mobile-starlight-toc .display-current {
+  max-width: 8.5rem;
+  color: var(--sl-color-gray-3);
+  font-size: 0.75rem;
 }
 
 mobile-starlight-toc .dropdown {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 0.5rem);
+  width: min(18rem, calc(100vw - 2rem));
+  max-height: min(60vh, 24rem);
   margin: 0;
-  border: 0;
-  border-top: 1px solid var(--sl-color-hairline);
-  border-radius: 0;
-  max-height: calc(85vh - var(--layout-nav-clearance) - var(--sl-mobile-toc-height) - 1rem);
+  padding: 0.35rem 0.5rem;
+  border: 1px solid var(--theme-nav-border);
+  border-radius: 0.75rem;
   background-color: var(--sl-color-bg-nav);
+  box-shadow: var(--theme-shadow-menu);
   font-family: var(--sl-font-mono);
 }
 
