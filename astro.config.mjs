@@ -58,7 +58,7 @@ export default defineConfig({
           authors: {
             wang1212: {
               name: '不如怀念',
-              title: 'Web 前端工程师 (Web Front-end Engineer)',
+              title: '全栈 Builder',
               picture: '/img/authors/wang1212.png',
               url: 'https://github.com/wang1212',
             },
