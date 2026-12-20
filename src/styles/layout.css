@@ -86,57 +86,72 @@ html:has(.site-shell.has-article-toc) {
 }
 
 .header site-search > button {
-  height: var(--theme-control-height);
-  padding: 0 0.8rem;
-  gap: 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  gap: 0;
+  flex-shrink: 0;
   font-family: var(--sl-font-mono);
   font-size: var(--sl-text-sm);
   line-height: 1;
-  white-space: nowrap;
-  flex-shrink: 0;
   color: var(--theme-header-fg);
-  background-color: var(--sl-color-gray-6);
-  border: 1px solid var(--sl-color-hairline);
-  border-radius: var(--theme-control-radius);
+  background-color: transparent;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  transition: color 0.15s ease, background-color 0.15s ease;
 }
 
 .header site-search > button:hover {
-  color: var(--theme-accent);
-  border-color: var(--theme-accent);
+  color: var(--sl-color-text-accent);
+  background-color: var(--sl-color-gray-6);
 }
 
 .header site-search > button:focus-visible {
-  outline: none;
-  border-color: var(--theme-accent);
+  outline: 2px solid var(--theme-accent);
+  outline-offset: 2px;
 }
 
+.header site-search > button > span,
 .header site-search > button > kbd {
-  gap: 0.2rem;
-  margin-inline-start: 0.25rem;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--sl-color-gray-3);
-  font-family: var(--sl-font-mono);
-  font-size: 0.72rem;
-  line-height: 1;
+  display: none;
 }
 
 .header .dropdown-wrap {
+  height: 2.25rem;
   font-size: var(--sl-text-sm);
   color: var(--theme-header-fg);
 }
 
+.header #theme-select .dropdown-label,
+.header #theme-select .dropdown-caret {
+  display: none;
+}
+
 .header .dropdown-btn {
-  background-color: var(--sl-color-gray-6);
-  border-color: var(--sl-color-hairline);
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  gap: 0;
+  justify-content: center;
+  background-color: transparent;
+  border-color: transparent;
   color: var(--theme-header-fg);
+  transition: color 0.15s ease, background-color 0.15s ease;
 }
 
 .header .dropdown-btn:hover,
 .header .dropdown-wrap.open .dropdown-btn {
-  border-color: var(--theme-accent);
+  background-color: var(--sl-color-gray-6);
+  border-color: transparent;
   color: var(--theme-accent);
+}
+
+.header .dropdown-btn:focus-visible {
+  outline: 2px solid var(--theme-accent);
+  outline-offset: 2px;
 }
 
 /* ========== 页面模板 ========== */
