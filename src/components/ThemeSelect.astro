@@ -7,9 +7,9 @@ import Select from '@astrojs/starlight/components/Select.astro';
 	<Select
 		label={Astro.locals.t('themeSelect.accessibleLabel')}
 		options={[
-			{ label: Astro.locals.t('themeSelect.dark'), selected: true, value: 'dark' },
+			{ label: Astro.locals.t('themeSelect.dark'), selected: false, value: 'dark' },
 			{ label: Astro.locals.t('themeSelect.light'), selected: false, value: 'light' },
-			{ label: Astro.locals.t('themeSelect.auto'), selected: false, value: 'auto' },
+			{ label: Astro.locals.t('themeSelect.auto'), selected: true, value: 'auto' },
 		]}
 		width="6.25em"
 	>
@@ -45,19 +45,21 @@ import Select from '@astrojs/starlight/components/Select.astro';
 	const storageKey = 'starlight-theme';
 
 	const parseTheme = (theme: unknown): Theme =>
-		theme === 'auto' || theme === 'dark' || theme === 'light' ? theme : 'dark';
+		theme === 'auto' || theme === 'dark' || theme === 'light' ? theme : 'auto';
 
 	const loadTheme = (): Theme => {
-		if (typeof localStorage === 'undefined') return 'dark';
+		if (typeof localStorage === 'undefined') return 'auto';
 		const stored = localStorage.getItem(storageKey);
-		if (stored === 'auto') return 'auto';
 		if (stored === 'light' || stored === 'dark') return stored;
-		return 'dark';
+		if (stored === 'auto' || stored === '') return 'auto';
+		const legacy = localStorage.getItem('theme');
+		if (legacy === 'light' || legacy === 'dark') return legacy;
+		return 'auto';
 	};
 
 	function storeTheme(theme: Theme): void {
 		if (typeof localStorage !== 'undefined') {
-			localStorage.setItem(storageKey, theme);
+			localStorage.setItem(storageKey, theme === 'light' || theme === 'dark' ? theme : '');
 		}
 	}
 
