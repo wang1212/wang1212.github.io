@@ -76,6 +76,10 @@ html:not([data-has-sidebar]) {
   display: none;
 }
 
+.content-panel + .content-panel {
+  border-top: none !important;
+}
+
 body {
   background-color: var(--sl-color-bg);
   font-family: var(--sl-font);
