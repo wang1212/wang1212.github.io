@@ -616,6 +616,16 @@ site-search button[data-close-modal] {
   font-size: 0.88rem;
 }
 
+.page-hero p a {
+  color: var(--sl-color-text-accent);
+  text-decoration: none;
+}
+
+.page-hero p a:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 
 .tag {
   font-family: var(--sl-font-mono);

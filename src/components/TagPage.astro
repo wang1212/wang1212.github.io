@@ -28,7 +28,7 @@ const title = page > 1 ? `标签：${tag}（第 ${page} 页）` : `标签：${ta
   <div class="not-content">
     <header class="page-hero">
       <h1>标签：{tag}</h1>
-      <p>共 {total} 篇文章</p>
+      <p>共 {total} 篇文章 · <a href="/blog/tags/">全部标签</a></p>
     </header>
     <PostList
       posts={posts}
