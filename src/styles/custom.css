@@ -214,6 +214,67 @@ site-search dialog {
   outline-color: var(--theme-accent);
 }
 
+/* ========== 文章目录 ========== */
+
+.right-sidebar {
+  border-inline-start: none;
+}
+
+.right-sidebar-panel {
+  font-family: var(--sl-font-mono);
+}
+
+.right-sidebar-panel :where(h2) {
+  margin-bottom: 0.6rem;
+  font-family: var(--sl-font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--sl-color-white);
+}
+
+.right-sidebar-panel :where(a) {
+  padding-block: 0.3rem;
+  font-family: var(--sl-font-mono);
+  font-size: 0.78rem;
+  color: var(--sl-color-gray-3);
+  text-decoration: none;
+}
+
+.right-sidebar-panel :where(a):hover,
+.right-sidebar-panel :where(a)[aria-current='true'] {
+  color: var(--sl-color-text-accent);
+}
+
+mobile-starlight-toc nav {
+  font-family: var(--sl-font-mono);
+}
+
+mobile-starlight-toc summary {
+  padding: 0.5rem 1rem;
+  font-size: 0.78rem;
+}
+
+mobile-starlight-toc .toggle {
+  padding: 0.35rem 0.6rem 0.35rem 0.8rem;
+  border: 1px solid var(--sl-color-hairline);
+  border-radius: var(--theme-control-radius);
+  background-color: var(--sl-color-gray-6);
+  color: var(--sl-color-text);
+  font-family: var(--sl-font-mono);
+  font-size: 0.78rem;
+}
+
+mobile-starlight-toc details[open] .toggle {
+  border-color: var(--theme-accent);
+  color: var(--theme-accent);
+}
+
+mobile-starlight-toc .dropdown {
+  background-color: var(--sl-color-bg-nav);
+  border-color: var(--sl-color-hairline);
+  font-family: var(--sl-font-mono);
+}
+
 /* ========== 文章正文 ========== */
 
 .sl-markdown-content {
@@ -1036,6 +1097,12 @@ site-search dialog {
   flex: 1;
   display: flex;
   flex-direction: column;
+}
+
+@media (min-width: 72rem) {
+  .main-frame > .lg\:sl-flex {
+    flex-direction: row;
+  }
 }
 
 .main-frame .main-pane {

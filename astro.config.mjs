@@ -30,7 +30,7 @@ export default defineConfig({
       },
       sidebar: [],
       pagination: false,
-      tableOfContents: false,
+      tableOfContents: { minHeadingLevel: 2, maxHeadingLevel: 3 },
       routeMiddleware: ['./src/starlightRouteData.ts'],
       customCss: ['./src/styles/theme.css', './src/styles/custom.css'],
       components: {
