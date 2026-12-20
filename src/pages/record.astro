@@ -32,7 +32,7 @@ const years = Object.entries(modules)
 >
   <div class="record-page">
     <header class="page-hero">
-      <h1>记录</h1>
+      <h1 id="_top">记录</h1>
       <p>记录日常小事</p>
     </header>
 
@@ -43,6 +43,7 @@ const years = Object.entries(modules)
       </select>
     </div>
 
+    <div id="record-months" class="heatmap-months" aria-hidden="true"></div>
     <section id="record-calendar" class="heatmap record-heatmap" aria-label="年度活动日历"></section>
     <section id="record-events" class="record-events"></section>
   </div>
@@ -68,10 +69,12 @@ const years = Object.entries(modules)
   }
 
   function renderCalendar() {
+    const monthsEl = document.getElementById('record-months');
     if (!calendarEl) return;
     const dataset = years.find((y) => y.year === currentYear);
     if (!dataset) {
       calendarEl.innerHTML = '';
+      if (monthsEl) monthsEl.innerHTML = '';
       return;
     }
     const counts = new Map();
@@ -81,6 +84,19 @@ const years = Object.entries(modules)
     const first = new Date(Date.UTC(dataset.year, 0, 1));
     const daysInYear = (dataset.year % 4 === 0 && dataset.year % 100 !== 0) || dataset.year % 400 === 0 ? 366 : 365;
     const offset = first.getUTCDay();
+    const weeks = Math.ceil((offset + daysInYear) / 7);
+    const columns = `repeat(${weeks}, minmax(0, 1fr))`;
+    calendarEl.style.gridTemplateColumns = columns;
+    if (monthsEl) {
+      monthsEl.style.gridTemplateColumns = columns;
+      const labels = [];
+      for (let m = 0; m < 12; m++) {
+        const dayIndex = Math.floor((Date.UTC(dataset.year, m, 1) - Date.UTC(dataset.year, 0, 1)) / 86400000);
+        const week = Math.floor((offset + dayIndex) / 7) + 1;
+        labels.push(`<span style="grid-column:${week} / span 2">${m + 1}月</span>`);
+      }
+      monthsEl.innerHTML = labels.join('');
+    }
     const cells = [];
     for (let i = 0; i < offset; i++) cells.push('<i class="heat-empty"></i>');
     for (let i = 0; i < daysInYear; i++) {

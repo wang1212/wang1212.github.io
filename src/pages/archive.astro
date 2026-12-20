@@ -52,7 +52,7 @@ const descriptions = [
 >
   <div class="archive-page">
     <header class="archive-hero">
-      <h1>岁月留痕</h1>
+      <h1 id="_top">岁月留痕</h1>
       <p class="archive-desc">
         <span id="typed-desc"></span><span class="terminal-cursor">█</span>
       </p>
@@ -81,9 +81,7 @@ const descriptions = [
       </div>
 
       <div id="calendar-view" class="archive-view">
-        <div class="heatmap-months" aria-hidden="true">
-          {Array.from({ length: 12 }, (_, i) => <span>{i + 1}月</span>)}
-        </div>
+        <div id="calendar-months" class="heatmap-months" aria-hidden="true"></div>
         <div id="calendar" class="heatmap"></div>
         <div class="heatmap-legend">
           <span>少</span>
@@ -259,6 +257,7 @@ const descriptions = [
 
   function renderCalendar() {
     const container = $('#calendar');
+    const monthsEl = $('#calendar-months');
     if (!container) return;
     const year = state.calendarYear;
     const counts = new Map();
@@ -275,6 +274,19 @@ const descriptions = [
     const first = new Date(Date.UTC(year, 0, 1));
     const daysInYear = (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0 ? 366 : 365;
     const offset = first.getUTCDay();
+    const weeks = Math.ceil((offset + daysInYear) / 7);
+    const columns = `repeat(${weeks}, minmax(0, 1fr))`;
+    container.style.gridTemplateColumns = columns;
+    if (monthsEl) {
+      monthsEl.style.gridTemplateColumns = columns;
+      const labels = [];
+      for (let m = 0; m < 12; m++) {
+        const dayIndex = Math.floor((Date.UTC(year, m, 1) - Date.UTC(year, 0, 1)) / 86400000);
+        const week = Math.floor((offset + dayIndex) / 7) + 1;
+        labels.push(`<span style="grid-column:${week} / span 2">${m + 1}月</span>`);
+      }
+      monthsEl.innerHTML = labels.join('');
+    }
     const cells = [];
     for (let i = 0; i < offset; i++) cells.push('<i class="heat-empty"></i>');
     for (let i = 0; i < daysInYear; i++) {
