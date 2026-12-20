@@ -39,8 +39,9 @@ export default defineConfig({
         './src/styles/components.css',
       ],
       components: {
+        PageFrame: './src/components/PageFrame.astro',
         Header: './src/components/Header.astro',
-        Footer: './src/components/Footer.astro',
+        Footer: './src/components/NoopFooter.astro',
         MarkdownContent: './src/components/MarkdownContent.astro',
         PageTitle: './src/components/PageTitle.astro',
         ThemeProvider: './src/components/ThemeProvider.astro',
