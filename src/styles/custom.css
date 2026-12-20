@@ -469,6 +469,20 @@ mobile-starlight-toc .dropdown {
   color: var(--sl-color-text-accent);
 }
 
+/* ========== 文章页布局 ========== */
+
+main:has(.sl-blog-post-footer) > .content-panel:first-child {
+  padding-bottom: 0;
+}
+
+main:has(.sl-blog-post-footer) > .content-panel:last-child {
+  padding-top: 0.75rem;
+}
+
+main:has(.sl-blog-post-footer) > .content-panel:last-child > .sl-container > .sl-markdown-content {
+  margin-top: 0 !important;
+}
+
 /* ========== 通用页面 Hero ========== */
 
 .page-hero {
