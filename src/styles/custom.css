@@ -652,9 +652,9 @@ site-search dialog {
 }
 
 .archive-year-wrap {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
   height: 2rem;
   margin: 0;
   font-family: var(--sl-font-mono);
@@ -662,7 +662,90 @@ site-search dialog {
   color: var(--sl-color-gray-3);
 }
 
-.archive-year-wrap select,
+.archive-year-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  height: 2rem;
+  margin: 0;
+  padding: 0 0.7rem 0 0.9rem;
+  border: 1px solid var(--sl-color-hairline);
+  border-radius: 2rem;
+  background: transparent;
+  color: var(--sl-color-text);
+  font-family: var(--sl-font-mono);
+  font-size: 0.8rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.archive-year-btn:hover,
+.archive-year-wrap.open .archive-year-btn {
+  border-color: var(--theme-accent);
+  color: var(--theme-accent);
+}
+
+.archive-year-btn:focus-visible {
+  outline: none;
+  border-color: var(--theme-accent);
+}
+
+.archive-year-caret {
+  flex-shrink: 0;
+  transition: transform 0.15s ease;
+}
+
+.archive-year-wrap.open .archive-year-caret {
+  transform: rotate(180deg);
+}
+
+.archive-year-menu {
+  position: absolute;
+  top: calc(100% + 0.35rem);
+  left: 0;
+  z-index: 20;
+  display: none;
+  min-width: 100%;
+  margin: 0;
+  padding: 0.3rem;
+  list-style: none;
+  background: var(--sl-color-bg-nav);
+  border: 1px solid var(--sl-color-hairline);
+  border-radius: 0.75rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+.archive-year-wrap.open .archive-year-menu {
+  display: block;
+}
+
+.archive-year-menu button {
+  display: block;
+  width: 100%;
+  padding: 0.35rem 0.7rem;
+  border: none;
+  border-radius: 0.5rem;
+  background: transparent;
+  color: var(--sl-color-gray-2);
+  font-family: var(--sl-font-mono);
+  font-size: 0.78rem;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.archive-year-menu button:hover {
+  background: var(--sl-color-gray-6);
+  color: var(--theme-accent);
+}
+
+.archive-year-menu button.active {
+  background: var(--theme-accent-soft);
+  color: var(--theme-accent);
+}
+
 .record-toolbar select {
   height: 2rem;
   min-width: 6.5rem;
