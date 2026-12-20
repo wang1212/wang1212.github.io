@@ -106,3 +106,32 @@ const links = [
     }
   }
 </style>
+
+<script>
+  const markCopied = (button: HTMLButtonElement) => {
+    button.classList.add('is-copied');
+    window.setTimeout(() => button.classList.remove('is-copied'), 1500);
+  };
+
+  const findCopyButton = (target: EventTarget | null) => {
+    if (!(target instanceof Element)) return null;
+    return target.closest<HTMLButtonElement>('.expressive-code .copy button');
+  };
+
+  document.addEventListener('click', (event) => {
+    const button = findCopyButton(event.target);
+    if (button?.parentElement?.querySelector('.feedback')) markCopied(button);
+  });
+
+  const observer = new MutationObserver((mutations) => {
+    for (const mutation of mutations) {
+      for (const node of mutation.addedNodes) {
+        if (!(node instanceof Element) || !node.classList.contains('feedback')) continue;
+        const button = node.closest('.copy')?.querySelector<HTMLButtonElement>('button');
+        if (button) markCopied(button);
+      }
+    }
+  });
+
+  observer.observe(document.body, { childList: true, subtree: true });
+</script>

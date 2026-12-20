@@ -178,6 +178,56 @@ a:hover {
   --ec-frm-trmBg: var(--sl-color-gray-7);
   --ec-frm-edTabBarBg: var(--sl-color-gray-6);
   --ec-frm-trmTtbBg: var(--sl-color-gray-6);
+  --ec-frm-edActTabIndTopCol: transparent;
+  --ec-frm-edActTabIndBtmCol: transparent;
+}
+
+.expressive-code .copy .feedback {
+  display: none;
+}
+
+.expressive-code .frame.has-title:not(.is-terminal) .title {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.expressive-code .frame .copy button {
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 0.25rem;
+  background: transparent;
+  opacity: 0.65;
+  transition: opacity 0.15s ease;
+}
+
+.expressive-code .frame .copy button div {
+  background-color: var(--sl-color-gray-6);
+  opacity: 0;
+}
+
+.expressive-code .frame .copy button::before {
+  border: 0;
+}
+
+.expressive-code .frame .copy button::after {
+  margin: 0.4rem;
+}
+
+.expressive-code .frame .copy button:hover,
+.expressive-code .frame .copy button:focus-visible {
+  opacity: 1;
+}
+
+.expressive-code .frame .copy button:hover div,
+.expressive-code .frame .copy button:focus-visible div {
+  opacity: 1;
+}
+
+.expressive-code .frame .copy button.is-copied {
+  --ec-frm-inlBtnFg: var(--theme-accent);
+  --ec-frm-copyIcon: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'black'%20stroke-width%3D'2.5'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Cpath%20d%3D'M20%206%209%2017l-5-5'%2F%3E%3C%2Fsvg%3E");
+  opacity: 1;
 }
 
 /* ========== 文章正文 ========== */
