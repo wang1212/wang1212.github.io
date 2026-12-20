@@ -665,11 +665,12 @@ site-search dialog {
 .archive-year-wrap select,
 .record-toolbar select {
   height: 2rem;
+  min-width: 6.5rem;
   margin: 0;
   box-sizing: border-box;
   font-family: var(--sl-font-mono);
   font-size: 0.8rem;
-  padding: 0 0.6rem;
+  padding: 0 1.75rem 0 0.9rem;
   background: var(--sl-color-gray-6);
   color: var(--sl-color-text);
   border: 1px solid var(--sl-color-hairline);
