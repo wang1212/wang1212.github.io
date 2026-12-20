@@ -1,0 +1,48 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { formatDate, type BlogPost } from '../lib/posts';
+
+interface Props {
+  posts: BlogPost[];
+  page: number;
+  totalPages: number;
+}
+
+const { posts, page, totalPages } = Astro.props;
+const newerHref = page > 1 ? (page === 2 ? '/' : `/page/${page - 1}/`) : null;
+const olderHref = page < totalPages ? `/page/${page + 1}/` : null;
+---
+
+<StarlightPage
+  frontmatter={{
+    title: '首页',
+    description: '记录 分享 交流 思考',
+    template: 'splash',
+    pagefind: false,
+  }}
+  hasSidebar={false}
+>
+  <div class="post-list-page not-content">
+    <div class="post-list">
+      {posts.map((post) => (
+        <a href={post.url} class="post-item">
+          <span class="post-date">{formatDate(post.update)}</span>
+          <span class="post-right">
+            <span class="post-title">{post.title}</span>
+            {post.tags.length > 0 && (
+              <span class="post-tags">
+                {post.tags.map((tag) => <span class="tag">{tag}</span>)}
+              </span>
+            )}
+          </span>
+        </a>
+      ))}
+    </div>
+    {(newerHref || olderHref) && (
+      <nav class="post-pagination" aria-label="博文列表分页导航">
+        {newerHref ? <a href={newerHref} class="post-pager">« 较新的博文</a> : <span />}
+        {olderHref && <a href={olderHref} class="post-pager">较旧的博文 »</a>}
+      </nav>
+    )}
+  </div>
+</StarlightPage>

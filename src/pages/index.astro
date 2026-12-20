@@ -1,60 +1,10 @@
 ---
-import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
-import { getPosts, formatDate } from '../lib/posts';
+import HomePostList from '../components/HomePostList.astro';
+import { getPosts } from '../lib/posts';
 
+const POSTS_PER_PAGE = 10;
 const posts = await getPosts();
-const latest = posts.slice(0, 12);
-const total = posts.length;
-const tagCount = new Set(posts.flatMap((p) => p.tags)).size;
+const totalPages = Math.ceil(posts.length / POSTS_PER_PAGE);
 ---
 
-<StarlightPage
-  frontmatter={{
-    title: '首页',
-    description: '记录 分享 交流 思考',
-    template: 'splash',
-    pagefind: false,
-  }}
->
-  <div class="home-page not-content">
-  <div class="home-hero">
-    <div class="home-terminal">
-      <p class="home-prompt"><span class="prompt">~ $</span> whoami</p>
-      <h1 id="_top">不如怀念</h1>
-      <p class="home-tagline">记录 分享 交流 思考</p>
-      <p class="home-stats">{total} 篇文章 · {tagCount} 个标签</p>
-    </div>
-    <nav class="home-links" aria-label="站点导航">
-      <a href="/blog/" class="home-link home-link-primary">浏览博客 →</a>
-      <a href="/archive/" class="home-link">归档</a>
-      <a href="/timeline/" class="home-link">历程</a>
-      <a href="/record/" class="home-link">记录</a>
-    </nav>
-  </div>
-
-  <section class="home-section">
-    <div class="home-section-head">
-      <h2>最新文章</h2>
-      <a href="/blog/">全部文章 →</a>
-    </div>
-    <ul class="home-posts">
-      {latest.map((post) => (
-        <li class="home-post">
-          <a href={post.url}>
-            <span class="home-post-date">{formatDate(post.date)}</span>
-            <span class="home-post-body">
-              <span class="home-post-title">{post.title}</span>
-              {post.description && <span class="home-post-desc">{post.description}</span>}
-              {post.tags.length > 0 && (
-                <span class="home-post-tags">
-                  {post.tags.map((tag) => <span class="tag">{tag}</span>)}
-                </span>
-              )}
-            </span>
-          </a>
-        </li>
-      ))}
-    </ul>
-  </section>
-  </div>
-</StarlightPage>
+<HomePostList posts={posts.slice(0, POSTS_PER_PAGE)} page={1} totalPages={totalPages} />

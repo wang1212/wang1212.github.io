@@ -1,14 +1,13 @@
 ---
 const year = new Date().getFullYear();
 const links = [
-  { href: '/blog/', label: '博客' },
-  { href: '/archive/', label: '归档' },
-  { href: '/timeline/', label: '历程' },
-  { href: '/record/', label: '记录' },
-  { href: '/blog/rss.xml', label: 'RSS' },
+  { href: 'mailto:mrwang1212@126.com', label: 'Email' },
   { href: 'https://github.com/wang1212', label: 'GitHub' },
   { href: 'https://gitee.com/i_wang1212', label: 'Gitee' },
-  { href: 'mailto:mrwang1212@126.com', label: 'Email' },
+  { href: 'https://wang1212.dev/awesome-favorites-list', label: 'Awesome Favorites List' },
+  { href: 'https://wang1212.dev/the-book-of-ruby', label: 'The Book Of Ruby (ZH)' },
+  { href: 'https://wang1212.dev/echarts-api-docs', label: 'Apache ECharts APIs Guide' },
+  { href: '/blog/rss.xml', label: 'RSS' },
 ];
 ---
 
@@ -36,8 +35,8 @@ const links = [
 
 <style>
   .site-footer {
-    border-top: 1px solid var(--sl-color-hairline);
-    padding: 1.5rem;
+    border-top: none;
+    padding: 1.5rem 1.5rem;
     margin-top: 2rem;
   }
 
@@ -71,7 +70,7 @@ const links = [
   }
 
   .link {
-    color: var(--sl-color-gray-2);
+    color: var(--sl-color-gray-3);
     text-decoration: none;
     transition: color 0.15s ease;
   }

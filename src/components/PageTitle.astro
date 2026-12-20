@@ -1,6 +1,6 @@
 ---
 const pathname = Astro.url.pathname.replace(/\/+$/, '') || '/';
-const hidden = ['/', '/archive', '/timeline', '/record'].includes(pathname);
+const hidden = ['/', '/archive', '/timeline', '/record'].includes(pathname) || /^\/page(\/\d+)?$/.test(pathname);
 const title = Astro.locals.starlightRoute.entry.data.title;
 ---
 
