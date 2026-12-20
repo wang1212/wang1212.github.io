@@ -298,11 +298,6 @@ mobile-starlight-toc a:hover {
   text-decoration: none;
 }
 
-.article-author-social.is-reddit,
-.article-author-social.is-globe {
-  color: var(--sl-color-text-accent);
-}
-
 /* ========== 文章标签 / 上下篇 ========== */
 
 .article-footer {
