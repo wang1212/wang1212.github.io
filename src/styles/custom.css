@@ -243,6 +243,7 @@ site-search dialog {
 .right-sidebar-panel :where(a):hover,
 .right-sidebar-panel :where(a)[aria-current='true'] {
   color: var(--sl-color-text-accent);
+  text-decoration: none;
 }
 
 mobile-starlight-toc nav {
@@ -273,6 +274,11 @@ mobile-starlight-toc .dropdown {
   background-color: var(--sl-color-bg-nav);
   border-color: var(--sl-color-hairline);
   font-family: var(--sl-font-mono);
+}
+
+mobile-starlight-toc a,
+mobile-starlight-toc a:hover {
+  text-decoration: none;
 }
 
 /* ========== 文章正文 ========== */
