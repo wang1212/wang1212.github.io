@@ -311,13 +311,14 @@ mobile-starlight-toc a:hover {
 .article-tags {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
   gap: 0.4rem 0.75rem;
 }
 
-.article-tags-label {
-  color: var(--sl-color-white);
-  font-size: 0.85rem;
+.article-tags-icon {
+  display: inline-flex;
+  align-items: center;
+  color: var(--sl-color-gray-4);
 }
 
 .article-tags-list {
