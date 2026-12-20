@@ -16,8 +16,11 @@
   --sl-color-hairline-light: #d0d7de;
   --sl-color-hairline-shade: #d0d7de;
   --sl-color-text: #3b3f44;
-  --sl-color-text-accent: #0969da;
+  --sl-color-text-accent: #1a7f37;
   --sl-color-text-invert: #ffffff;
+  --sl-color-accent-low: #dafbe1;
+  --sl-color-accent: #1a7f37;
+  --sl-color-accent-high: #116329;
 
   --sl-color-white: #1f2328;
   --sl-color-black: #ffffff;
@@ -50,6 +53,9 @@
   --sl-color-text: #c9d1d9;
   --sl-color-text-accent: #7ee787;
   --sl-color-text-invert: #0d1117;
+  --sl-color-accent-low: #132a17;
+  --sl-color-accent: #7ee787;
+  --sl-color-accent-high: #cdf9d3;
 
   --sl-color-white: #e6edf3;
   --sl-color-black: #0d1117;
@@ -634,9 +640,7 @@ site-search dialog {
 .archive-modes,
 .archive-sort {
   display: inline-flex;
-  border: 1px solid var(--sl-color-hairline);
-  border-radius: 2rem;
-  overflow: hidden;
+  gap: 0.4rem;
 }
 
 .archive-modes button,
@@ -644,15 +648,24 @@ site-search dialog {
   font-family: var(--sl-font-mono);
   font-size: 0.78rem;
   padding: 0.3rem 0.8rem;
-  border: none;
+  border: 1px solid var(--sl-color-hairline);
+  border-radius: 2rem;
   background: transparent;
   color: var(--sl-color-gray-3);
   cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.archive-modes button:hover,
+.archive-sort button:hover {
+  border-color: var(--sl-color-text-accent);
+  color: var(--sl-color-text-accent);
 }
 
 .archive-modes button.active,
 .archive-sort button.active {
   background: var(--sl-color-text-accent);
+  border-color: var(--sl-color-text-accent);
   color: var(--sl-color-text-invert);
 }
 
@@ -747,19 +760,19 @@ site-search dialog {
 }
 
 [data-theme='light'] .heat-1 {
-  background: rgba(9, 105, 218, 0.2);
+  background: rgba(26, 127, 55, 0.2);
 }
 
 [data-theme='light'] .heat-2 {
-  background: rgba(9, 105, 218, 0.4);
+  background: rgba(26, 127, 55, 0.4);
 }
 
 [data-theme='light'] .heat-3 {
-  background: rgba(9, 105, 218, 0.65);
+  background: rgba(26, 127, 55, 0.65);
 }
 
 [data-theme='light'] .heat-4 {
-  background: rgba(9, 105, 218, 0.9);
+  background: rgba(26, 127, 55, 0.9);
 }
 
 .heatmap i[data-heat-date],
