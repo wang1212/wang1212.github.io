@@ -68,6 +68,12 @@ html:has(.site-shell.has-article-toc) {
   }
 }
 
+@media (max-width: 49.999rem) {
+  .site-header {
+    padding-block: 0.3125rem;
+  }
+}
+
 /* ========== Header ========== */
 
 .site-title,
