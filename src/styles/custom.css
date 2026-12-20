@@ -637,6 +637,10 @@ site-search dialog {
   margin-bottom: 1rem;
 }
 
+.archive-toolbar > * {
+  margin: 0;
+}
+
 .archive-modes,
 .archive-sort {
   display: inline-flex;
@@ -688,6 +692,7 @@ site-search dialog {
   align-items: center;
   gap: 0.35rem;
   height: 2rem;
+  margin: 0;
   font-family: var(--sl-font-mono);
   font-size: 0.78rem;
   color: var(--sl-color-gray-3);
@@ -696,6 +701,7 @@ site-search dialog {
 .archive-year-wrap select,
 .record-toolbar select {
   height: 2rem;
+  margin: 0;
   box-sizing: border-box;
   font-family: var(--sl-font-mono);
   font-size: 0.8rem;
@@ -710,6 +716,7 @@ site-search dialog {
   flex: 1;
   min-width: 180px;
   height: 2rem;
+  margin: 0;
   box-sizing: border-box;
   font-family: var(--sl-font-mono);
   font-size: 0.85rem;

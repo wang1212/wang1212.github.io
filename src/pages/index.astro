@@ -16,6 +16,7 @@ const tagCount = new Set(posts.flatMap((p) => p.tags)).size;
     pagefind: false,
   }}
 >
+  <div class="home-page not-content">
   <div class="home-hero">
     <div class="home-terminal">
       <p class="home-prompt"><span class="prompt">~ $</span> whoami</p>
@@ -55,4 +56,5 @@ const tagCount = new Set(posts.flatMap((p) => p.tags)).size;
       ))}
     </ul>
   </section>
+  </div>
 </StarlightPage>
