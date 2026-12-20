@@ -201,6 +201,13 @@ a:hover {
   font-size: 0.9em;
 }
 
+.sl-markdown-content .starlight-aside--note,
+.sl-markdown-content .starlight-aside--tip {
+  --sl-color-asides-text-accent: var(--sl-color-accent-high);
+  --sl-color-asides-border: var(--sl-color-accent);
+  background-color: var(--theme-accent-soft);
+}
+
 .sl-markdown-content .starlight-aside__title {
   font-family: var(--sl-font-mono);
 }
