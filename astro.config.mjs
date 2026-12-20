@@ -65,6 +65,8 @@ export default defineConfig({
         }),
       ],
     }),
-    sitemap(),
+    sitemap({
+      filter: (page) => !/\/record\/?$/.test(page),
+    }),
   ],
 });
