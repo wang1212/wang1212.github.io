@@ -155,19 +155,21 @@ a:hover {
   border-color: var(--theme-accent);
 }
 
-.header starlight-theme-select,
-.header starlight-theme-select select {
-  font-family: var(--sl-font-mono);
+.header .dropdown-wrap {
   font-size: var(--sl-text-sm);
   color: var(--theme-header-fg);
 }
 
-.header starlight-theme-select label {
-  font-family: inherit;
-  color: inherit;
+.header .dropdown-btn {
+  background-color: var(--sl-color-gray-6);
+  border-color: var(--sl-color-hairline);
+  color: var(--theme-header-fg);
+  font-size: var(--sl-text-sm);
 }
 
-.header starlight-theme-select label:hover {
+.header .dropdown-btn:hover,
+.header .dropdown-wrap.open .dropdown-btn {
+  border-color: var(--theme-accent);
   color: var(--theme-accent);
 }
 
@@ -500,7 +502,9 @@ site-search dialog {
   color: var(--sl-color-text-invert);
 }
 
-.archive-year-wrap {
+/* ========== Dropdown ========== */
+
+.dropdown-wrap {
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -511,7 +515,7 @@ site-search dialog {
   color: var(--sl-color-gray-3);
 }
 
-.archive-year-btn {
+.dropdown-btn {
   display: inline-flex;
   align-items: center;
   justify-content: space-between;
@@ -527,34 +531,50 @@ site-search dialog {
   font-size: 0.8rem;
   line-height: 1;
   cursor: pointer;
-  transition: border-color 0.15s ease, color 0.15s ease;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
 }
 
-.archive-year-btn:hover,
-.archive-year-wrap.open .archive-year-btn {
+.dropdown-btn:hover,
+.dropdown-wrap.open .dropdown-btn {
   border-color: var(--theme-accent);
   color: var(--theme-accent);
 }
 
-.archive-year-btn:focus-visible {
+.dropdown-btn:focus-visible {
   outline: none;
   border-color: var(--theme-accent);
 }
 
-.archive-year-caret {
+.dropdown-icon {
+  display: inline-flex;
+  align-items: center;
   flex-shrink: 0;
+  font-size: 0.95rem;
+}
+
+.dropdown-icon-glyph[hidden] {
+  display: none;
+}
+
+.dropdown-label {
+  white-space: nowrap;
+}
+
+.dropdown-caret {
+  flex-shrink: 0;
+  font-size: 0.9rem;
   transition: transform 0.15s ease;
 }
 
-.archive-year-wrap.open .archive-year-caret {
+.dropdown-wrap.open .dropdown-caret {
   transform: rotate(180deg);
 }
 
-.archive-year-menu {
+.dropdown-menu {
   position: absolute;
   top: calc(100% + 0.35rem);
   left: 0;
-  z-index: 20;
+  z-index: 50;
   display: none;
   min-width: 100%;
   margin: 0;
@@ -566,12 +586,19 @@ site-search dialog {
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
 }
 
-.archive-year-wrap.open .archive-year-menu {
+.dropdown-wrap[data-align='end'] .dropdown-menu {
+  left: auto;
+  right: 0;
+}
+
+.dropdown-wrap.open .dropdown-menu {
   display: block;
 }
 
-.archive-year-menu button {
-  display: block;
+.dropdown-option {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
   width: 100%;
   padding: 0.35rem 0.7rem;
   border: none;
@@ -585,14 +612,19 @@ site-search dialog {
   cursor: pointer;
 }
 
-.archive-year-menu button:hover {
+.dropdown-option:hover {
   background: var(--sl-color-gray-6);
   color: var(--theme-accent);
 }
 
-.archive-year-menu button.active {
+.dropdown-option.active {
   background: var(--theme-accent-soft);
   color: var(--theme-accent);
+}
+
+.dropdown-option-icon {
+  flex-shrink: 0;
+  font-size: 0.95rem;
 }
 
 .archive-search {

@@ -1,5 +1,6 @@
 ---
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import Dropdown from '../components/Dropdown.astro';
 
 interface RecordEvent {
   type: number;
@@ -37,27 +38,12 @@ const years = Object.entries(modules)
     </header>
 
     <div class="record-toolbar">
-      <div class="archive-year-wrap" id="record-year-wrap">
-        <button type="button" class="archive-year-btn" id="record-year-btn" aria-haspopup="listbox" aria-expanded="false">
-          <span id="record-year-label">{years[0]?.year}年</span>
-          <svg class="archive-year-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="m6 9 6 6 6-6" />
-          </svg>
-        </button>
-        <ul class="archive-year-menu" id="record-year-menu" role="listbox" aria-label="年份">
-          {years.map((item) => (
-            <li>
-              <button
-                type="button"
-                role="option"
-                data-record-year-option={item.year}
-                class={item.year === years[0]?.year ? 'active' : ''}
-                aria-selected={item.year === years[0]?.year ? 'true' : 'false'}
-              >{item.year}年</button>
-            </li>
-          ))}
-        </ul>
-      </div>
+      <Dropdown
+        id="record-year"
+        label="年份"
+        options={years.map((item) => ({ value: item.year, label: `${item.year}年` }))}
+        selected={years[0]?.year}
+      />
     </div>
 
     <div id="record-months" class="heatmap-months" aria-hidden="true"></div>
@@ -172,37 +158,11 @@ const years = Object.entries(modules)
     renderEvents();
   });
 
-  document.addEventListener('click', (e) => {
-    const target = e.target instanceof Element ? e.target : null;
-    if (!target) return;
-    const wrap = document.getElementById('record-year-wrap');
-    const btn = target.closest('#record-year-btn');
-    if (btn) {
-      const open = wrap?.classList.toggle('open') ?? false;
-      btn.setAttribute('aria-expanded', String(open));
-      return;
-    }
-    const option = target.closest('[data-record-year-option]');
-    if (option) {
-      currentYear = Number(option.getAttribute('data-record-year-option'));
-      selectedDate = null;
-      const label = document.getElementById('record-year-label');
-      if (label) label.textContent = `${currentYear}年`;
-      document.querySelectorAll('[data-record-year-option]').forEach((el) => {
-        const active = Number(el.getAttribute('data-record-year-option')) === currentYear;
-        el.classList.toggle('active', active);
-        el.setAttribute('aria-selected', String(active));
-      });
-      wrap?.classList.remove('open');
-      btn?.setAttribute('aria-expanded', 'false');
-      renderCalendar();
-      renderEvents();
-      return;
-    }
-    if (!target.closest('#record-year-wrap')) {
-      wrap?.classList.remove('open');
-      document.getElementById('record-year-btn')?.setAttribute('aria-expanded', 'false');
-    }
+  document.getElementById('record-year')?.addEventListener('dropdown-change', (e) => {
+    currentYear = Number((e as CustomEvent<{ value: string }>).detail.value);
+    selectedDate = null;
+    renderCalendar();
+    renderEvents();
   });
 
   renderCalendar();

@@ -1,95 +1,65 @@
 ---
-import { Icon } from '@astrojs/starlight/components';
-import Select from '@astrojs/starlight/components/Select.astro';
+import Dropdown from './Dropdown.astro';
+
+const options = [
+  { value: 'auto', label: '自动', icon: 'laptop' as const },
+  { value: 'dark', label: '深色', icon: 'moon' as const },
+  { value: 'light', label: '浅色', icon: 'sun' as const },
+];
 ---
 
-<starlight-theme-select>
-	<Select
-		label={Astro.locals.t('themeSelect.accessibleLabel')}
-		options={[
-			{ label: Astro.locals.t('themeSelect.dark'), selected: false, value: 'dark' },
-			{ label: Astro.locals.t('themeSelect.light'), selected: false, value: 'light' },
-			{ label: Astro.locals.t('themeSelect.auto'), selected: true, value: 'auto' },
-		]}
-		width="6.25em"
-	>
-		<Fragment slot="icon">
-			<Icon name="moon" class="sl-theme-icon-dark" />
-			<Icon name="sun" class="sl-theme-icon-light" />
-			<Icon name="laptop" class="sl-theme-icon-auto" />
-		</Fragment>
-	</Select>
-</starlight-theme-select>
-
-<script
-	is:inline
-	set:html={`(() => {
-		const theme = (typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme'));
-		if (theme) document.querySelectorAll('starlight-theme-select select').forEach((s) => { s.value = theme; });
-	})();`}
-></script>
-
-<style>
-	@layer starlight.components {
-		starlight-theme-select:has([value='dark']:not(:checked)) :global(.sl-theme-icon-dark),
-		starlight-theme-select:has([value='light']:not(:checked)) :global(.sl-theme-icon-light),
-		starlight-theme-select:has([value='auto']:not(:checked)) :global(.sl-theme-icon-auto) {
-			display: none;
-		}
-	}
-</style>
+<Dropdown id="theme-select" label="主题" options={options} selected="auto" align="end" />
 
 <script>
-	type Theme = 'auto' | 'dark' | 'light';
+  type Theme = 'auto' | 'dark' | 'light';
 
-	const storageKey = 'starlight-theme';
+  interface DropdownElement extends HTMLElement {
+    setValue(value: string): void;
+  }
 
-	const parseTheme = (theme: unknown): Theme =>
-		theme === 'auto' || theme === 'dark' || theme === 'light' ? theme : 'auto';
+  interface DropdownChangeEvent extends CustomEvent<{ value: string }> {}
 
-	const loadTheme = (): Theme => {
-		if (typeof localStorage === 'undefined') return 'auto';
-		const stored = localStorage.getItem(storageKey);
-		if (stored === 'light' || stored === 'dark') return stored;
-		if (stored === 'auto' || stored === '') return 'auto';
-		const legacy = localStorage.getItem('theme');
-		if (legacy === 'light' || legacy === 'dark') return legacy;
-		return 'auto';
-	};
+  const storageKey = 'starlight-theme';
 
-	function storeTheme(theme: Theme): void {
-		if (typeof localStorage !== 'undefined') {
-			localStorage.setItem(storageKey, theme === 'light' || theme === 'dark' ? theme : '');
-		}
-	}
+  const parseTheme = (theme: unknown): Theme =>
+    theme === 'auto' || theme === 'dark' || theme === 'light' ? theme : 'auto';
 
-	const getPreferredColorScheme = (): Theme =>
-		matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  const loadTheme = (): Theme => {
+    if (typeof localStorage === 'undefined') return 'auto';
+    const stored = localStorage.getItem(storageKey);
+    if (stored === 'light' || stored === 'dark') return stored;
+    if (stored === 'auto' || stored === '') return 'auto';
+    const legacy = localStorage.getItem('theme');
+    if (legacy === 'light' || legacy === 'dark') return legacy;
+    return 'auto';
+  };
 
-	function onThemeChange(theme: Theme): void {
-		document
-			.querySelectorAll<HTMLSelectElement>('starlight-theme-select select')
-			.forEach((select) => {
-				select.value = theme;
-			});
-		document.documentElement.dataset.theme = theme === 'auto' ? getPreferredColorScheme() : theme;
-		storeTheme(theme);
-	}
+  function storeTheme(theme: Theme): void {
+    if (typeof localStorage !== 'undefined') {
+      localStorage.setItem(storageKey, theme === 'light' || theme === 'dark' ? theme : '');
+    }
+  }
 
-	matchMedia(`(prefers-color-scheme: light)`).addEventListener('change', () => {
-		if (loadTheme() === 'auto') onThemeChange('auto');
-	});
+  const getPreferredColorScheme = (): Theme =>
+    matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
 
-	class StarlightThemeSelect extends HTMLElement {
-		constructor() {
-			super();
-			onThemeChange(loadTheme());
-			this.querySelector('select')?.addEventListener('change', (e) => {
-				if (e.currentTarget instanceof HTMLSelectElement) {
-					onThemeChange(parseTheme(e.currentTarget.value));
-				}
-			});
-		}
-	}
-	customElements.define('starlight-theme-select', StarlightThemeSelect);
+  const dropdown = document.getElementById('theme-select');
+
+  function applyTheme(theme: Theme, persist: boolean): void {
+    (dropdown as DropdownElement | null)?.setValue(theme);
+    document.documentElement.dataset.theme = theme === 'auto' ? getPreferredColorScheme() : theme;
+    if (persist) storeTheme(theme);
+  }
+
+  customElements.whenDefined('custom-dropdown').then(() => {
+    applyTheme(loadTheme(), false);
+  });
+
+  dropdown?.addEventListener('dropdown-change', (event) => {
+    applyTheme(parseTheme((event as DropdownChangeEvent).detail.value), true);
+  });
+
+  matchMedia('(prefers-color-scheme: light)').addEventListener('change', () => {
+    if (loadTheme() === 'auto') applyTheme('auto', false);
+  });
 </script>

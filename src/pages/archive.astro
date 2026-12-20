@@ -1,5 +1,6 @@
 ---
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import Dropdown from '../components/Dropdown.astro';
 import { getPosts, getTagCounts, formatDate } from '../lib/posts';
 
 const posts = await getPosts();
@@ -65,33 +66,12 @@ const descriptions = [
           <button type="button" data-mode="tagCloud">标签云</button>
           <button type="button" data-mode="tagList">标签列表</button>
         </div>
-        <div class="archive-year-wrap" id="year-wrap" data-current-year={availableYears[0]}>
-          <button
-            type="button"
-            class="archive-year-btn"
-            id="archive-year-btn"
-            aria-haspopup="listbox"
-            aria-expanded="false"
-          >
-            <span id="archive-year-label">{availableYears[0]}年</span>
-            <svg class="archive-year-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="m6 9 6 6 6-6" />
-            </svg>
-          </button>
-          <ul class="archive-year-menu" id="archive-year-menu" role="listbox" aria-label="年份">
-            {availableYears.map((year) => (
-              <li>
-                <button
-                  type="button"
-                  role="option"
-                  data-year-option={year}
-                  class={year === availableYears[0] ? 'active' : ''}
-                  aria-selected={year === availableYears[0] ? 'true' : 'false'}
-                >{year}年</button>
-              </li>
-            ))}
-          </ul>
-        </div>
+        <Dropdown
+          id="archive-year"
+          label="年份"
+          options={availableYears.map((year) => ({ value: year, label: `${year}年` }))}
+          selected={availableYears[0]}
+        />
         <input
           id="archive-search"
           class="archive-search"
@@ -193,7 +173,7 @@ const descriptions = [
     search: '',
     sortBy: 'update',
     mode: 'activityCalendar',
-    calendarYear: Number($('#year-wrap')?.getAttribute('data-current-year') || new Date().getFullYear()),
+    calendarYear: Number($('#archive-year')?.getAttribute('data-value') || new Date().getFullYear()),
     expanded: new Set(),
   };
 
@@ -335,40 +315,10 @@ const descriptions = [
     $$('[data-tag]').forEach((el) => el.classList.toggle('active', el.getAttribute('data-tag') === state.tag));
   }
 
-  function closeYearMenu() {
-    const wrap = $('#year-wrap');
-    if (!wrap) return;
-    wrap.classList.remove('open');
-    $('#archive-year-btn')?.setAttribute('aria-expanded', 'false');
-  }
-
   // Event delegation
   document.addEventListener('click', (e) => {
     const target = e.target instanceof Element ? e.target : null;
     if (!target) return;
-    const yearBtn = target.closest('#archive-year-btn');
-    if (yearBtn) {
-      const wrap = $('#year-wrap');
-      const open = wrap?.classList.toggle('open') ?? false;
-      yearBtn.setAttribute('aria-expanded', String(open));
-      return;
-    }
-    const yearOption = target.closest('[data-year-option]');
-    if (yearOption) {
-      const year = Number(yearOption.getAttribute('data-year-option'));
-      state.calendarYear = year;
-      const label = $('#archive-year-label');
-      if (label) label.textContent = `${year}年`;
-      $$('[data-year-option]').forEach((el) => {
-        const active = Number(el.getAttribute('data-year-option')) === year;
-        el.classList.toggle('active', active);
-        el.setAttribute('aria-selected', String(active));
-      });
-      closeYearMenu();
-      renderCalendar();
-      return;
-    }
-    if (!target.closest('#year-wrap')) closeYearMenu();
     const modeBtn = target.closest('[data-mode]');
     if (modeBtn) {
       state.mode = modeBtn.getAttribute('data-mode');
@@ -376,7 +326,7 @@ const descriptions = [
       $('#calendar-view')?.classList.toggle('hidden', state.mode !== 'activityCalendar');
       $('#tagcloud-view')?.classList.toggle('hidden', state.mode !== 'tagCloud');
       $('#taglist-view')?.classList.toggle('hidden', state.mode !== 'tagList');
-      $('#year-wrap')?.classList.toggle('hidden', state.mode !== 'activityCalendar');
+      $('#archive-year')?.classList.toggle('hidden', state.mode !== 'activityCalendar');
       return;
     }
     const tagBtn = target.closest('[data-tag]');
@@ -433,6 +383,11 @@ const descriptions = [
     renderList();
   });
 
+  $('#archive-year')?.addEventListener('dropdown-change', (e) => {
+    state.calendarYear = Number((e as CustomEvent<{ value: string }>).detail.value);
+    renderCalendar();
+  });
+
   // Initialize from URL
   const params = new URLSearchParams(location.search);
   state.tag = params.get('tag');
@@ -440,10 +395,6 @@ const descriptions = [
   state.search = params.get('search') || '';
   const searchInput = $('#archive-search');
   if (searchInput && state.search) searchInput.value = state.search;
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeYearMenu();
-  });
 
   updateActiveTags();
   renderCalendar();
