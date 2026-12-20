@@ -1,6 +1,7 @@
 ---
+import DefaultMarkdownContent from '@astrojs/starlight/components/MarkdownContent.astro';
 import ImageZoom from 'starlight-image-zoom/components/ImageZoom.astro';
-import StarlightBlogMarkdownContent from 'starlight-blog/overrides/MarkdownContent.astro';
+import ArticleFooter from './ArticleFooter.astro';
 import ArticleMeta from './ArticleMeta.astro';
 
 const { entry } = Astro.locals.starlightRoute;
@@ -8,7 +9,8 @@ const isPost = (entry.data as { date?: unknown }).date !== undefined;
 ---
 
 <ImageZoom />
-<StarlightBlogMarkdownContent>
+<DefaultMarkdownContent>
   {isPost && <ArticleMeta />}
   <slot />
-</StarlightBlogMarkdownContent>
+  {isPost && <ArticleFooter />}
+</DefaultMarkdownContent>

@@ -75,3 +75,14 @@ export function formatDate(date: Date, withTime = false): string {
   const mm = String(date.getUTCMinutes()).padStart(2, '0');
   return `${y}-${m}-${d} ${hh}:${mm}`;
 }
+
+export function tagSlug(tag: string): string {
+  const slug = tag
+    .trim()
+    .toLowerCase()
+    .replace(/\s+/g, '-')
+    .replace(/[^\p{L}\p{N}_-]/gu, '')
+    .replace(/-+/g, '-')
+    .replace(/^-|-$/g, '');
+  return slug || encodeURIComponent(tag);
+}

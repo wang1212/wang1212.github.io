@@ -197,10 +197,6 @@ mobile-starlight-toc a:hover {
 
 /* ========== 文章头部 / 作者 ========== */
 
-main:has(.sl-blog-post-footer) .sl-markdown-content > .sl-blog-metadata {
-  display: none;
-}
-
 .article-meta {
   display: flex;
   flex-direction: column;
@@ -297,15 +293,27 @@ main:has(.sl-blog-post-footer) .sl-markdown-content > .sl-blog-metadata {
 
 /* ========== 文章标签 / 上下篇 ========== */
 
-main .sl-blog-tags {
+.article-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-top: 2rem;
+  font-family: var(--sl-font-mono);
+}
+
+.article-tags {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   gap: 0.4rem 0.75rem;
-  font-family: var(--sl-font-mono);
 }
 
-main .sl-blog-tags .sl-blog-tags-list {
+.article-tags-label {
+  color: var(--sl-color-white);
+  font-size: 0.85rem;
+}
+
+.article-tags-list {
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem 0.75rem;
@@ -314,89 +322,53 @@ main .sl-blog-tags .sl-blog-tags-list {
   list-style: none;
 }
 
-main .sl-blog-tags-list li {
+.article-tags-list li {
   display: inline-flex;
   margin: 0;
   padding: 0;
 }
 
-main .sl-blog-tags .sl-blog-tag {
-  margin: 0;
-  padding: 0;
-  border: none;
-  border-radius: 0;
-  background: transparent;
+.article-tag {
   color: var(--sl-color-gray-3);
-  font-family: var(--sl-font-mono);
   font-size: 0.78rem;
   text-decoration: none;
 }
 
-main .sl-blog-tags .sl-blog-tag::before {
+.article-tag::before {
   content: '#';
   color: var(--sl-color-gray-4);
 }
 
-main .sl-blog-tags .sl-blog-tag:hover {
-  border: none;
-  background: transparent;
+.article-tag:hover {
   color: var(--sl-color-text-accent);
   text-decoration: none;
 }
 
-main .sl-blog-tags .sl-blog-tag:hover::before {
+.article-tag:hover::before {
   color: var(--sl-color-text-accent);
 }
 
-.sl-blog-pagination {
-  font-family: var(--sl-font-mono);
-}
-
-.sl-blog-pagination .card-grid {
+.article-prev-next {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 0.5rem 1.5rem;
-}
-
-.sl-blog-pagination .sl-link-card {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 0.45rem;
-  padding: 0;
-  border: none;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-}
-
-.sl-blog-pagination .sl-link-card:has([rel='next']) {
-  margin-inline-start: auto;
-}
-
-.sl-blog-pagination .sl-link-card .stack {
-  display: inline-flex;
-  flex-direction: row;
-  gap: 0;
-}
-
-.sl-blog-pagination .sl-link-card .title {
-  font-family: var(--sl-font-mono);
   font-size: 0.85rem;
-  font-weight: 400;
-  color: var(--sl-color-text-accent);
 }
 
-.sl-blog-pagination .sl-link-card:hover .title {
+.article-prev-next a {
+  color: var(--sl-color-text-accent);
+  text-decoration: none;
+}
+
+.article-prev-next a:hover {
   text-decoration: underline;
   text-underline-offset: 2px;
 }
 
-.sl-blog-pagination .sl-link-card .icon {
-  color: var(--sl-color-text-accent);
-  font-size: 0.9em;
+.article-next {
+  margin-inline-start: auto;
 }
-
 
 /* ========== 通用页面 Hero ========== */
 
@@ -1097,156 +1069,4 @@ main .sl-blog-tags .sl-blog-tag:hover::before {
 
 .post-pager:hover {
   text-decoration: underline;
-}
-
-
-/* ========== 博客列表页紧凑样式 ========== */
-
-main .content-panel .sl-blog-posts {
-  gap: 0;
-}
-
-main .sl-blog-posts .sl-blog-preview {
-  position: relative;
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 0.2rem 0.8rem;
-  padding: 0.4rem 0.6rem 0.4rem 1.5rem;
-  border-bottom: none;
-  transition: background-color 0.15s ease;
-}
-
-main .sl-blog-posts .sl-blog-preview::before {
-  content: '';
-  position: absolute;
-  left: 0.5rem;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 0.6em;
-  height: 1.1em;
-  background-color: var(--sl-color-text-accent);
-  opacity: 0;
-  border-radius: 1px;
-}
-
-main .sl-blog-posts .sl-blog-preview:hover {
-  background-color: var(--sl-color-gray-6);
-}
-
-main .sl-blog-posts .sl-blog-preview:hover::before {
-  opacity: 1;
-  animation: cursor-blink 1s steps(2) infinite;
-}
-
-main .sl-blog-posts .sl-blog-preview-header {
-  display: contents;
-}
-
-main .sl-blog-posts .sl-blog-metadata {
-  grid-column: 1;
-  grid-row: 1;
-  align-self: baseline;
-  display: block;
-  color: var(--sl-color-gray-4);
-  font-family: var(--sl-font-mono);
-  font-size: 0.8rem;
-  white-space: nowrap;
-}
-
-main .sl-blog-posts .sl-blog-metadata-items {
-  font-size: inherit;
-}
-
-main .sl-blog-posts .sl-blog-metadata-secondary,
-main .sl-blog-posts .sl-blog-metadata-authors {
-  display: none;
-}
-
-main .sl-blog-posts .sl-blog-preview-link {
-  grid-column: 2;
-  grid-row: 1;
-  display: block;
-  margin: 0;
-  min-width: 0;
-  text-decoration: none;
-}
-
-main .sl-blog-posts .sl-blog-preview .sl-blog-preview-link .sl-blog-preview-title {
-  margin: 0;
-  padding: 0;
-  border: none;
-  color: var(--sl-color-white);
-  font-family: var(--sl-font-mono);
-  font-size: 0.95rem;
-  font-weight: 500;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-main .sl-blog-posts .sl-blog-preview:hover .sl-blog-preview-link .sl-blog-preview-title {
-  color: var(--sl-color-text-accent);
-}
-
-main .sl-blog-posts .sl-blog-preview-excerpt {
-  display: none;
-}
-
-main .sl-blog-posts .sl-blog-preview-footer {
-  grid-column: 2;
-  grid-row: 2;
-  margin: 0;
-  padding: 0;
-}
-
-main .sl-blog-posts .sl-blog-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem 0.75rem;
-  margin: 0;
-}
-
-main .sl-blog-posts .sl-blog-tags-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem 0.75rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-main .sl-blog-posts .sl-blog-tags-list li {
-  display: inline-flex;
-  margin: 0;
-  padding: 0;
-}
-
-main .sl-blog-posts .sl-blog-tags-label {
-  display: none;
-}
-
-main .sl-blog-posts .sl-blog-tag {
-  margin: 0;
-  padding: 0;
-  border: none;
-  border-radius: 0;
-  background: transparent;
-  color: var(--sl-color-gray-3);
-  font-family: var(--sl-font-mono);
-  font-size: 0.72rem;
-}
-
-main .sl-blog-posts .sl-blog-tag::before {
-  content: '#';
-  color: var(--sl-color-gray-4);
-}
-
-main .sl-blog-posts .sl-blog-tag:hover {
-  border: none;
-  background: transparent;
-  color: var(--sl-color-text-accent);
-}
-
-main .sl-blog-posts .sl-blog-tag:hover::before {
-  color: var(--sl-color-text-accent);
 }

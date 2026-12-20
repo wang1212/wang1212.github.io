@@ -18,11 +18,11 @@ _Open source tools used in my blog._
 
 - [Astro](https://astro.build/)
 - [Starlight](https://starlight.astro.build/)
-- [starlight-blog](https://github.com/HiDeoo/starlight-blog)
 - [Pagefind](https://pagefind.app/)
 - [starlight-llms-txt](https://github.com/delucis/starlight-llms-txt)
 - [astro-mermaid](https://github.com/remcohaszing/astro-mermaid)
 - [starlight-image-zoom](https://github.com/HiDeoo/starlight-image-zoom)
+- [@astrojs/rss](https://docs.astro.build/en/guides/rss/)
 - [@astrojs/sitemap](https://docs.astro.build/en/guides/integrations-guide/sitemap/)
 - [Squoosh](https://squoosh.app/)
 - [Draw.io](https://app.diagrams.net/)

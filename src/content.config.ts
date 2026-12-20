@@ -1,7 +1,6 @@
 import { defineCollection, z } from 'astro:content';
 import { docsLoader, i18nLoader } from '@astrojs/starlight/loaders';
 import { docsSchema, i18nSchema } from '@astrojs/starlight/schema';
-import { blogSchema } from 'starlight-blog/schema';
 
 function postId(rel: string) {
   const clean = rel.replace(/\\/g, '/').replace(/\.(md|mdx)$/, '');
@@ -24,9 +23,13 @@ export const collections = {
       },
     }),
     schema: docsSchema({
-      extend: (context) =>
-        blogSchema(context).extend({
+      extend: () =>
+        z.object({
+          date: z.coerce.date().optional(),
           update: z.union([z.string(), z.date()]).optional(),
+          authors: z.union([z.string(), z.array(z.string())]).optional(),
+          tags: z.array(z.string()).default([]),
+          excerpt: z.string().optional(),
         }),
     }),
   }),

@@ -1,0 +1,40 @@
+---
+import { formatDate, type BlogPost } from '../lib/posts';
+
+interface Props {
+  posts: BlogPost[];
+  page?: number;
+  totalPages?: number;
+  basePath?: string;
+}
+
+const { posts, page = 1, totalPages = 1, basePath = '' } = Astro.props;
+const pageHref = (pageNumber: number) =>
+  pageNumber === 1 ? `${basePath}/` : `${basePath}/page/${pageNumber}/`;
+const newerHref = page > 1 ? pageHref(page - 1) : null;
+const olderHref = page < totalPages ? pageHref(page + 1) : null;
+---
+
+<div class="post-list-page not-content">
+  <div class="post-list">
+    {posts.map((post) => (
+      <a href={post.url} class="post-item">
+        <span class="post-date">{formatDate(post.update)}</span>
+        <span class="post-right">
+          <span class="post-title">{post.title}</span>
+          {post.tags.length > 0 && (
+            <span class="post-tags">
+              {post.tags.map((tag) => <span class="tag">{tag}</span>)}
+            </span>
+          )}
+        </span>
+      </a>
+    ))}
+  </div>
+  {(newerHref || olderHref) && (
+    <nav class="post-pagination" aria-label="博文列表分页导航">
+      {newerHref ? <a href={newerHref} class="post-pager">« 较新的博文</a> : <span />}
+      {olderHref && <a href={olderHref} class="post-pager">较旧的博文 »</a>}
+    </nav>
+  )}
+</div>

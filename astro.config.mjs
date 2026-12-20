@@ -1,6 +1,5 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
-import starlightBlog from 'starlight-blog';
 import starlightImageZoom from 'starlight-image-zoom';
 import starlightLlmsTxt from 'starlight-llms-txt';
 import sitemap from '@astrojs/sitemap';
@@ -48,22 +47,6 @@ export default defineConfig({
         ThemeSelect: './src/components/ThemeSelect.astro',
       },
       plugins: [
-        starlightBlog({
-          title: '博客',
-          prefix: 'blog',
-          navigation: 'none',
-          postCount: 10,
-          recentPostCount: 10,
-          metrics: { readingTime: true },
-          authors: {
-            wang1212: {
-              name: '不如怀念',
-              title: '全栈 Builder',
-              picture: '/img/authors/wang1212.png',
-              url: 'https://github.com/wang1212',
-            },
-          },
-        }),
         starlightImageZoom(),
         starlightLlmsTxt({
           projectName: '不如怀念',

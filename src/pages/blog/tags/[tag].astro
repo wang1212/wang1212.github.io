@@ -1,0 +1,47 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import PostList from '../../../components/PostList.astro';
+import { getPosts, tagSlug, type BlogPost } from '../../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  const tagMap = new Map<string, { label: string; posts: BlogPost[] }>();
+  for (const post of posts) {
+    for (const tag of post.tags) {
+      const slug = tagSlug(tag);
+      const existing = tagMap.get(slug);
+      if (existing) existing.posts.push(post);
+      else tagMap.set(slug, { label: tag, posts: [post] });
+    }
+  }
+  return [...tagMap.entries()].map(([slug, { label, posts: tagPosts }]) => ({
+    params: { tag: slug },
+    props: { tag: label, posts: tagPosts },
+  }));
+}
+
+interface Props {
+  tag: string;
+  posts: BlogPost[];
+}
+
+const { tag, posts } = Astro.props;
+---
+
+<StarlightPage
+  frontmatter={{
+    title: `标签：${tag}`,
+    description: `标签「${tag}」下的 ${posts.length} 篇文章`,
+    template: 'splash',
+    pagefind: false,
+  }}
+  hasSidebar={false}
+>
+  <div class="not-content">
+    <header class="page-hero">
+      <h1>标签：{tag}</h1>
+      <p>共 {posts.length} 篇文章</p>
+    </header>
+    <PostList posts={posts} />
+  </div>
+</StarlightPage>

@@ -85,15 +85,15 @@ site-search dialog {
 
 /* ========== 文章页布局 ========== */
 
-main:has(.sl-blog-post-footer) > .content-panel:first-child {
+main:has(.article-footer) > .content-panel:first-child {
   padding-bottom: 0;
 }
 
-main:has(.sl-blog-post-footer) > .content-panel:last-child {
+main:has(.article-footer) > .content-panel:last-child {
   padding-top: 0.75rem;
 }
 
-main:has(.sl-blog-post-footer) > .content-panel:last-child > .sl-container > .sl-markdown-content {
+main:has(.article-footer) > .content-panel:last-child > .sl-container > .sl-markdown-content {
   margin-top: 0;
 }
 
