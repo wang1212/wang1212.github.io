@@ -191,6 +191,132 @@ mobile-starlight-toc a:hover {
 }
 
 
+/* ========== 搜索弹窗 ========== */
+
+site-search dialog {
+  background-color: var(--sl-color-bg-nav);
+  border-color: var(--sl-color-hairline);
+  color: var(--sl-color-text);
+  font-family: var(--sl-font-mono);
+  box-shadow: var(--theme-shadow-menu);
+}
+
+site-search dialog::backdrop {
+  background-color: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(3px);
+}
+
+site-search .dialog-frame {
+  padding: 1.25rem;
+}
+
+site-search button[data-close-modal] {
+  font-family: var(--sl-font-mono);
+  font-size: 0.85rem;
+  color: var(--sl-color-text-accent);
+}
+
+#starlight__search {
+  --pagefind-ui-primary: var(--sl-color-text-accent);
+  --pagefind-ui-text: var(--sl-color-text);
+  --pagefind-ui-font: var(--sl-font-mono);
+  --pagefind-ui-background: var(--sl-color-bg);
+  --pagefind-ui-border: var(--sl-color-hairline);
+  --pagefind-ui-border-width: 1px;
+  --pagefind-ui-border-radius: 3px;
+  --pagefind-ui-tag: var(--sl-color-gray-6);
+}
+
+#starlight__search .pagefind-ui__search-input {
+  background-color: var(--sl-color-bg);
+  border-color: var(--sl-color-hairline);
+  border-radius: 3px;
+  color: var(--sl-color-white);
+  font-family: var(--sl-font-mono);
+  font-weight: 500;
+}
+
+#starlight__search .pagefind-ui__search-input:focus {
+  border-color: var(--theme-accent);
+  outline: none;
+}
+
+#starlight__search .pagefind-ui__search-input::placeholder {
+  color: var(--sl-color-gray-4);
+}
+
+#starlight__search .pagefind-ui__form::before {
+  opacity: 0.75;
+}
+
+#starlight__search .pagefind-ui__result-title:not(:where(.pagefind-ui__result-nested *)),
+#starlight__search .pagefind-ui__result-nested,
+#starlight__search .pagefind-ui__result-tags {
+  background-color: var(--sl-color-bg);
+}
+
+#starlight__search .pagefind-ui__result-link {
+  color: var(--sl-color-white);
+}
+
+#starlight__search .pagefind-ui__result-link:hover {
+  color: var(--sl-color-text-accent);
+}
+
+#starlight__search .pagefind-ui__result-excerpt {
+  color: var(--sl-color-gray-3);
+  font-size: 0.85rem;
+  line-height: 1.65;
+}
+
+#starlight__search mark {
+  padding: 0 0.1em;
+  border-radius: 2px;
+  background-color: var(--theme-accent-soft);
+  color: var(--sl-color-text-accent);
+  font-weight: 600;
+}
+
+#starlight__search .pagefind-ui__result-tag {
+  border-radius: 2px;
+  color: var(--sl-color-gray-3);
+}
+
+@media (min-width: 50rem) {
+  site-search dialog {
+    border-radius: 0.75rem;
+  }
+}
+
+@media (max-width: 49.999rem) {
+  site-search dialog {
+    height: 100dvh;
+    max-height: 100dvh;
+    border: 0;
+    border-radius: 0;
+    background-color: var(--sl-color-bg);
+  }
+
+  site-search .dialog-frame {
+    gap: 0.75rem;
+    padding: max(0.75rem, env(safe-area-inset-top)) 1rem max(1rem, env(safe-area-inset-bottom));
+  }
+
+  #starlight__search {
+    --sl-search-cancel-space: 0px;
+  }
+
+  site-search button[data-close-modal] {
+    position: static;
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-end;
+    min-height: 2.75rem;
+    padding: 0 0.5rem;
+    border-radius: 0;
+  }
+}
+
 /* ========== 文章头部 / 作者 ========== */
 
 .article-header {

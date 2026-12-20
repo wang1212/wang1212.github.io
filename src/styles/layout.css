@@ -142,10 +142,6 @@ html:has(.site-shell.has-article-toc) {
   color: var(--theme-accent);
 }
 
-site-search dialog {
-  font-family: var(--sl-font-mono);
-}
-
 /* ========== 页面模板 ========== */
 
 .page-layout,
