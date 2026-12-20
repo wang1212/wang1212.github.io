@@ -79,8 +79,8 @@ const embedSnippet = `<picture>
         });
         const scale = 2;
         const canvas = document.createElement('canvas');
-        canvas.width = 720 * scale;
-        canvas.height = 360 * scale;
+        canvas.width = (image.naturalWidth || 720) * scale;
+        canvas.height = (image.naturalHeight || 280) * scale;
         const context = canvas.getContext('2d');
         if (!context) throw new Error('canvas unavailable');
         context.drawImage(image, 0, 0, canvas.width, canvas.height);
