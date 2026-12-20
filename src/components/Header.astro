@@ -176,22 +176,21 @@ import ThemeSelect from './ThemeSelect.astro';
     width: 2.75rem;
     height: 2.75rem;
     padding: 0;
-    border: 1px solid var(--sl-color-hairline);
+    border: 0;
     border-radius: var(--theme-control-radius);
-    background-color: var(--sl-color-gray-6);
+    background: transparent;
     color: var(--theme-header-fg);
     cursor: pointer;
-    transition: border-color 0.15s ease, color 0.15s ease;
+    transition: color 0.15s ease;
   }
 
   .menu-toggle:hover {
-    border-color: var(--theme-accent);
-    color: var(--theme-accent);
+    color: var(--sl-color-text-accent);
   }
 
   .menu-toggle:focus-visible {
-    outline: none;
-    border-color: var(--theme-accent);
+    outline: 2px solid var(--theme-accent);
+    outline-offset: 2px;
   }
 
   .mobile-nav {
@@ -339,14 +338,34 @@ import ThemeSelect from './ThemeSelect.astro';
       width: 2.75rem;
       height: 2.75rem;
       padding: 0;
+      border: 0;
+      background-color: transparent;
+      color: var(--theme-header-fg);
       justify-content: center;
+      transition: color 0.15s ease;
     }
 
     .header :global(site-search > button) {
       width: 2.75rem;
       height: 2.75rem;
       padding: 0;
+      border: 0;
+      background-color: transparent;
+      color: var(--theme-header-fg);
       justify-content: center;
+      transition: color 0.15s ease;
+    }
+
+    .header :global(#theme-select .dropdown-btn:hover),
+    .header :global(#theme-select.open .dropdown-btn),
+    .header :global(site-search > button:hover) {
+      color: var(--sl-color-text-accent);
+    }
+
+    .header :global(#theme-select .dropdown-btn:focus-visible),
+    .header :global(site-search > button:focus-visible) {
+      outline: 2px solid var(--theme-accent);
+      outline-offset: 2px;
     }
   }
 </style>
