@@ -16,11 +16,11 @@
   --sl-color-hairline-light: #d0d7de;
   --sl-color-hairline-shade: #d0d7de;
   --sl-color-text: #3b3f44;
-  --sl-color-text-accent: #1a7f37;
-  --sl-color-text-invert: #ffffff;
-  --sl-color-accent-low: #dafbe1;
-  --sl-color-accent: #1a7f37;
-  --sl-color-accent-high: #116329;
+  --sl-color-text-accent: var(--theme-accent);
+  --sl-color-text-invert: var(--theme-accent-contrast);
+  --sl-color-accent-low: var(--theme-accent-low);
+  --sl-color-accent: var(--theme-accent);
+  --sl-color-accent-high: var(--theme-accent-high);
 
   --sl-color-white: #1f2328;
   --sl-color-black: #ffffff;
@@ -51,11 +51,11 @@
   --sl-color-hairline-light: #30363d;
   --sl-color-hairline-shade: #30363d;
   --sl-color-text: #c9d1d9;
-  --sl-color-text-accent: #7ee787;
-  --sl-color-text-invert: #0d1117;
-  --sl-color-accent-low: #132a17;
-  --sl-color-accent: #7ee787;
-  --sl-color-accent-high: #cdf9d3;
+  --sl-color-text-accent: var(--theme-accent);
+  --sl-color-text-invert: var(--theme-accent-contrast);
+  --sl-color-accent-low: var(--theme-accent-low);
+  --sl-color-accent: var(--theme-accent);
+  --sl-color-accent-high: var(--theme-accent-high);
 
   --sl-color-white: #e6edf3;
   --sl-color-black: #0d1117;
@@ -104,15 +104,15 @@ a:hover {
 }
 
 ::selection {
-  background: rgba(126, 231, 135, 0.25);
-  color: #e6edf3;
+  background: var(--theme-selection-bg);
+  color: inherit;
 }
 
 /* ========== 滚动条 ========== */
 
 * {
   scrollbar-width: thin;
-  scrollbar-color: rgba(126, 231, 135, 0.25) transparent;
+  scrollbar-color: var(--theme-scrollbar-thumb) transparent;
 }
 
 ::-webkit-scrollbar {
@@ -121,12 +121,12 @@ a:hover {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(126, 231, 135, 0.25);
+  background: var(--theme-scrollbar-thumb);
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(126, 231, 135, 0.4);
+  background: var(--theme-scrollbar-thumb-hover);
 }
 
 ::-webkit-scrollbar-track {
@@ -146,20 +146,42 @@ a:hover {
   font-weight: 700;
 }
 
-site-search > button {
+.header site-search > button {
   font-family: var(--sl-font-mono);
+  font-size: var(--sl-text-sm);
+  color: var(--theme-header-fg);
   background-color: var(--sl-color-gray-6);
   border: 1px solid var(--sl-color-hairline);
   border-radius: 2rem;
-  font-size: 0.85rem;
 }
 
-site-search > button:hover {
-  border-color: var(--sl-color-text-accent);
+.header site-search > button:hover {
+  color: var(--theme-accent);
+  border-color: var(--theme-accent);
+}
+
+.header starlight-theme-select,
+.header starlight-theme-select select {
+  font-family: var(--sl-font-mono);
+  font-size: var(--sl-text-sm);
+  color: var(--theme-header-fg);
+}
+
+.header starlight-theme-select label {
+  font-family: inherit;
+  color: inherit;
+}
+
+.header starlight-theme-select label:hover {
+  color: var(--theme-accent);
 }
 
 site-search dialog {
   font-family: var(--sl-font-mono);
+}
+
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline-color: var(--theme-accent);
 }
 
 /* ========== 文章正文 ========== */
@@ -314,7 +336,7 @@ site-search dialog {
 }
 
 .sl-blog-tag:hover {
-  background: rgba(126, 231, 135, 0.08);
+  background: var(--theme-accent-soft);
   text-decoration: none;
 }
 
@@ -761,45 +783,25 @@ site-search dialog {
 
 .heat-empty,
 .heat-0 {
-  background: #eaeef2;
-}
-
-[data-theme='dark'] .heat-empty,
-[data-theme='dark'] .heat-0 {
-  background: #21262d;
+  background: var(--theme-heat-empty);
 }
 
 .heat-1 {
-  background: rgba(126, 231, 135, 0.25);
+  background: var(--theme-heat-1);
 }
 
 .heat-2 {
-  background: rgba(126, 231, 135, 0.45);
+  background: var(--theme-heat-2);
 }
 
 .heat-3 {
-  background: rgba(126, 231, 135, 0.65);
+  background: var(--theme-heat-3);
 }
 
 .heat-4 {
-  background: rgba(126, 231, 135, 0.9);
+  background: var(--theme-heat-4);
 }
 
-[data-theme='light'] .heat-1 {
-  background: rgba(26, 127, 55, 0.2);
-}
-
-[data-theme='light'] .heat-2 {
-  background: rgba(26, 127, 55, 0.4);
-}
-
-[data-theme='light'] .heat-3 {
-  background: rgba(26, 127, 55, 0.65);
-}
-
-[data-theme='light'] .heat-4 {
-  background: rgba(26, 127, 55, 0.9);
-}
 
 .heatmap i[data-heat-date],
 .heatmap i[data-record-date] {

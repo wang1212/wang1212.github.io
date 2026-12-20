@@ -32,7 +32,7 @@ export default defineConfig({
       pagination: false,
       tableOfContents: false,
       routeMiddleware: ['./src/starlightRouteData.ts'],
-      customCss: ['./src/styles/custom.css'],
+      customCss: ['./src/styles/theme.css', './src/styles/custom.css'],
       components: {
         Header: './src/components/Header.astro',
         Footer: './src/components/Footer.astro',

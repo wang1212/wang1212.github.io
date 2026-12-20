@@ -1,0 +1,45 @@
+/*
+ * Design tokens — single source of truth for theme color.
+ * To retheme the site, update the --brand-* scale below; all Starlight
+ * variables, custom components and heatmap colors derive from it.
+ */
+
+:root {
+  /* Brand scale */
+  --brand-50: #e8f7ec;
+  --brand-100: #dafbe1;
+  --brand-200: #cdf9d3;
+  --brand-300: #7ee787;
+  --brand-400: #4ac959;
+  --brand-500: #1a7f37;
+  --brand-600: #116329;
+  --brand-700: #0a4620;
+  --brand-800: #132a17;
+
+  /* Semantic tokens — light */
+  --theme-accent: var(--brand-500);
+  --theme-accent-hover: var(--brand-600);
+  --theme-accent-low: var(--brand-100);
+  --theme-accent-high: var(--brand-600);
+  --theme-accent-contrast: #ffffff;
+  --theme-accent-soft: color-mix(in srgb, var(--theme-accent) 10%, transparent);
+  --theme-selection-bg: color-mix(in srgb, var(--theme-accent) 22%, transparent);
+  --theme-scrollbar-thumb: color-mix(in srgb, var(--theme-accent) 25%, transparent);
+  --theme-scrollbar-thumb-hover: color-mix(in srgb, var(--theme-accent) 40%, transparent);
+  --theme-heat-empty: #eaeef2;
+  --theme-heat-1: color-mix(in srgb, var(--theme-accent) 20%, transparent);
+  --theme-heat-2: color-mix(in srgb, var(--theme-accent) 40%, transparent);
+  --theme-heat-3: color-mix(in srgb, var(--theme-accent) 65%, transparent);
+  --theme-heat-4: color-mix(in srgb, var(--theme-accent) 90%, transparent);
+  --theme-header-fg: var(--sl-color-gray-2);
+}
+
+:root[data-theme='dark'] {
+  /* Semantic tokens — dark */
+  --theme-accent: var(--brand-300);
+  --theme-accent-hover: var(--brand-200);
+  --theme-accent-low: var(--brand-800);
+  --theme-accent-high: var(--brand-100);
+  --theme-accent-contrast: #0d1117;
+  --theme-heat-empty: #21262d;
+}
