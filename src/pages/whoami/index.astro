@@ -5,8 +5,8 @@ import { author } from '../../data/author';
 
 const siteUrl = Astro.site?.origin ?? 'https://wang1212.dev';
 const embedSnippet = `<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="${siteUrl}/card/dark.svg">
-  <img alt="${author.name} ${author.handle}" src="${siteUrl}/card/light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="${siteUrl}/whoami/dark.svg">
+  <img alt="${author.name} ${author.handle}" src="${siteUrl}/whoami/light.svg">
 </picture>`;
 ---
 
@@ -40,9 +40,9 @@ const embedSnippet = `<picture>
     </div>
     <p class="card-page-hint">
       图片地址：
-      <a href="/card/light.svg" target="_blank" rel="noopener">light.svg</a>
+      <a href="/whoami/light.svg" target="_blank" rel="noopener">light.svg</a>
       <span aria-hidden="true">·</span>
-      <a href="/card/dark.svg" target="_blank" rel="noopener">dark.svg</a>
+      <a href="/whoami/dark.svg" target="_blank" rel="noopener">dark.svg</a>
     </p>
   </div>
 </StarlightPage>
@@ -63,7 +63,7 @@ const embedSnippet = `<picture>
   downloadButton?.addEventListener('click', async () => {
     try {
       const theme = document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
-      const response = await fetch(`/card/${theme}.svg`);
+      const response = await fetch(`/whoami/${theme}.svg`);
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const svg = await response.text();
       const svgUrl = URL.createObjectURL(
