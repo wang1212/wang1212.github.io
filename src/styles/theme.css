@@ -48,7 +48,10 @@
   --theme-accent-high: var(--brand-100);
   --theme-accent-contrast: #0d1117;
   --theme-heat-empty: #21262d;
-  --theme-nav-border: var(--sl-color-hairline);
-  --theme-shadow-nav: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.35);
+  --theme-nav-border: rgba(240, 246, 252, 0.12);
+  --theme-shadow-nav:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 1px 2px rgba(0, 0, 0, 0.4),
+    0 8px 24px rgba(0, 0, 0, 0.45);
   --theme-shadow-menu: 0 8px 24px rgba(0, 0, 0, 0.35);
 }
