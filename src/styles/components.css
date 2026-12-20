@@ -944,17 +944,19 @@ site-search button[data-close-modal] {
 
 .timeline-block {
   display: flex;
-  gap: 1.2rem;
+  gap: 1rem;
   align-items: flex-start;
 }
 
 .timeline-date {
   flex-shrink: 0;
-  width: 6.5rem;
+  width: auto;
   padding-top: 0.2rem;
   font-family: var(--sl-font-mono);
   font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
   color: var(--sl-color-text-accent);
+  white-space: nowrap;
 }
 
 .timeline-items {
