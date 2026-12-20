@@ -222,7 +222,7 @@ mobile-starlight-toc a:hover {
 
 .article-author {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 0.6rem;
 }
 
@@ -231,7 +231,8 @@ mobile-starlight-toc a:hover {
   text-decoration: none;
 }
 
-.article-author-avatar {
+/* 覆盖 base.css 中 .sl-markdown-content img 的圆角与 height:auto */
+.article-meta .article-author-avatar {
   display: block;
   width: 3.5rem;
   height: 3.5rem;

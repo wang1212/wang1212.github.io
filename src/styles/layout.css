@@ -97,28 +97,64 @@ main:has(.article-footer) > .content-panel:last-child > .sl-container > .sl-mark
   margin-top: 0;
 }
 
-/* 无左侧栏 + 有右侧目录：正文与目录作为一个整体居中，避免目录列抢占正文宽度 */
+/* 无左侧栏：正文独立居中，右侧目录脱离文档流浮动在正文右侧 */
 @media (min-width: 72rem) {
   html[data-has-toc]:not([data-has-sidebar]) .main-frame > .lg\:sl-flex {
     justify-content: center;
-    gap: 2rem;
-    padding-inline: 1rem;
   }
 
-  html[data-has-toc]:not([data-has-sidebar]) .main-frame .main-pane {
+  html[data-has-toc]:not([data-has-sidebar]) .main-pane {
     flex: 0 1 calc(var(--sl-content-width) + 2 * var(--sl-content-pad-x));
     width: calc(var(--sl-content-width) + 2 * var(--sl-content-pad-x));
     min-width: 0;
+    margin-inline: auto;
   }
 
   html[data-has-toc]:not([data-has-sidebar]) .right-sidebar-container {
-    flex: 0 0 15rem;
-    width: 15rem;
+    flex: none;
+    width: 0;
     margin-inline-start: 0;
+  }
+}
+
+/* 72rem–90rem 空间不足以浮出目录，显示顶部折叠目录 */
+@media (min-width: 72rem) and (max-width: 89.999rem) {
+  html[data-has-toc]:not([data-has-sidebar]) {
+    --sl-mobile-toc-height: 3rem;
   }
 
   html[data-has-toc]:not([data-has-sidebar]) .right-sidebar {
+    position: static;
+    width: auto;
+    height: auto;
+    padding-top: 0;
+    border-inline-start: 0;
+    overflow: visible;
+  }
+
+  html[data-has-toc]:not([data-has-sidebar]) .right-sidebar > .lg\:sl-hidden {
+    display: block;
+  }
+
+  html[data-has-toc]:not([data-has-sidebar]) .right-sidebar-panel {
+    display: none;
+  }
+}
+
+/* 宽屏：右侧目录固定浮动，不参与正文列宽与居中计算 */
+@media (min-width: 90rem) {
+  html[data-has-toc]:not([data-has-sidebar]) .right-sidebar {
+    position: fixed;
+    top: 0;
+    inset-inline-start: calc(
+      50% + (var(--sl-content-width) + 2 * var(--sl-content-pad-x)) / 2 + 2rem
+    );
     width: 15rem;
+    height: 100vh;
+    padding-top: var(--sl-nav-height);
+    border-inline-start: 0;
+    overflow-y: auto;
+    scrollbar-width: none;
   }
 
   html[data-has-toc]:not([data-has-sidebar]) .right-sidebar-panel {
