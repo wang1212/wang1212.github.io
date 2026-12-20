@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://wang1212.dev/sitemap-index.xml

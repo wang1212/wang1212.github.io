@@ -1,0 +1,32 @@
+---
+import DefaultPageFrame from '@astrojs/starlight/components/PageFrame.astro';
+import Footer from './Footer.astro';
+import { isBlogPost, isDocsPage } from '../lib/route';
+
+const route = Astro.locals.starlightRoute;
+const docsPage = isDocsPage(route);
+const hasArticleToc = isBlogPost(route) && Boolean(route.toc);
+---
+
+{
+  docsPage ? (
+    <>
+      <DefaultPageFrame>
+        <slot name="header" slot="header" />
+        <slot name="sidebar" slot="sidebar" />
+        <slot />
+      </DefaultPageFrame>
+      <Footer />
+    </>
+  ) : (
+    <div class:list={['site-shell', hasArticleToc && 'has-article-toc']}>
+      <header class="site-header">
+        <slot name="header" />
+      </header>
+      <div class="site-main">
+        <slot />
+      </div>
+      <Footer />
+    </div>
+  )
+}

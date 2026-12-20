@@ -1,0 +1,20 @@
+---
+import type { AuthorSocial } from '../data/author';
+import { socialIcons } from '../lib/social-icons';
+
+interface Props {
+  icon: AuthorSocial['icon'];
+  size?: number;
+}
+
+const { icon, size = 16 } = Astro.props;
+const definition = socialIcons[icon];
+---
+
+<svg
+  viewBox={definition.viewBox}
+  width={size}
+  height={size}
+  aria-hidden="true"
+  set:html={definition.body}
+/>

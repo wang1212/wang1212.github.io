@@ -1,0 +1,116 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import ProfileCard from '../../components/ProfileCard.astro';
+import { author } from '../../data/author';
+
+const siteUrl = Astro.site?.origin ?? 'https://wang1212.dev';
+const embedSnippet = `<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="${siteUrl}/whoami/dark.svg">
+  <img alt="${author.name} ${author.handle}" src="${siteUrl}/whoami/light.svg">
+</picture>`;
+---
+
+<StarlightPage
+  frontmatter={{
+    title: '名片',
+    description: `${author.name} ${author.handle} 的个人名片`,
+    template: 'splash',
+    pagefind: false,
+  }}
+  hasSidebar={false}
+>
+  <div class="card-page not-content">
+    <ProfileCard />
+    <div class="card-page-actions">
+      <button
+        type="button"
+        class="card-page-button card-page-button-primary"
+        data-download-card
+      >
+        下载 PNG
+      </button>
+      <button
+        type="button"
+        class="card-page-button"
+        data-copy-embed
+        data-embed-snippet={embedSnippet}
+      >
+        复制嵌入代码
+      </button>
+    </div>
+    <p class="card-page-hint">
+      图片地址：
+      <a href="/whoami/light.svg" target="_blank" rel="noopener">light.svg</a>
+      <span aria-hidden="true">·</span>
+      <a href="/whoami/dark.svg" target="_blank" rel="noopener">dark.svg</a>
+    </p>
+  </div>
+</StarlightPage>
+
+<script>
+  const downloadButton = document.querySelector<HTMLButtonElement>('[data-download-card]');
+  const copyButton = document.querySelector<HTMLButtonElement>('[data-copy-embed]');
+
+  const flashLabel = (button: HTMLButtonElement, label: string) => {
+    const original = button.dataset.label ?? button.textContent ?? '';
+    button.dataset.label = original;
+    button.textContent = label;
+    window.setTimeout(() => {
+      button.textContent = original;
+    }, 1600);
+  };
+
+  downloadButton?.addEventListener('click', async () => {
+    try {
+      const theme = document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
+      const response = await fetch(`/whoami/${theme}.svg`);
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const svg = await response.text();
+      const svgUrl = URL.createObjectURL(
+        new Blob([svg], { type: 'image/svg+xml;charset=utf-8' })
+      );
+      try {
+        const image = new Image();
+        image.decoding = 'async';
+        await new Promise<void>((resolve, reject) => {
+          image.onload = () => resolve();
+          image.onerror = () => reject(new Error('card render failed'));
+          image.src = svgUrl;
+        });
+        const scale = 2;
+        const canvas = document.createElement('canvas');
+        canvas.width = (image.naturalWidth || 720) * scale;
+        canvas.height = (image.naturalHeight || 280) * scale;
+        const context = canvas.getContext('2d');
+        if (!context) throw new Error('canvas unavailable');
+        context.drawImage(image, 0, 0, canvas.width, canvas.height);
+        const png = await new Promise<Blob | null>((resolve) =>
+          canvas.toBlob(resolve, 'image/png')
+        );
+        if (!png) throw new Error('png export failed');
+        const pngUrl = URL.createObjectURL(png);
+        const link = document.createElement('a');
+        link.href = pngUrl;
+        link.download = 'wang1212-card.png';
+        link.click();
+        URL.revokeObjectURL(pngUrl);
+        flashLabel(downloadButton, '已下载');
+      } finally {
+        URL.revokeObjectURL(svgUrl);
+      }
+    } catch {
+      flashLabel(downloadButton, '下载失败');
+    }
+  });
+
+  copyButton?.addEventListener('click', async () => {
+    const snippet = copyButton.dataset.embedSnippet;
+    if (!snippet) return;
+    try {
+      await navigator.clipboard.writeText(snippet);
+      flashLabel(copyButton, '已复制');
+    } catch {
+      flashLabel(copyButton, '复制失败');
+    }
+  });
+</script>

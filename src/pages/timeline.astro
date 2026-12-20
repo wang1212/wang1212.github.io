@@ -1,0 +1,78 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import timeline from '../data/timeline/index.json';
+
+interface TimelineEvent {
+  title: string;
+  description?: string;
+  labels?: string[];
+}
+interface TimelineData {
+  metadata: Record<string, unknown>;
+  events: Record<string, TimelineEvent[]>;
+}
+
+const data = timeline as TimelineData;
+const dates = Object.keys(data.events).sort((a, b) => b.localeCompare(a));
+
+function formatDate(dateStr: string) {
+  const d = new Date(dateStr);
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+---
+
+<StarlightPage
+  frontmatter={{
+    title: '历程',
+    description: '展示过去的经历',
+    pagefind: false,
+  }}
+  hasSidebar={false}
+>
+  <div class="timeline-page not-content">
+    <header class="page-hero">
+      <h1 id="_top">历程</h1>
+    </header>
+
+    <div class="timeline-list">
+      {dates.map((date) => (
+        <section class="timeline-block">
+          <div class="timeline-date">{formatDate(date)}</div>
+          <div class="timeline-items">
+            {data.events[date].map((item) => (
+              <article class="timeline-item">
+                <h2>{item.title}</h2>
+                {item.description && <p>{item.description}</p>}
+                {item.labels && item.labels.length > 0 && (
+                  <div class="timeline-labels">
+                    {item.labels.map((label) => {
+                      const hasIcon = !label.startsWith('!');
+                      const text = hasIcon ? label : label.slice(1);
+                      return (
+                        <span class="timeline-label">
+                          {hasIcon && (
+                            <img
+                              src={`https://cdn.simpleicons.org/${label.replace(/\s/g, '').toLowerCase()}`}
+                              alt=""
+                              width="14"
+                              height="14"
+                              loading="lazy"
+                            />
+                          )}
+                          <span>{text}</span>
+                        </span>
+                      );
+                    })}
+                  </div>
+                )}
+              </article>
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
+  </div>
+</StarlightPage>

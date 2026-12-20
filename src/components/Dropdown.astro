@@ -1,0 +1,215 @@
+---
+import { Icon } from '@astrojs/starlight/components';
+
+export interface DropdownOption {
+  value: string | number;
+  label: string;
+  icon?: Parameters<typeof Icon>[0]['name'];
+}
+
+interface Props {
+  id: string;
+  label: string;
+  options: DropdownOption[];
+  selected?: string | number;
+  align?: 'start' | 'end';
+  class?: string;
+}
+
+const { id, label, options, selected, align = 'start', class: className } = Astro.props;
+const active = options.find((option) => option.value === selected) ?? options[0];
+const activeValue = active ? String(active.value) : '';
+const iconOptions = options.filter((option) => option.icon);
+---
+
+<custom-dropdown
+  class:list={['dropdown-wrap', className]}
+  id={id}
+  data-value={activeValue}
+  data-label={label}
+  data-align={align}
+>
+  <button
+    type="button"
+    class="dropdown-btn"
+    id={`${id}-btn`}
+    aria-haspopup="listbox"
+    aria-expanded="false"
+    aria-controls={`${id}-menu`}
+    aria-label={`${label}：${active?.label ?? ''}`}
+  >
+    {
+      iconOptions.length > 0 && (
+        <span class="dropdown-icon" aria-hidden="true">
+          {iconOptions.map((option) => (
+            <Icon
+              name={option.icon!}
+              class="dropdown-icon-glyph"
+              data-icon-for={String(option.value)}
+              hidden={String(option.value) !== activeValue}
+            />
+          ))}
+        </span>
+      )
+    }
+    <span class="dropdown-label" id={`${id}-label`}>{active?.label}</span>
+    <Icon name="down-caret" class="dropdown-caret" aria-hidden="true" />
+  </button>
+  <ul class="dropdown-menu" id={`${id}-menu`} role="listbox" aria-label={label}>
+    {
+      options.map((option) => {
+        const value = String(option.value);
+        const isActive = value === activeValue;
+        return (
+          <li>
+            <button
+              type="button"
+              role="option"
+              class:list={['dropdown-option', { active: isActive }]}
+              data-dropdown-option={value}
+              data-dropdown-label={option.label}
+              aria-selected={isActive ? 'true' : 'false'}
+            >
+              {option.icon && <Icon name={option.icon} class="dropdown-option-icon" aria-hidden="true" />}
+              <span>{option.label}</span>
+            </button>
+          </li>
+        );
+      })
+    }
+  </ul>
+</custom-dropdown>
+
+<script>
+  interface DropdownChangeDetail {
+    value: string;
+  }
+
+  class CustomDropdown extends HTMLElement {
+    private button: HTMLButtonElement | null = null;
+    private options: HTMLButtonElement[] = [];
+
+    get open(): boolean {
+      return this.classList.contains('open');
+    }
+
+    get value(): string {
+      return this.dataset.value ?? '';
+    }
+
+    connectedCallback(): void {
+      this.button = this.querySelector<HTMLButtonElement>('.dropdown-btn');
+      this.options = [...this.querySelectorAll<HTMLButtonElement>('.dropdown-option')];
+      this.setValue(this.value);
+      this.button?.addEventListener('click', this.handleButtonClick);
+      this.addEventListener('click', this.handleOptionClick);
+      this.addEventListener('keydown', this.handleKeydown);
+      this.addEventListener('focusout', this.handleFocusOut);
+      document.addEventListener('pointerdown', this.handleOutsidePointerDown);
+      document.addEventListener('keydown', this.handleDocumentKeydown);
+    }
+
+    disconnectedCallback(): void {
+      this.button?.removeEventListener('click', this.handleButtonClick);
+      this.removeEventListener('click', this.handleOptionClick);
+      this.removeEventListener('keydown', this.handleKeydown);
+      this.removeEventListener('focusout', this.handleFocusOut);
+      document.removeEventListener('pointerdown', this.handleOutsidePointerDown);
+      document.removeEventListener('keydown', this.handleDocumentKeydown);
+    }
+
+    setValue(value: string): void {
+      const option = this.options.find((item) => item.dataset.dropdownOption === value) ?? this.options[0];
+      const next = option?.dataset.dropdownOption ?? '';
+      this.dataset.value = next;
+      const label = this.querySelector('.dropdown-label');
+      const optionLabel = option?.dataset.dropdownLabel ?? '';
+      if (label) label.textContent = optionLabel;
+      if (this.button) {
+        this.button.setAttribute('aria-label', `${this.dataset.label ?? ''}：${optionLabel}`);
+      }
+      this.querySelectorAll<HTMLElement>('.dropdown-icon-glyph').forEach((icon) => {
+        icon.hidden = icon.dataset.iconFor !== next;
+      });
+      this.options.forEach((item) => {
+        const active = item.dataset.dropdownOption === next;
+        item.classList.toggle('active', active);
+        item.setAttribute('aria-selected', String(active));
+      });
+    }
+
+    private openMenu(): void {
+      document.querySelectorAll<CustomDropdown>('custom-dropdown.open').forEach((item) => {
+        if (item !== this) item.close();
+      });
+      this.classList.add('open');
+      this.button?.setAttribute('aria-expanded', 'true');
+    }
+
+    close(): void {
+      this.classList.remove('open');
+      this.button?.setAttribute('aria-expanded', 'false');
+    }
+
+    private handleButtonClick = (): void => {
+      if (this.open) this.close();
+      else this.openMenu();
+    };
+
+    private handleOptionClick = (event: MouseEvent): void => {
+      const target = event.target instanceof Element ? event.target.closest<HTMLButtonElement>('.dropdown-option') : null;
+      if (!target || !this.contains(target)) return;
+      const value = target.dataset.dropdownOption ?? '';
+      this.setValue(value);
+      this.close();
+      this.dispatchEvent(
+        new CustomEvent<DropdownChangeDetail>('dropdown-change', {
+          detail: { value },
+          bubbles: true,
+        })
+      );
+    };
+
+    private handleKeydown = (event: KeyboardEvent): void => {
+      if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+      event.preventDefault();
+      const step = event.key === 'ArrowDown' ? 1 : -1;
+      if (!this.open) {
+        this.openMenu();
+        this.focusOption(step === 1 ? 0 : this.options.length - 1);
+        return;
+      }
+      const current = this.options.indexOf(document.activeElement as HTMLButtonElement);
+      const next =
+        current === -1
+          ? step === 1
+            ? 0
+            : this.options.length - 1
+          : (current + step + this.options.length) % this.options.length;
+      this.focusOption(next);
+    };
+
+    private handleFocusOut = (event: FocusEvent): void => {
+      if (event.relatedTarget instanceof Node && this.contains(event.relatedTarget)) return;
+      this.close();
+    };
+
+    private handleOutsidePointerDown = (event: PointerEvent): void => {
+      if (event.target instanceof Node && !this.contains(event.target)) this.close();
+    };
+
+    private handleDocumentKeydown = (event: KeyboardEvent): void => {
+      if (event.key !== 'Escape' || !this.open) return;
+      this.close();
+      this.button?.focus();
+    };
+
+    private focusOption(index: number): void {
+      this.options[index]?.focus();
+    }
+  }
+
+  if (!customElements.get('custom-dropdown')) {
+    customElements.define('custom-dropdown', CustomDropdown);
+  }
+</script>

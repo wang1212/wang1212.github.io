@@ -1,0 +1,8 @@
+---
+import DefaultPageTitle from '@astrojs/starlight/components/PageTitle.astro';
+import { isDocsPage } from '../lib/route';
+
+const route = Astro.locals.starlightRoute;
+---
+
+{isDocsPage(route) ? <DefaultPageTitle /> : null}

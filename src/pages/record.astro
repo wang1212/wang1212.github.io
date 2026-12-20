@@ -1,0 +1,170 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import Dropdown from '../components/Dropdown.astro';
+
+interface RecordEvent {
+  type: number;
+  description: string;
+  labels?: string[];
+  links?: { url: string; text?: string }[];
+}
+interface YearDataset {
+  metadata: { year: number; type: string[] };
+  events: Record<string, RecordEvent[]>;
+}
+
+const modules = import.meta.glob('../data/record/*.json', { eager: true });
+const years = Object.entries(modules)
+  .map(([path, mod]) => {
+    const data = ((mod as { default?: YearDataset }).default ?? mod) as YearDataset;
+    const year = Number(path.match(/(\d{4})\.json$/)?.[1] ?? data.metadata.year);
+    return { year, ...data, metadata: { ...data.metadata, year } };
+  })
+  .sort((a, b) => b.year - a.year);
+---
+
+<StarlightPage
+  frontmatter={{
+    title: '记录',
+    description: '记录日常小事',
+    pagefind: false,
+    head: [{ tag: 'meta', attrs: { name: 'robots', content: 'noindex' } }],
+  }}
+  hasSidebar={false}
+>
+  <div class="record-page not-content">
+    <header class="page-hero">
+      <h1 id="_top">记录</h1>
+    </header>
+
+    <div class="record-toolbar">
+      <Dropdown
+        id="record-year"
+        label="年份"
+        options={years.map((item) => ({ value: item.year, label: `${item.year}年` }))}
+        selected={years[0]?.year}
+      />
+    </div>
+
+    <div id="record-months" class="heatmap-months" aria-hidden="true"></div>
+    <section id="record-calendar" class="heatmap record-heatmap" aria-label="年度活动日历"></section>
+    <section id="record-events" class="record-events"></section>
+  </div>
+
+  <script type="application/json" id="record-data" set:html={JSON.stringify(years)} />
+</StarlightPage>
+
+<script>
+  const dataEl = document.getElementById('record-data');
+  const years = dataEl ? JSON.parse(dataEl.textContent || '[]') : [];
+  const calendarEl = document.getElementById('record-calendar');
+  const eventsEl = document.getElementById('record-events');
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const weekdays = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
+
+  let currentYear = years[0]?.year;
+  let selectedDate = null;
+
+  function dayOfYear(date) {
+    const start = new Date(date.getFullYear(), 0, 0);
+    return Math.floor((date.getTime() - start.getTime()) / 86400000);
+  }
+
+  function renderCalendar() {
+    const monthsEl = document.getElementById('record-months');
+    if (!calendarEl) return;
+    const dataset = years.find((y) => y.year === currentYear);
+    if (!dataset) {
+      calendarEl.innerHTML = '';
+      if (monthsEl) monthsEl.innerHTML = '';
+      return;
+    }
+    const counts = new Map();
+    for (const [md, events] of Object.entries(dataset.events)) {
+      counts.set(`${dataset.year}-${md}`, events.length);
+    }
+    const first = new Date(Date.UTC(dataset.year, 0, 1));
+    const daysInYear = (dataset.year % 4 === 0 && dataset.year % 100 !== 0) || dataset.year % 400 === 0 ? 366 : 365;
+    const offset = first.getUTCDay();
+    const weeks = Math.ceil((offset + daysInYear) / 7);
+    const columns = `repeat(${weeks}, minmax(0, 1fr))`;
+    calendarEl.style.gridTemplateColumns = columns;
+    if (monthsEl) {
+      monthsEl.style.gridTemplateColumns = columns;
+      const labels = [];
+      for (let m = 0; m < 12; m++) {
+        const dayIndex = Math.floor((Date.UTC(dataset.year, m, 1) - Date.UTC(dataset.year, 0, 1)) / 86400000);
+        const week = Math.floor((offset + dayIndex) / 7) + 1;
+        labels.push(`<span style="grid-column:${week} / span 2">${m + 1}月</span>`);
+      }
+      monthsEl.innerHTML = labels.join('');
+    }
+    const cells = [];
+    for (let i = 0; i < offset; i++) cells.push('<i class="heat-empty"></i>');
+    for (let i = 0; i < daysInYear; i++) {
+      const d = new Date(Date.UTC(dataset.year, 0, 1 + i));
+      const iso = d.toISOString().slice(0, 10);
+      const count = counts.get(iso) || 0;
+      const level = count > 4 ? 4 : count;
+      const selected = selectedDate === iso ? ' selected' : '';
+      cells.push(`<i class="heat-${level}${selected}" data-record-date="${iso}" title="${iso} · ${count} 条记录"></i>`);
+    }
+    calendarEl.innerHTML = cells.join('');
+    if (!selectedDate) {
+      const dates = Object.keys(dataset.events).map((md) => `${dataset.year}-${md}`).sort().reverse();
+      selectedDate = dates[0] || null;
+      if (selectedDate) renderCalendar();
+    }
+  }
+
+  function renderEvents() {
+    if (!eventsEl) return;
+    const dataset = years.find((y) => y.year === currentYear);
+    if (!dataset || !selectedDate) {
+      eventsEl.innerHTML = '<p class="record-empty">暂无记录</p>';
+      return;
+    }
+    const md = selectedDate.slice(5);
+    const events = dataset.events[md] || [];
+    const date = new Date(`${selectedDate}T00:00:00`);
+    const header = `<h2 class="record-date">${selectedDate} <span>${weekdays[date.getDay()]}</span><small>第 ${dayOfYear(date)} 天</small></h2>`;
+    if (events.length === 0) {
+      eventsEl.innerHTML = `${header}<p class="record-empty">这一天没有记录</p>`;
+      return;
+    }
+    const items = events
+      .map((event) => {
+        const typeLabel = dataset.metadata.type?.[event.type] ?? '';
+        const labels = (event.labels || []).map((l) => `<span class="badge">${esc(l)}</span>`).join('');
+        const links = (event.links || [])
+          .map((l) => `<li><a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.text ?? l.url)}</a></li>`)
+          .join('');
+        return `<article class="record-card">
+          <h3>${esc(typeLabel)}</h3>
+          <p>${esc(event.description).replace(/\n/g, '<br />')}</p>
+          ${labels ? `<div class="record-labels">${labels}</div>` : ''}
+          ${links ? `<ul class="record-links">${links}</ul>` : ''}
+        </article>`;
+      })
+      .join('');
+    eventsEl.innerHTML = `${header}${items}`;
+  }
+
+  calendarEl?.addEventListener('click', (e) => {
+    const target = e.target instanceof Element ? e.target.closest('[data-record-date]') : null;
+    if (!target) return;
+    selectedDate = target.getAttribute('data-record-date');
+    renderCalendar();
+    renderEvents();
+  });
+
+  document.getElementById('record-year')?.addEventListener('dropdown-change', (e) => {
+    currentYear = Number((e as CustomEvent<{ value: string }>).detail.value);
+    selectedDate = null;
+    renderCalendar();
+    renderEvents();
+  });
+
+  renderCalendar();
+  renderEvents();
+</script>

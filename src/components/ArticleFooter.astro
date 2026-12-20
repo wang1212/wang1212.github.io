@@ -1,0 +1,62 @@
+---
+import ArrowIcon from './ArrowIcon.astro';
+import { getPosts, tagSlug } from '../lib/posts';
+
+const { entry } = Astro.locals.starlightRoute;
+const tags = ((entry.data as { tags?: string[] }).tags ?? []).map(String);
+const posts = await getPosts();
+const index = posts.findIndex((post) => post.id === entry.id);
+const prev = index > 0 ? posts[index - 1] : undefined;
+const next = index >= 0 && index < posts.length - 1 ? posts[index + 1] : undefined;
+---
+
+<footer class="article-footer not-content">
+  {
+    tags.length > 0 && (
+      <div class="article-tags">
+        <span class="article-tags-icon" aria-hidden="true">
+          <svg
+            viewBox="0 0 24 24"
+            width="14"
+            height="14"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z" />
+            <circle cx="7.5" cy="7.5" r="0.5" fill="currentColor" />
+          </svg>
+        </span>
+        <ul class="article-tags-list" aria-label="标签">
+          {tags.map((tag) => (
+            <li>
+              <a class="article-tag" href={`/blog/tags/${tagSlug(tag)}/`}>
+                {tag}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )
+  }
+  {
+    (prev || next) && (
+      <nav class="article-prev-next" aria-label="文章导航">
+        {prev ? (
+          <a class="article-prev" href={prev.url} rel="prev">
+            <ArrowIcon direction="left" /> {prev.title}
+          </a>
+        ) : (
+          <span />
+        )}
+        {next && (
+          <a class="article-next" href={next.url} rel="next">
+            {next.title} <ArrowIcon direction="right" />
+          </a>
+        )}
+      </nav>
+    )
+  }
+</footer>

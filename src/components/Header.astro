@@ -1,0 +1,415 @@
+---
+import Search from '@astrojs/starlight/components/Search.astro';
+import SiteTitle from '@astrojs/starlight/components/SiteTitle.astro';
+import ThemeSelect from './ThemeSelect.astro';
+import { isDocsPage } from '../lib/route';
+
+const route = Astro.locals.starlightRoute;
+const docsPage = isDocsPage(route);
+const pathname = Astro.url.pathname;
+const isCurrent = (href: string) => pathname === href;
+---
+
+<div class:list={['header', !docsPage && 'header-pill']}>
+  <div class="title-wrapper sl-flex"><SiteTitle /></div>
+  <nav class="site-nav" aria-label="主导航">
+    <a href="/archive/" aria-current={isCurrent('/archive/') ? 'page' : undefined}>归档</a>
+    <a href="/timeline/" aria-current={isCurrent('/timeline/') ? 'page' : undefined}>历程</a>
+  </nav>
+  <div class="header-right">
+    <ThemeSelect />
+    <div class="search-wrap"><Search /></div>
+    <button
+      type="button"
+      class="menu-toggle"
+      aria-label="打开导航菜单"
+      aria-haspopup="dialog"
+      aria-controls="mobile-nav"
+      aria-expanded="false"
+    >
+      <svg
+        viewBox="0 0 24 24"
+        width="18"
+        height="18"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        aria-hidden="true"
+      >
+        <path d="M4 7h16M4 12h16M4 17h16" />
+      </svg>
+    </button>
+  </div>
+</div>
+
+<dialog id="mobile-nav" class="mobile-nav" aria-label="站点导航">
+  <div class="mobile-nav-head">
+    <span class="mobile-nav-title">导航</span>
+    <button type="button" class="mobile-nav-close" data-close-menu aria-label="关闭导航菜单">
+      <svg
+        viewBox="0 0 24 24"
+        width="18"
+        height="18"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        aria-hidden="true"
+      >
+        <path d="M6 6l12 12M18 6L6 18" />
+      </svg>
+    </button>
+  </div>
+  <nav class="mobile-nav-links" aria-label="主导航">
+    <a href="/archive/" aria-current={isCurrent('/archive/') ? 'page' : undefined}>归档</a>
+    <a href="/timeline/" aria-current={isCurrent('/timeline/') ? 'page' : undefined}>历程</a>
+  </nav>
+</dialog>
+
+<script>
+  const dialog = document.getElementById('mobile-nav') as HTMLDialogElement | null;
+  const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
+  const headerPill = document.querySelector<HTMLElement>('.header-pill');
+
+  if (headerPill) {
+    const homeHero = document.querySelector<HTMLElement>('.home-hero');
+    let ticking = false;
+    const syncScrolled = () => {
+      const show = homeHero
+        ? homeHero.getBoundingClientRect().bottom <= 96
+        : window.scrollY > 8;
+      headerPill.classList.toggle('is-scrolled', show);
+      ticking = false;
+    };
+
+    syncScrolled();
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(syncScrolled);
+      },
+      { passive: true }
+    );
+    window.addEventListener('resize', syncScrolled, { passive: true });
+  }
+
+  if (dialog && toggle) {
+    const syncExpanded = () => toggle.setAttribute('aria-expanded', String(dialog.open));
+
+    toggle.addEventListener('click', () => {
+      dialog.showModal();
+      syncExpanded();
+    });
+
+    dialog.addEventListener('close', syncExpanded);
+
+    dialog.addEventListener('click', (event) => {
+      const target = event.target as Element | null;
+      if (target?.closest('a')) {
+        dialog.close();
+        return;
+      }
+      if (event.target === dialog) {
+        const rect = dialog.getBoundingClientRect();
+        if (event.clientX < rect.left || event.clientX > rect.right) dialog.close();
+      }
+    });
+
+    dialog.querySelector('[data-close-menu]')?.addEventListener('click', () => dialog.close());
+  }
+</script>
+
+<style>
+  .header {
+    display: flex;
+    gap: var(--sl-nav-gap);
+    justify-content: space-between;
+    align-items: center;
+    height: 100%;
+  }
+
+  .header-pill {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: fit-content;
+    max-width: 100%;
+    height: var(--layout-nav-height);
+    margin-inline: auto;
+    padding: 0 0.75rem 0 1rem;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    background-color: transparent;
+    box-shadow: none;
+    box-sizing: border-box;
+    pointer-events: auto;
+    transition:
+      opacity 0.2s ease,
+      visibility 0.2s ease,
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+
+  .header-pill.is-scrolled {
+    border-color: var(--theme-nav-border);
+    background-color: var(--sl-color-bg-nav);
+    box-shadow: var(--theme-shadow-nav);
+  }
+
+  .header-pill .header-right {
+    margin-inline-start: 0.25rem;
+  }
+
+  .title-wrapper {
+    overflow: clip;
+    padding: 0.25rem;
+    margin: -0.25rem;
+    min-width: 0;
+  }
+
+  .site-nav {
+    display: flex;
+    align-items: center;
+    gap: 0.15rem;
+    font-family: var(--sl-font-mono);
+    font-size: var(--sl-text-sm);
+    white-space: nowrap;
+  }
+
+  .site-nav a {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.4rem 0.85rem;
+    border-radius: 999px;
+    color: var(--sl-color-gray-3);
+    line-height: 1.2;
+    text-decoration: none;
+    transition: color 0.15s ease, background-color 0.15s ease;
+  }
+
+  .site-nav a:hover {
+    color: var(--sl-color-white);
+    background-color: var(--sl-color-gray-6);
+  }
+
+  .site-nav a[aria-current='page'] {
+    color: var(--sl-color-text-accent);
+    background-color: var(--theme-accent-soft);
+  }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .search-wrap {
+    display: flex;
+    align-items: center;
+  }
+
+  .menu-toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 0;
+    border-radius: var(--theme-control-radius);
+    background: transparent;
+    color: var(--theme-header-fg);
+    cursor: pointer;
+    transition: color 0.15s ease;
+  }
+
+  .menu-toggle:hover {
+    color: var(--sl-color-text-accent);
+  }
+
+  .menu-toggle:focus-visible {
+    outline: 2px solid var(--theme-accent);
+    outline-offset: 2px;
+  }
+
+  .mobile-nav {
+    position: fixed;
+    inset: 0 0 0 auto;
+    margin: 0;
+    width: min(82vw, 18rem);
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    padding: 0;
+    border: 0;
+    border-inline-start: 1px solid var(--sl-color-hairline);
+    background: var(--sl-color-bg-nav);
+    color: var(--sl-color-text);
+    font-family: var(--sl-font-mono);
+    box-shadow: var(--theme-shadow-menu);
+    pointer-events: auto;
+  }
+
+  .mobile-nav[open] {
+    animation: mobile-nav-in 0.18s ease-out;
+  }
+
+  .mobile-nav::backdrop {
+    background: rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(2px);
+  }
+
+  @keyframes mobile-nav-in {
+    from {
+      transform: translateX(100%);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+
+  .mobile-nav-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: var(--sl-nav-height);
+    padding: 0 0.75rem 0 1.25rem;
+    border-bottom: 1px solid var(--sl-color-hairline);
+  }
+
+  .mobile-nav-title {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--sl-color-white);
+    letter-spacing: 0.02em;
+  }
+
+  .mobile-nav-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 1px solid var(--sl-color-hairline);
+    border-radius: var(--theme-control-radius);
+    background-color: var(--sl-color-gray-6);
+    color: var(--theme-header-fg);
+    cursor: pointer;
+    transition: border-color 0.15s ease, color 0.15s ease;
+  }
+
+  .mobile-nav-close:hover,
+  .mobile-nav-close:focus-visible {
+    outline: none;
+    border-color: var(--theme-accent);
+    color: var(--theme-accent);
+  }
+
+  .mobile-nav-links {
+    display: flex;
+    flex-direction: column;
+    padding: 0.5rem 1.25rem;
+  }
+
+  .mobile-nav-links a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 2.75rem;
+    padding: 0 0.25rem;
+    border-bottom: 1px solid var(--sl-color-hairline);
+    color: var(--sl-color-white);
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: color 0.15s ease;
+  }
+
+  .mobile-nav-links a:last-child {
+    border-bottom: 0;
+  }
+
+  .mobile-nav-links a:hover {
+    color: var(--sl-color-text-accent);
+    text-decoration: none;
+  }
+
+  .mobile-nav-links a[aria-current='page'] {
+    color: var(--sl-color-text-accent);
+  }
+
+  :global(body:has(.mobile-nav[open])) {
+    overflow: hidden;
+  }
+
+  @media (max-width: 49.999rem) {
+    .header {
+      gap: 0.5rem;
+    }
+
+    .header-pill {
+      width: 100%;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0 0.45rem 0 0.95rem;
+    }
+
+    .header-pill .header-right {
+      margin-inline-start: 0;
+    }
+
+    .title-wrapper {
+      flex-shrink: 0;
+    }
+
+    .site-nav {
+      display: none;
+    }
+
+    .header-right {
+      gap: 0.25rem;
+    }
+
+    .menu-toggle {
+      display: inline-flex;
+    }
+
+    .header :global(#theme-select .dropdown-btn) {
+      width: 2.75rem;
+      height: 2.75rem;
+      padding: 0;
+      border: 0;
+      background-color: transparent;
+      color: var(--theme-header-fg);
+      justify-content: center;
+      transition: color 0.15s ease;
+    }
+
+    .header :global(site-search > button) {
+      width: 2.75rem;
+      height: 2.75rem;
+      padding: 0;
+      border: 0;
+      background-color: transparent;
+      color: var(--theme-header-fg);
+      justify-content: center;
+      transition: color 0.15s ease;
+    }
+
+    .header :global(#theme-select .dropdown-btn:hover),
+    .header :global(#theme-select.open .dropdown-btn),
+    .header :global(site-search > button:hover) {
+      color: var(--sl-color-text-accent);
+    }
+
+    .header :global(#theme-select .dropdown-btn:focus-visible),
+    .header :global(site-search > button:focus-visible) {
+      outline: 2px solid var(--theme-accent);
+      outline-offset: 2px;
+    }
+  }
+</style>

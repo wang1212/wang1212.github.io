@@ -1,0 +1,353 @@
+@import url('https://fonts.googleapis.cn/css2?family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+/* Base: Starlight token mapping, typography, markdown content and utilities. */
+
+/* ========== 主题变量 ========== */
+
+:root {
+  --sl-font: 'Noto Sans SC', 'JetBrains Mono', system-ui, -apple-system, 'Segoe UI', Roboto,
+    Ubuntu, Cantarell, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
+  --sl-font-mono: 'JetBrains Mono', SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
+    'Courier New', monospace;
+
+  --sl-color-bg: #ffffff;
+  --sl-color-bg-nav: #ffffff;
+  --sl-color-bg-sidebar: #f6f8fa;
+  --sl-color-bg-inline-code: #f0f3f6;
+  --sl-color-hairline: #d0d7de;
+  --sl-color-hairline-light: #d0d7de;
+  --sl-color-hairline-shade: #d0d7de;
+  --sl-color-text: #3b3f44;
+  --sl-color-text-accent: var(--theme-accent);
+  --sl-color-text-invert: var(--theme-accent-contrast);
+  --sl-color-accent-low: var(--theme-accent-low);
+  --sl-color-accent: var(--theme-accent);
+  --sl-color-accent-high: var(--theme-accent-high);
+
+  --sl-color-white: #1f2328;
+  --sl-color-black: #ffffff;
+  --sl-color-gray-1: #1f2328;
+  --sl-color-gray-2: #3b3f44;
+  --sl-color-gray-3: #656d76;
+  --sl-color-gray-4: #8c959f;
+  --sl-color-gray-5: #d0d7de;
+  --sl-color-gray-6: #f0f3f6;
+  --sl-color-gray-7: #f6f8fa;
+
+  --sl-color-blue-low: #ddf4ff;
+  --sl-color-blue: #0969da;
+  --sl-color-blue-high: #0550ae;
+  --sl-color-purple-low: #fbefff;
+  --sl-color-purple: #8250df;
+  --sl-color-purple-high: #6639ba;
+  --sl-color-green-low: var(--brand-100);
+  --sl-color-green: var(--brand-500);
+  --sl-color-green-high: var(--brand-600);
+  --sl-color-orange-low: #fff8c5;
+  --sl-color-orange: #bc4c00;
+  --sl-color-orange-high: #953800;
+  --sl-color-red-low: #ffebe9;
+  --sl-color-red: #cf222e;
+  --sl-color-red-high: #a40e26;
+
+  --sl-content-width: 50rem;
+  --sl-line-height: 1.7;
+  --sl-text-body: 0.95rem;
+  --sl-text-h1: 1.9rem;
+  --sl-text-h2: 1.45rem;
+  --sl-text-h3: 1.2rem;
+  --sl-text-h4: 1.05rem;
+  --sl-text-h5: 1rem;
+}
+
+:root[data-theme='dark'] {
+  --sl-color-bg: #0d1117;
+  --sl-color-bg-nav: #161b22;
+  --sl-color-bg-sidebar: #161b22;
+  --sl-color-bg-inline-code: #1f242c;
+  --sl-color-hairline: #30363d;
+  --sl-color-hairline-light: #30363d;
+  --sl-color-hairline-shade: #30363d;
+  --sl-color-text: #c9d1d9;
+  --sl-color-text-accent: var(--theme-accent);
+  --sl-color-text-invert: var(--theme-accent-contrast);
+  --sl-color-accent-low: var(--theme-accent-low);
+  --sl-color-accent: var(--theme-accent);
+  --sl-color-accent-high: var(--theme-accent-high);
+
+  --sl-color-white: #e6edf3;
+  --sl-color-black: #0d1117;
+  --sl-color-gray-1: #e6edf3;
+  --sl-color-gray-2: #c9d1d9;
+  --sl-color-gray-3: #8b949e;
+  --sl-color-gray-4: #6e7681;
+  --sl-color-gray-5: #30363d;
+  --sl-color-gray-6: #1f242c;
+  --sl-color-gray-7: #161b22;
+
+  --sl-color-blue-low: #0c2d6b;
+  --sl-color-blue: #2f81f7;
+  --sl-color-blue-high: #79c0ff;
+  --sl-color-purple-low: #2c1a4d;
+  --sl-color-purple: #a371f7;
+  --sl-color-purple-high: #d2a8ff;
+  --sl-color-green-low: var(--brand-800);
+  --sl-color-green: var(--brand-300);
+  --sl-color-green-high: var(--brand-100);
+  --sl-color-orange-low: #3b2300;
+  --sl-color-orange: #f0883e;
+  --sl-color-orange-high: #ffb77c;
+  --sl-color-red-low: #4c1116;
+  --sl-color-red: #f85149;
+  --sl-color-red-high: #ffa198;
+}
+
+:root:not([data-has-sidebar]) {
+  --sl-content-width: 50rem;
+}
+
+body {
+  background-color: var(--sl-color-bg);
+  font-family: var(--sl-font);
+  font-size: var(--sl-text-body);
+  line-height: var(--sl-line-height);
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--sl-font-mono);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+a {
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.sl-markdown-content a:hover:not(:where(.not-content *)) {
+  color: var(--theme-accent-hover);
+}
+
+.sl-markdown-content .sl-anchor-link {
+  color: var(--sl-color-gray-4);
+  transition: color 0.15s ease;
+}
+
+.sl-markdown-content .sl-anchor-link:hover,
+.sl-markdown-content .sl-anchor-link:focus,
+.sl-markdown-content .sl-anchor-link.is-copied {
+  opacity: 1;
+  color: var(--theme-accent);
+}
+
+::selection {
+  background: var(--theme-selection-bg);
+  color: inherit;
+}
+
+/* ========== 滚动条 ========== */
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--theme-scrollbar-thumb) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--theme-scrollbar-thumb);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--theme-scrollbar-thumb-hover);
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+
+/* ========== 代码块 ========== */
+
+.expressive-code {
+  --ec-codeBg: var(--sl-color-gray-7);
+  --ec-codeFg: var(--sl-color-text);
+  --ec-codeSelBg: var(--theme-selection-bg);
+  --ec-brdRad: 3px;
+  --ec-brdCol: var(--sl-color-hairline);
+  --ec-focusBrd: var(--theme-accent);
+  --ec-frm-edBg: var(--sl-color-gray-7);
+  --ec-frm-trmBg: var(--sl-color-gray-7);
+  --ec-frm-edTabBarBg: var(--sl-color-gray-6);
+  --ec-frm-trmTtbBg: var(--sl-color-gray-6);
+  --ec-frm-edTabBarBrdBtmCol: var(--sl-color-hairline);
+  --ec-frm-edActTabIndTopCol: transparent;
+  --ec-frm-edActTabIndBtmCol: transparent;
+}
+
+.expressive-code .copy .feedback {
+  display: none;
+}
+
+.expressive-code .frame.has-title:not(.is-terminal) .title {
+  flex: 1;
+  min-width: 0;
+  padding-block: 0.4rem;
+  font-family: var(--sl-font-mono);
+  font-size: 0.78rem;
+  color: var(--sl-color-gray-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.expressive-code .frame.has-title:not(.is-terminal) .title.is-copied {
+  color: var(--theme-accent);
+}
+
+.expressive-code .frame .copy button {
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 0.25rem;
+  background: transparent;
+  opacity: 0.65;
+  transition: opacity 0.15s ease;
+}
+
+.expressive-code .frame .copy button div {
+  background-color: var(--sl-color-gray-6);
+  opacity: 0;
+}
+
+.expressive-code .frame .copy button::before {
+  border: 0;
+}
+
+.expressive-code .frame .copy button::after {
+  margin: 0.4rem;
+}
+
+.expressive-code .frame .copy button:hover,
+.expressive-code .frame .copy button:focus-visible {
+  opacity: 1;
+}
+
+.expressive-code .frame .copy button:hover div,
+.expressive-code .frame .copy button:focus-visible div {
+  opacity: 1;
+}
+
+.expressive-code .frame .copy button.is-copied {
+  --ec-frm-inlBtnFg: var(--theme-accent);
+  --ec-frm-copyIcon: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'black'%20stroke-width%3D'2.5'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Cpath%20d%3D'M20%206%209%2017l-5-5'%2F%3E%3C%2Fsvg%3E");
+  opacity: 1;
+}
+
+/* ========== 文章正文 ========== */
+
+.sl-markdown-content {
+  font-size: 0.95rem;
+}
+
+.sl-markdown-content > p {
+  text-indent: 2em;
+}
+
+.sl-markdown-content > p:has(img) {
+  text-indent: 0;
+}
+
+.sl-markdown-content img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin-inline: auto;
+  border-radius: 3px;
+}
+
+.sl-markdown-content blockquote {
+  border-left: 3px solid var(--sl-color-text-accent);
+  border-radius: 0;
+  background-color: var(--sl-color-gray-7);
+  font-family: var(--sl-font-mono);
+  font-size: 0.88em;
+  color: var(--sl-color-gray-3);
+  padding: 0.4rem 0.8rem;
+}
+
+.sl-markdown-content table th {
+  font-family: var(--sl-font-mono);
+  font-weight: 700;
+  font-size: 0.88em;
+  background-color: var(--sl-color-gray-6);
+  border-bottom: 1px solid var(--sl-color-hairline);
+}
+
+.sl-markdown-content table td {
+  border-bottom: 1px solid var(--sl-color-hairline);
+  font-size: 0.92em;
+}
+
+.sl-markdown-content table tr:nth-child(2n) {
+  background-color: transparent;
+}
+
+.sl-markdown-content :not(pre) > code {
+  border: 1px solid var(--sl-color-hairline);
+  border-radius: 3px;
+  font-size: 0.82em;
+  padding: 0.1em 0.3em;
+  font-family: var(--sl-font-mono);
+}
+
+.sl-markdown-content pre {
+  border-radius: 3px;
+  font-family: var(--sl-font-mono);
+}
+
+.sl-markdown-content .starlight-aside {
+  border-radius: 3px;
+  font-size: 0.9em;
+}
+
+.sl-markdown-content .starlight-aside--note,
+.sl-markdown-content .starlight-aside--tip {
+  --sl-color-asides-text-accent: var(--sl-color-accent-high);
+  --sl-color-asides-border: var(--sl-color-accent);
+  background-color: var(--theme-accent-soft);
+}
+
+.sl-markdown-content .starlight-aside__title {
+  font-family: var(--sl-font-mono);
+}
+
+.sl-markdown-content pre.mermaid[data-processed] {
+  padding: 1.25rem 1rem;
+  background-color: var(--sl-color-gray-7);
+  border: 1px solid var(--sl-color-hairline);
+  border-radius: 3px;
+}
+
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline-color: var(--theme-accent);
+}
+
+.hidden {
+  display: none !important;
+}

@@ -1,0 +1,130 @@
+---
+import DefaultHead from '@astrojs/starlight/components/Head.astro';
+import { author } from '../data/author';
+import { isBlogPost } from '../lib/route';
+
+const site = Astro.site ?? new URL('https://wang1212.dev');
+const origin = site.origin;
+const defaultOgImage = new URL('/img/og-default.png', site).toString();
+const rss = new URL('/blog/rss.xml', site).toString();
+const route = Astro.locals.starlightRoute;
+const pathname = Astro.url.pathname;
+const canonical = new URL(pathname, site).toString();
+const isHome = pathname === '/';
+const isPost = isBlogPost(route);
+const postSlug = isPost ? route.entry.id.replace(/^blog\//, '') : '';
+const ogImage = isPost ? new URL(`/og/${postSlug}.png`, site).toString() : defaultOgImage;
+const ogImageAlt = isPost
+  ? `${route.entry.data.title} - ${author.name}`
+  : '不如怀念 - 全栈 Builder，探索 AI-native 工作流、独立开发与一人公司实践';
+
+if (isHome) {
+  const homeTitle = `${author.name} | ${author.title}`;
+  for (const entry of route.head) {
+    if (entry.tag === 'title') entry.content = homeTitle;
+    if (entry.tag === 'meta' && entry.attrs?.property === 'og:title') {
+      entry.attrs = { ...entry.attrs, content: homeTitle };
+    }
+  }
+}
+
+if (!isPost) {
+  for (const entry of route.head) {
+    if (entry.tag === 'meta' && entry.attrs?.property === 'og:type') {
+      entry.attrs = { ...entry.attrs, content: 'website' };
+    }
+  }
+}
+
+const personId = `${origin}/#person`;
+const websiteId = `${origin}/#website`;
+const siteDescription = `${author.title}，${author.bio}`;
+const graph: Record<string, unknown>[] = [
+  {
+    '@type': 'Person',
+    '@id': personId,
+    name: author.name,
+    alternateName: author.handle,
+    url: author.url,
+    image: new URL(author.picture, site).toString(),
+    jobTitle: author.title,
+    description: siteDescription,
+    sameAs: author.socials.map((social) => social.href),
+  },
+  {
+    '@type': 'WebSite',
+    '@id': websiteId,
+    url: `${origin}/`,
+    name: author.name,
+    description: siteDescription,
+    inLanguage: 'zh-CN',
+    author: { '@id': personId },
+  },
+];
+
+let postMeta:
+  | { published: string; modified: string; title: string; description?: string }
+  | undefined;
+
+if (isPost) {
+  const data = route.entry.data as {
+    title?: string;
+    description?: string;
+    excerpt?: string;
+    date?: Date;
+    update?: string | Date;
+    tags?: string[];
+  };
+  const published = data.date;
+  if (published) {
+    const modified = data.update ? new Date(data.update) : published;
+    const title = data.title ?? route.entry.data.title;
+    const description = data.description ?? data.excerpt;
+    postMeta = {
+      published: published.toISOString(),
+      modified: modified.toISOString(),
+      title,
+      description,
+    };
+    graph.push({
+      '@type': 'BlogPosting',
+      '@id': `${canonical}#article`,
+      headline: title,
+      description,
+      datePublished: postMeta.published,
+      dateModified: postMeta.modified,
+      url: canonical,
+      mainEntityOfPage: canonical,
+      image: ogImage,
+      inLanguage: 'zh-CN',
+      keywords: data.tags?.join(', '),
+      author: { '@id': personId },
+      publisher: { '@id': personId },
+    });
+  }
+}
+
+const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replaceAll(
+  '<',
+  '\\u003c'
+);
+---
+
+<DefaultHead />
+<link rel="alternate" type="application/rss+xml" title="不如怀念 | 博客" href={rss} />
+<meta property="og:image" content={ogImage} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={ogImageAlt} />
+<meta name="twitter:image" content={ogImage} />
+<meta name="twitter:image:alt" content={ogImageAlt} />
+{
+  postMeta && (
+    <>
+      <meta property="article:published_time" content={postMeta.published} />
+      <meta property="article:modified_time" content={postMeta.modified} />
+      <meta name="author" content={author.name} />
+    </>
+  )
+}
+<script type="application/ld+json" set:html={jsonLd} />

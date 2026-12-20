@@ -1,0 +1,65 @@
+---
+import Dropdown from './Dropdown.astro';
+
+const options = [
+  { value: 'auto', label: '自动', icon: 'laptop' as const },
+  { value: 'dark', label: '深色', icon: 'moon' as const },
+  { value: 'light', label: '浅色', icon: 'sun' as const },
+];
+---
+
+<Dropdown id="theme-select" label="主题" options={options} selected="auto" align="end" />
+
+<script>
+  type Theme = 'auto' | 'dark' | 'light';
+
+  interface DropdownElement extends HTMLElement {
+    setValue(value: string): void;
+  }
+
+  interface DropdownChangeEvent extends CustomEvent<{ value: string }> {}
+
+  const storageKey = 'starlight-theme';
+
+  const parseTheme = (theme: unknown): Theme =>
+    theme === 'auto' || theme === 'dark' || theme === 'light' ? theme : 'auto';
+
+  const loadTheme = (): Theme => {
+    if (typeof localStorage === 'undefined') return 'auto';
+    const stored = localStorage.getItem(storageKey);
+    if (stored === 'light' || stored === 'dark') return stored;
+    if (stored === 'auto' || stored === '') return 'auto';
+    const legacy = localStorage.getItem('theme');
+    if (legacy === 'light' || legacy === 'dark') return legacy;
+    return 'auto';
+  };
+
+  function storeTheme(theme: Theme): void {
+    if (typeof localStorage !== 'undefined') {
+      localStorage.setItem(storageKey, theme === 'light' || theme === 'dark' ? theme : '');
+    }
+  }
+
+  const getPreferredColorScheme = (): Theme =>
+    matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+
+  const dropdown = document.getElementById('theme-select');
+
+  function applyTheme(theme: Theme, persist: boolean): void {
+    (dropdown as DropdownElement | null)?.setValue(theme);
+    document.documentElement.dataset.theme = theme === 'auto' ? getPreferredColorScheme() : theme;
+    if (persist) storeTheme(theme);
+  }
+
+  customElements.whenDefined('custom-dropdown').then(() => {
+    applyTheme(loadTheme(), false);
+  });
+
+  dropdown?.addEventListener('dropdown-change', (event) => {
+    applyTheme(parseTheme((event as DropdownChangeEvent).detail.value), true);
+  });
+
+  matchMedia('(prefers-color-scheme: light)').addEventListener('change', () => {
+    if (loadTheme() === 'auto') applyTheme('auto', false);
+  });
+</script>

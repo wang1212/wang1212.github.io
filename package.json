@@ -1,60 +1,33 @@
 {
   "name": "my-blog",
-  "version": "3.0.0",
+  "version": "4.0.0",
   "private": true,
+  "type": "module",
   "scripts": {
-    "docusaurus": "docusaurus",
-    "start": "docusaurus start",
-    "build": "docusaurus build",
-    "swizzle": "docusaurus swizzle",
-    "deploy": "docusaurus deploy",
-    "clear": "docusaurus clear",
-    "serve": "docusaurus serve",
-    "write-translations": "docusaurus write-translations",
-    "write-heading-ids": "docusaurus write-heading-ids",
-    "typecheck": "tsc",
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
     "commit": "cz"
   },
   "dependencies": {
-    "@docusaurus/core": "^3.10.1",
-    "@docusaurus/faster": "^3.10.1",
-    "@docusaurus/preset-classic": "^3.10.1",
-    "@docusaurus/theme-mermaid": "^3.10.1",
-    "@easyops-cn/docusaurus-search-local": "^0.52.2",
-    "@formkit/auto-animate": "^0.9.0",
-    "@mdx-js/react": "^3.1.1",
-    "clsx": "^2.1.1",
-    "flexsearch": "^0.8.212",
-    "overlayscrollbars": "^2.16.0",
-    "plugin-image-zoom": "github:flexanalytics/plugin-image-zoom",
-    "prism-react-renderer": "^2.4.1",
-    "react": "^19.2.6",
-    "react-calendar-heatmap": "^1.10.0",
-    "react-dom": "^19.2.6",
-    "swr": "^2.4.1",
-    "wordcloud": "^1.2.3"
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.8",
+    "@astrojs/starlight": "^0.43.3",
+    "astro": "^7.5.2",
+    "astro-mermaid": "^2.2.2",
+    "mermaid": "^12.4.1",
+    "starlight-image-zoom": "^0.16.3",
+    "starlight-llms-txt": "^0.12.0"
   },
   "devDependencies": {
-    "@docusaurus/module-type-aliases": "^3.10.1",
-    "@docusaurus/tsconfig": "^3.10.1",
-    "@docusaurus/types": "^3.10.1",
     "commitizen": "^4.3.1",
     "cz-conventional-changelog": "3.3.0",
+    "sharp": "^0.35.6",
     "typescript": "^6.0.3"
   },
-  "browserslist": {
-    "production": [
-      ">0.5%",
-      "not dead",
-      "not op_mini all"
-    ],
-    "development": [
-      "last 1 chrome version",
-      "last 1 firefox version",
-      "last 1 safari version"
-    ]
-  },
   "engines": {
-    "node": ">=18"
+    "node": ">=22.23.4"
   }
 }

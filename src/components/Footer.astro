@@ -1,0 +1,198 @@
+---
+const year = new Date().getFullYear();
+const links = [
+  { href: 'mailto:mrwang1212@126.com', label: 'Email' },
+  { href: 'https://github.com/wang1212', label: 'GitHub' },
+  { href: 'https://gitee.com/i_wang1212', label: 'Gitee' },
+  { href: '/blog/rss.xml', label: 'RSS' },
+  { href: '/llms.txt', label: 'LLMs' },
+  { href: '/whoami/', label: 'whoami' },
+];
+---
+
+<footer class="site-footer">
+  <div class="inner">
+    <div class="topRow">
+      <span class="brand" aria-hidden="true">&gt;_</span>
+      <span class="site-name">不如怀念</span>
+      <span class="sep" aria-hidden="true">·</span>
+      <span class="copyright">© {year} Built with Astro &amp; Starlight</span>
+      <span class="sep" aria-hidden="true">·</span>
+      <a
+        class="link"
+        href="https://creativecommons.org/licenses/by-sa/4.0/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >内容采用 CC BY-SA 4.0 许可协议</a>
+    </div>
+    <nav class="links" aria-label="页脚链接">
+      {links.map((link, i) => (
+        <>
+          {i > 0 && <span class="sep" aria-hidden="true">·</span>}
+          <a
+            href={link.href}
+            class="link"
+            target={link.href.startsWith('http') ? '_blank' : undefined}
+            rel={link.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+          >{link.label}</a>
+        </>
+      ))}
+    </nav>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 20px 24px;
+    margin-top: 2rem;
+    border-top: 1px solid var(--sl-color-hairline);
+    line-height: 1.5;
+  }
+
+  .inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--sl-font-mono);
+    font-size: 0.75rem;
+    color: var(--sl-color-gray-3);
+  }
+
+  .topRow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem 0.4rem;
+    text-align: center;
+  }
+
+  .brand {
+    color: var(--sl-color-text-accent);
+    font-weight: 700;
+  }
+
+  .site-name {
+    color: var(--sl-color-white);
+    font-weight: 600;
+  }
+
+  .copyright {
+    color: var(--sl-color-gray-4);
+  }
+
+  .links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.25rem 0.5rem;
+  }
+
+  .link {
+    color: var(--sl-color-gray-2);
+    text-decoration: none;
+    transition: color 0.15s ease;
+  }
+
+  .link:hover {
+    color: var(--sl-color-text-accent);
+    text-decoration: none;
+  }
+
+  .sep {
+    color: var(--sl-color-gray-4);
+    opacity: 0.5;
+  }
+
+  @media (max-width: 49.999rem) {
+    .site-footer {
+      padding-inline: 16px;
+    }
+  }
+</style>
+
+<script>
+  const markCopied = (button: HTMLButtonElement) => {
+    button.classList.add('is-copied');
+    window.setTimeout(() => button.classList.remove('is-copied'), 1500);
+  };
+
+  const copyText = async (text: string) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      const area = document.createElement('textarea');
+      area.value = text;
+      area.style.position = 'fixed';
+      area.style.opacity = '0';
+      document.body.append(area);
+      area.select();
+      const ok = document.execCommand('copy');
+      area.remove();
+      return ok;
+    }
+  };
+
+  document.querySelectorAll<HTMLElement>('.expressive-code .frame.has-title .title').forEach((title) => {
+    const text = title.textContent?.trim();
+    if (text) title.title = text;
+  });
+
+  const findCopyButton = (target: EventTarget | null) => {
+    if (!(target instanceof Element)) return null;
+    return target.closest<HTMLButtonElement>('.expressive-code .copy button');
+  };
+
+  const findCodeTitle = (target: EventTarget | null) => {
+    if (!(target instanceof Element)) return null;
+    return target.closest<HTMLElement>('.expressive-code .frame.has-title .title');
+  };
+
+  const findAnchorLink = (target: EventTarget | null) => {
+    if (!(target instanceof Element)) return null;
+    return target.closest<HTMLAnchorElement>('.sl-markdown-content .sl-anchor-link');
+  };
+
+  document.addEventListener('click', async (event) => {
+    const button = findCopyButton(event.target);
+    if (button) {
+      if (button.parentElement?.querySelector('.feedback')) markCopied(button);
+      return;
+    }
+
+    const title = findCodeTitle(event.target);
+    if (title) {
+      if (window.getSelection()?.toString()) return;
+      const text = title.textContent?.trim();
+      if (!text || !(await copyText(text))) return;
+      title.classList.add('is-copied');
+      window.setTimeout(() => title.classList.remove('is-copied'), 1500);
+      return;
+    }
+
+    const anchor = findAnchorLink(event.target);
+    if (!anchor) return;
+    const href = anchor.getAttribute('href');
+    if (!href) return;
+    if (!(await copyText(new URL(href, window.location.href).href))) return;
+    anchor.classList.add('is-copied');
+    window.setTimeout(() => anchor.classList.remove('is-copied'), 1500);
+  });
+
+  const observer = new MutationObserver((mutations) => {
+    for (const mutation of mutations) {
+      for (const node of mutation.addedNodes) {
+        if (!(node instanceof Element) || !node.classList.contains('feedback')) continue;
+        const button = node.closest('.copy')?.querySelector<HTMLButtonElement>('button');
+        if (button) markCopied(button);
+      }
+    }
+  });
+
+  observer.observe(document.body, { childList: true, subtree: true });
+</script>

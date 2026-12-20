@@ -1,0 +1,19 @@
+{/* This is intentionally inlined to avoid FOUC. */}
+<script is:inline>
+	(() => {
+		const storedTheme =
+			typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme');
+		const legacyTheme =
+			typeof localStorage !== 'undefined' && localStorage.getItem('theme');
+		const systemTheme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+		let theme = systemTheme;
+		if (storedTheme === 'light' || storedTheme === 'dark') {
+			theme = storedTheme;
+		} else if (storedTheme === 'auto' || storedTheme === '') {
+			theme = systemTheme;
+		} else if (legacyTheme === 'light' || legacyTheme === 'dark') {
+			theme = legacyTheme;
+		}
+		document.documentElement.dataset.theme = theme;
+	})();
+</script>

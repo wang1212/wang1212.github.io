@@ -1,0 +1,93 @@
+---
+import { author } from '../data/author';
+import SocialIcon from './SocialIcon.astro';
+
+interface Props {}
+
+const { entry, lang } = Astro.locals.starlightRoute;
+const data = entry.data as {
+  date?: Date;
+  update?: string | Date;
+  lastUpdated?: string | Date | boolean;
+};
+
+function toDate(value: unknown): Date | undefined {
+  if (value instanceof Date) return value;
+  if (typeof value === 'string' || typeof value === 'number') {
+    const date = new Date(value);
+    if (!Number.isNaN(date.getTime())) return date;
+  }
+  return undefined;
+}
+
+function formatDateTime(date: Date): string {
+  const y = date.getUTCFullYear();
+  const m = String(date.getUTCMonth() + 1).padStart(2, '0');
+  const d = String(date.getUTCDate()).padStart(2, '0');
+  const hh = String(date.getUTCHours()).padStart(2, '0');
+  const mm = String(date.getUTCMinutes()).padStart(2, '0');
+  const ss = String(date.getUTCSeconds()).padStart(2, '0');
+  return `${y}-${m}-${d} ${hh}:${mm}:${ss}`;
+}
+
+function estimateReadingTime(body: string, locale: string): number {
+  const segmenter = new Intl.Segmenter(locale || 'zh', { granularity: 'word' });
+  let words = 0;
+  for (const segment of segmenter.segment(body)) {
+    if (segment.isWordLike) words += 1;
+  }
+  return Math.ceil(words / 200);
+}
+
+const publishDate = toDate(data.date);
+const updateDate = toDate(data.update) ?? toDate(data.lastUpdated);
+const showUpdate =
+  publishDate !== undefined &&
+  updateDate !== undefined &&
+  updateDate.getTime() !== publishDate.getTime();
+const readingTime = estimateReadingTime(entry.body ?? '', lang);
+---
+
+<div class="article-meta not-content">
+  {
+    publishDate && (
+      <div class="article-meta-info">
+        <span>发布于 {formatDateTime(publishDate)}</span>
+        {showUpdate && <span>更新于 {formatDateTime(updateDate)}</span>}
+        {readingTime > 0 && <span>{readingTime} 分钟阅读</span>}
+      </div>
+    )
+  }
+  <div class="article-author">
+    <a href={author.url} class="article-author-avatar-link" aria-label={author.name}>
+      <img
+        class="article-author-avatar"
+        src={author.picture}
+        alt={author.name}
+        width="56"
+        height="56"
+        loading="eager"
+      />
+    </a>
+    <div class="article-author-body">
+      <a href={author.url} class="article-author-name">{author.name}</a>
+      <div class="article-author-title">{author.title}</div>
+      <div class="article-author-socials">
+        {
+          author.socials.map((social) => (
+            <a
+              href={social.href}
+              class:list={['article-author-social', `is-${social.icon}`]}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={social.label}
+              title={social.label}
+            >
+              <SocialIcon icon={social.icon} />
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</div>
