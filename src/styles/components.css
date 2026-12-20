@@ -1714,6 +1714,12 @@ site-search button[data-close-modal] {
   color: var(--sl-color-gray-4);
 }
 
+.home-section-note {
+  font-family: var(--sl-font-mono);
+  font-size: 0.78rem;
+  color: var(--sl-color-gray-4);
+}
+
 .home-section-head a {
   display: inline-flex;
   align-items: center;
