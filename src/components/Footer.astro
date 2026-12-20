@@ -113,14 +113,51 @@ const links = [
     window.setTimeout(() => button.classList.remove('is-copied'), 1500);
   };
 
+  const copyText = async (text: string) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      const area = document.createElement('textarea');
+      area.value = text;
+      area.style.position = 'fixed';
+      area.style.opacity = '0';
+      document.body.append(area);
+      area.select();
+      const ok = document.execCommand('copy');
+      area.remove();
+      return ok;
+    }
+  };
+
+  document.querySelectorAll<HTMLElement>('.expressive-code .frame.has-title .title').forEach((title) => {
+    const text = title.textContent?.trim();
+    if (text) title.title = text;
+  });
+
   const findCopyButton = (target: EventTarget | null) => {
     if (!(target instanceof Element)) return null;
     return target.closest<HTMLButtonElement>('.expressive-code .copy button');
   };
 
-  document.addEventListener('click', (event) => {
+  const findCodeTitle = (target: EventTarget | null) => {
+    if (!(target instanceof Element)) return null;
+    return target.closest<HTMLElement>('.expressive-code .frame.has-title .title');
+  };
+
+  document.addEventListener('click', async (event) => {
     const button = findCopyButton(event.target);
-    if (button?.parentElement?.querySelector('.feedback')) markCopied(button);
+    if (button) {
+      if (button.parentElement?.querySelector('.feedback')) markCopied(button);
+      return;
+    }
+
+    const title = findCodeTitle(event.target);
+    if (!title || window.getSelection()?.toString()) return;
+    const text = title.textContent?.trim();
+    if (!text || !(await copyText(text))) return;
+    title.classList.add('is-copied');
+    window.setTimeout(() => title.classList.remove('is-copied'), 1500);
   });
 
   const observer = new MutationObserver((mutations) => {

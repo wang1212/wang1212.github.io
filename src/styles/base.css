@@ -197,6 +197,12 @@ a:hover {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.expressive-code .frame.has-title:not(.is-terminal) .title.is-copied {
+  color: var(--theme-accent);
 }
 
 .expressive-code .frame .copy button {
