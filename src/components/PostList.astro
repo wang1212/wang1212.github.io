@@ -1,4 +1,5 @@
 ---
+import ArrowIcon from './ArrowIcon.astro';
 import { formatDate, type BlogPost } from '../lib/posts';
 
 interface Props {
@@ -33,8 +34,14 @@ const olderHref = page < totalPages ? pageHref(page + 1) : null;
   </div>
   {(newerHref || olderHref) && (
     <nav class="post-pagination" aria-label="博文列表分页导航">
-      {newerHref ? <a href={newerHref} class="post-pager">« 较新的博文</a> : <span />}
-      {olderHref && <a href={olderHref} class="post-pager">较旧的博文 »</a>}
+      {newerHref ? (
+        <a href={newerHref} class="post-pager"><ArrowIcon direction="left" /> 较新的博文</a>
+      ) : (
+        <span />
+      )}
+      {olderHref && (
+        <a href={olderHref} class="post-pager">较旧的博文 <ArrowIcon direction="right" /></a>
+      )}
     </nav>
   )}
 </div>

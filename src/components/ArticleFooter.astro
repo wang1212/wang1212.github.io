@@ -1,4 +1,5 @@
 ---
+import ArrowIcon from './ArrowIcon.astro';
 import { getPosts, tagSlug } from '../lib/posts';
 
 const { entry } = Astro.locals.starlightRoute;
@@ -45,14 +46,14 @@ const next = index >= 0 && index < posts.length - 1 ? posts[index + 1] : undefin
       <nav class="article-prev-next" aria-label="文章导航">
         {prev ? (
           <a class="article-prev" href={prev.url} rel="prev">
-            ← {prev.title}
+            <ArrowIcon direction="left" /> {prev.title}
           </a>
         ) : (
           <span />
         )}
         {next && (
           <a class="article-next" href={next.url} rel="next">
-            {next.title} →
+            {next.title} <ArrowIcon direction="right" />
           </a>
         )}
       </nav>

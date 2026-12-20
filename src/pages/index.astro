@@ -1,5 +1,6 @@
 ---
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import ArrowIcon from '../components/ArrowIcon.astro';
 import PostList from '../components/PostList.astro';
 import SocialIcon from '../components/SocialIcon.astro';
 import { author } from '../data/author';
@@ -56,7 +57,7 @@ const latestUpdate = posts.reduce(
       </p>
       <div class="home-actions">
         <a class="home-action home-action-primary" href="/archive/">
-          浏览文章 <span aria-hidden="true">→</span>
+          浏览文章 <ArrowIcon />
         </a>
         <a class="home-action" href="/blog/tags/">标签</a>
         <a class="home-action" href="/timeline/">历程</a>
@@ -76,7 +77,7 @@ const latestUpdate = posts.reduce(
       <div class="home-section-head">
         <h2 id="home-projects-title">作品与项目</h2>
         <a href="https://github.com/wang1212" target="_blank" rel="noopener noreferrer">
-          GitHub <span aria-hidden="true">→</span>
+          GitHub <ArrowIcon />
         </a>
       </div>
       <ul class="project-list">
@@ -89,7 +90,7 @@ const latestUpdate = posts.reduce(
               rel="noopener noreferrer"
             >
               <span class="project-name">
-                {project.name} <span class="project-arrow" aria-hidden="true">↗</span>
+                {project.name} <ArrowIcon direction="up-right" size={13} class="project-arrow" />
               </span>
               <span class="project-desc">{project.description}</span>
             </a>
@@ -100,7 +101,7 @@ const latestUpdate = posts.reduce(
     <section class="home-latest" aria-labelledby="home-latest-title">
       <div class="home-section-head">
         <h2 id="home-latest-title">最新文章</h2>
-        <a href="/archive/">全部文章 <span aria-hidden="true">→</span></a>
+        <a href="/archive/">全部文章 <ArrowIcon /></a>
       </div>
       <PostList posts={latestPosts} />
     </section>
