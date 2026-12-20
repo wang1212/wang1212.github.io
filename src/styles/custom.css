@@ -141,12 +141,6 @@ a:hover {
   font-size: 1.1rem;
 }
 
-.site-title::before {
-  content: '>_ ';
-  color: var(--sl-color-text-accent);
-  font-weight: 700;
-}
-
 .header site-search > button {
   font-family: var(--sl-font-mono);
   font-size: var(--sl-text-sm);
