@@ -2,8 +2,23 @@ import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import starlightImageZoom from 'starlight-image-zoom';
 import starlightLlmsTxt from 'starlight-llms-txt';
+import { readFile, writeFile } from 'node:fs/promises';
 import sitemap from '@astrojs/sitemap';
 import mermaid from 'astro-mermaid';
+
+const sitemapAlias = {
+  name: 'sitemap-alias',
+  hooks: {
+    'astro:build:done': async ({ dir }) => {
+      try {
+        const index = await readFile(new URL('sitemap-index.xml', dir), 'utf8');
+        await writeFile(new URL('sitemap.xml', dir), index);
+      } catch {
+        // sitemap 索引未生成时跳过
+      }
+    },
+  },
+};
 
 export default defineConfig({
   site: 'https://wang1212.dev',
@@ -117,5 +132,6 @@ export default defineConfig({
         !/\/blog\/?$/.test(page) &&
         !/\/blog\/tags\/.+\/page\/\d+\/?$/.test(page),
     }),
+    sitemapAlias,
   ],
 });
