@@ -7,6 +7,9 @@ import mermaid from 'astro-mermaid';
 
 export default defineConfig({
   site: 'https://wang1212.dev',
+  redirects: {
+    '/blog': '/archive/',
+  },
   integrations: [
     mermaid({
       theme: 'dark',
@@ -102,7 +105,7 @@ export default defineConfig({
       ],
     }),
     sitemap({
-      filter: (page) => !/\/record\/?$/.test(page),
+      filter: (page) => !/\/record\/?$/.test(page) && !/\/blog\/?$/.test(page),
     }),
   ],
 });
