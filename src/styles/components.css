@@ -533,22 +533,6 @@ site-search button[data-close-modal] {
   margin-inline-start: auto;
 }
 
-.article-license {
-  margin: 0;
-  color: var(--sl-color-gray-4);
-  font-size: 0.75rem;
-}
-
-.article-license a {
-  color: var(--sl-color-gray-3);
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-
-.article-license a:hover {
-  color: var(--sl-color-text-accent);
-}
-
 /* ========== 标签总览 ========== */
 
 .tag-index-list {
