@@ -2,17 +2,20 @@ export interface Product {
   name: string;
   description: string;
   href: string;
+  domain: string;
 }
 
 export const products: Product[] = [
   {
     name: 'AntV',
-    description: '蚂蚁集团开源的数据可视化解决方案。',
+    description: '蚂蚁集团企业级 AI 数据可视化解决方案。',
     href: 'https://antv.antgroup.com/',
+    domain: 'antv.antgroup.com',
   },
   {
     name: 'WeaveFox',
-    description: '蚂蚁集团 AI 前端智能研发平台，支持设计图与自然语言生成应用。',
+    description: '蚂蚁集团 AI 全栈应用创作平台，用自然语言创造并发布独立应用。',
     href: 'https://www.weavefox.cn/',
+    domain: 'weavefox.cn',
   },
 ];

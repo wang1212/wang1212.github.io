@@ -37,19 +37,23 @@ const latestPosts = [...posts]
         <h2 id="home-products-title">我在做的产品</h2>
         <span class="home-section-note">things i ship</span>
       </div>
-      <ul class="project-list">
+      <ul class="product-list">
         {products.map((product) => (
           <li>
             <a
-              class="project-item"
+              class="product-card"
               href={product.href}
               target="_blank"
               rel="noopener noreferrer"
             >
-              <span class="project-name">
-                {product.name} <ArrowIcon direction="up-right" size={13} class="project-arrow" />
+              <span class="product-card-head">
+                <span class="product-card-name">
+                  {product.name}
+                  <ArrowIcon direction="up-right" size={14} class="product-card-arrow" />
+                </span>
+                <span class="product-card-domain">{product.domain}</span>
               </span>
-              <span class="project-desc">{product.description}</span>
+              <span class="product-card-desc">{product.description}</span>
             </a>
           </li>
         ))}
