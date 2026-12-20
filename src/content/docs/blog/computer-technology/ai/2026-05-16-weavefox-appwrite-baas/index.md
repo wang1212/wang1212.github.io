@@ -1,8 +1,8 @@
 ---
 title: WeaveFox AI 全栈应用交付架构解析：Appwrite BaaS
 date: 2026-05-16 13:39:00
-update: 2026-12-20 13:18:32
-lastUpdated: 2026-12-20 13:18:32
+update: 2026-05-16 13:39:00
+lastUpdated: 2026-05-16 13:39:00
 authors: wang1212
 tags:
   - "计算机技术"
