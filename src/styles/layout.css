@@ -5,7 +5,7 @@
 :root {
   --layout-article-width: 50rem;
   --layout-article-pad-x: 1rem;
-  --layout-article-gap: 2rem;
+  --layout-article-gap: 1.5rem;
   --layout-toc-width: 15rem;
   --layout-page-width: 72rem;
   --layout-list-width: 58rem;
@@ -201,8 +201,7 @@ site-search dialog {
     position: fixed;
     top: 0;
     inset-inline-start: calc(
-      50% + (var(--layout-article-width) + 2 * var(--layout-article-pad-x)) / 2 +
-        var(--layout-article-gap)
+      50% + var(--layout-article-width) / 2 + var(--layout-article-gap)
     );
     width: var(--layout-toc-width);
     height: 100vh;
@@ -218,5 +217,5 @@ site-search dialog {
 }
 
 .article-toc-inner {
-  padding: 1.5rem 1rem;
+  padding: 1.5rem 0;
 }
