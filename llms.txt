@@ -1,0 +1,21 @@
+# 不如怀念
+
+> 全栈 Builder，探索 AI-native 工作流、独立开发与一人公司实践。
+
+个人技术博客，内容以中文为主，覆盖 AI 与 Agent 工程、Web 前端、数据可视化、工具实践和个人记录。
+
+## Documentation Sets
+
+- [Abridged documentation](https://wang1212.dev/llms-small.txt): a compact version of the documentation for 不如怀念, with non-essential content removed
+- [Complete documentation](https://wang1212.dev/llms-full.txt): the full documentation for 不如怀念
+
+## Notes
+
+- The complete documentation includes all content from the official documentation
+- The content is automatically generated from the same source as the official documentation
+
+## Optional
+
+- [首页](https://wang1212.dev/): 个人名片、在做产品、项目与最新文章
+- [归档](https://wang1212.dev/archive/): 全部文章索引，支持标签筛选与搜索
+- [名片](https://wang1212.dev/whoami/): 个人名片页，支持下载 PNG 与获取嵌入代码
