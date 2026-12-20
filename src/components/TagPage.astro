@@ -22,6 +22,7 @@ const title = page > 1 ? `标签：${tag}（第 ${page} 页）` : `标签：${ta
     description: `标签「${tag}」下的 ${total} 篇文章`,
     template: 'splash',
     pagefind: false,
+    ...(page > 1 ? { head: [{ tag: 'meta', attrs: { name: 'robots', content: 'noindex' } }] } : {}),
   }}
   hasSidebar={false}
 >

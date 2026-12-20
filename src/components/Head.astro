@@ -5,13 +5,18 @@ import { isBlogPost } from '../lib/route';
 
 const site = Astro.site ?? new URL('https://wang1212.dev');
 const origin = site.origin;
-const ogImage = new URL('/img/og-default.png', site).toString();
+const defaultOgImage = new URL('/img/og-default.png', site).toString();
 const rss = new URL('/blog/rss.xml', site).toString();
 const route = Astro.locals.starlightRoute;
 const pathname = Astro.url.pathname;
 const canonical = new URL(pathname, site).toString();
 const isHome = pathname === '/';
 const isPost = isBlogPost(route);
+const postSlug = isPost ? route.entry.id.replace(/^blog\//, '') : '';
+const ogImage = isPost ? new URL(`/og/${postSlug}.png`, site).toString() : defaultOgImage;
+const ogImageAlt = isPost
+  ? `${route.entry.data.title} - ${author.name}`
+  : '不如怀念 - 全栈 Builder，探索 AI-native 工作流、独立开发与一人公司实践';
 
 if (isHome) {
   const homeTitle = `${author.name} | ${author.title}`;
@@ -110,9 +115,9 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
 <meta property="og:image" content={ogImage} />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="不如怀念 - 全栈 Builder，探索 AI-native 工作流、独立开发与一人公司实践" />
+<meta property="og:image:alt" content={ogImageAlt} />
 <meta name="twitter:image" content={ogImage} />
-<meta name="twitter:image:alt" content="不如怀念 - 全栈 Builder，探索 AI-native 工作流、独立开发与一人公司实践" />
+<meta name="twitter:image:alt" content={ogImageAlt} />
 {
   postMeta && (
     <>

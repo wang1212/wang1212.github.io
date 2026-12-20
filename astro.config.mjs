@@ -112,7 +112,10 @@ export default defineConfig({
       ],
     }),
     sitemap({
-      filter: (page) => !/\/record\/?$/.test(page) && !/\/blog\/?$/.test(page),
+      filter: (page) =>
+        !/\/record\/?$/.test(page) &&
+        !/\/blog\/?$/.test(page) &&
+        !/\/blog\/tags\/.+\/page\/\d+\/?$/.test(page),
     }),
   ],
 });
