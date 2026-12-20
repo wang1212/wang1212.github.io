@@ -381,6 +381,61 @@ mobile-starlight-toc .dropdown {
   font-family: var(--sl-font-mono);
 }
 
+.sl-blog-pagination .card-grid {
+  display: flex !important;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem !important;
+  grid-template-columns: none !important;
+}
+
+.sl-blog-pagination .sl-link-card {
+  display: inline-flex !important;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.sl-blog-pagination .sl-link-card:hover {
+  background: transparent !important;
+  border: none !important;
+}
+
+.sl-blog-pagination .sl-link-card:has([rel='next']) {
+  margin-inline-start: auto;
+}
+
+.sl-blog-pagination .sl-link-card .stack {
+  display: inline-flex !important;
+  flex-direction: row !important;
+  gap: 0 !important;
+}
+
+.sl-blog-pagination .sl-link-card .title {
+  font-family: var(--sl-font-mono);
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--sl-color-text-accent);
+}
+
+.sl-blog-pagination .sl-link-card:hover .title {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.sl-blog-pagination .sl-link-card .icon {
+  color: var(--sl-color-text-accent);
+  font-size: 0.9em;
+}
+
+.sl-blog-pagination .sl-link-card:hover .icon {
+  color: var(--sl-color-text-accent);
+}
+
 /* ========== 通用页面 Hero ========== */
 
 .page-hero {
