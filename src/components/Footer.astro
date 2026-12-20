@@ -7,7 +7,6 @@ const links = [
   { href: 'https://wang1212.dev/awesome-favorites-list', label: 'Awesome Favorites List' },
   { href: 'https://wang1212.dev/the-book-of-ruby', label: 'The Book Of Ruby (ZH)' },
   { href: 'https://wang1212.dev/echarts-api-docs', label: 'Apache ECharts APIs Guide' },
-  { href: '/blog/rss.xml', label: 'RSS' },
 ];
 ---
 
@@ -35,25 +34,27 @@ const links = [
 
 <style>
   .site-footer {
+    box-sizing: border-box;
     border-top: none;
-    padding: 1.5rem 1.5rem;
-    margin-top: 2rem;
+    padding: 22px 24px;
+    margin: 2rem calc(50% - 50vw) 0;
+    line-height: 1.5;
   }
 
   .inner {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 0.4rem;
+    gap: 6px;
     font-family: var(--sl-font-mono);
-    font-size: 0.8rem;
+    font-size: 0.75rem;
     color: var(--sl-color-gray-3);
   }
 
   .topRow {
     display: flex;
     align-items: center;
-    gap: 0.3rem;
+    gap: 4px;
   }
 
   .brand {
@@ -66,7 +67,7 @@ const links = [
     align-items: center;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 0.3rem;
+    gap: 4px;
   }
 
   .link {

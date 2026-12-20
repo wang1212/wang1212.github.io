@@ -81,6 +81,7 @@ body {
   font-family: var(--sl-font);
   font-size: var(--sl-text-body);
   line-height: var(--sl-line-height);
+  overflow-x: clip;
 }
 
 h1,
@@ -347,59 +348,6 @@ site-search dialog {
 
 .sl-blog-pagination {
   font-family: var(--sl-font-mono);
-}
-
-/* ========== Footer ========== */
-
-.site-footer {
-  border-top: 1px solid var(--sl-color-hairline);
-  padding: 1.5rem 1.5rem;
-  margin-top: 2rem;
-  width: 100%;
-}
-
-.site-footer .inner {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.4rem;
-  font-family: var(--sl-font-mono);
-  font-size: 0.8rem;
-  color: var(--sl-color-gray-3);
-}
-
-.site-footer .topRow {
-  display: flex;
-  align-items: center;
-  gap: 0.3rem;
-}
-
-.site-footer .brand {
-  color: var(--sl-color-text-accent);
-  font-weight: 700;
-}
-
-.site-footer .links {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.3rem;
-}
-
-.site-footer .link {
-  color: var(--sl-color-gray-2);
-  transition: color 0.15s ease;
-}
-
-.site-footer .link:hover {
-  color: var(--sl-color-text-accent);
-  text-decoration: none;
-}
-
-.site-footer .sep {
-  color: var(--sl-color-gray-4);
-  opacity: 0.5;
 }
 
 /* ========== 通用页面 Hero ========== */
