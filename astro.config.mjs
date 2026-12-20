@@ -32,7 +32,12 @@ export default defineConfig({
       pagination: false,
       tableOfContents: { minHeadingLevel: 2, maxHeadingLevel: 3 },
       routeMiddleware: ['./src/starlightRouteData.ts'],
-      customCss: ['./src/styles/theme.css', './src/styles/custom.css'],
+      customCss: [
+        './src/styles/theme.css',
+        './src/styles/base.css',
+        './src/styles/layout.css',
+        './src/styles/components.css',
+      ],
       components: {
         Header: './src/components/Header.astro',
         Footer: './src/components/Footer.astro',

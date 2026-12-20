@@ -1,0 +1,149 @@
+/* Layout: page frame, header, footer and article layout. */
+
+/* ========== 页面框架 ========== */
+
+.content-panel:has(.sl-hide-page-title) {
+  display: none;
+}
+
+.main-frame main > .content-panel + .content-panel:last-child {
+  border-top: none;
+}
+
+/* ========== Header ========== */
+
+.site-title,
+.site-title:hover {
+  text-decoration: none;
+}
+
+.site-title {
+  font-family: var(--sl-font-mono);
+  font-size: 1.1rem;
+}
+
+.site-title:hover {
+  color: var(--sl-color-text-accent);
+}
+
+.header site-search > button {
+  height: var(--theme-control-height);
+  padding: 0 0.8rem;
+  gap: 0.5rem;
+  font-family: var(--sl-font-mono);
+  font-size: var(--sl-text-sm);
+  line-height: 1;
+  color: var(--theme-header-fg);
+  background-color: var(--sl-color-gray-6);
+  border: 1px solid var(--sl-color-hairline);
+  border-radius: var(--theme-control-radius);
+}
+
+.header site-search > button:hover {
+  color: var(--theme-accent);
+  border-color: var(--theme-accent);
+}
+
+.header site-search > button:focus-visible {
+  outline: none;
+  border-color: var(--theme-accent);
+}
+
+.header site-search > button > kbd {
+  gap: 0.2rem;
+  margin-inline-start: 0.25rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--sl-color-gray-3);
+  font-family: var(--sl-font-mono);
+  font-size: 0.72rem;
+  line-height: 1;
+}
+
+.header .dropdown-wrap {
+  font-size: var(--sl-text-sm);
+  color: var(--theme-header-fg);
+}
+
+.header .dropdown-btn {
+  background-color: var(--sl-color-gray-6);
+  border-color: var(--sl-color-hairline);
+  color: var(--theme-header-fg);
+}
+
+.header .dropdown-btn:hover,
+.header .dropdown-wrap.open .dropdown-btn {
+  border-color: var(--theme-accent);
+  color: var(--theme-accent);
+}
+
+site-search dialog {
+  font-family: var(--sl-font-mono);
+}
+
+
+/* ========== 文章页布局 ========== */
+
+main:has(.sl-blog-post-footer) > .content-panel:first-child {
+  padding-bottom: 0;
+}
+
+main:has(.sl-blog-post-footer) > .content-panel:last-child {
+  padding-top: 0.75rem;
+}
+
+main:has(.sl-blog-post-footer) > .content-panel:last-child > .sl-container > .sl-markdown-content {
+  margin-top: 0;
+}
+
+/* ========== 页脚贴底布局 ========== */
+
+.page > .main-frame {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.main-frame > .lg\:sl-flex {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+@media (min-width: 72rem) {
+  .main-frame > .lg\:sl-flex {
+    flex-direction: row;
+  }
+}
+
+.main-frame .main-pane {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.main-frame main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 0;
+}
+
+.main-frame main > .content-panel:last-child {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 0;
+}
+
+.main-frame main > .content-panel:last-child > .sl-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.main-frame main > .content-panel:last-child > .sl-container > .sl-markdown-content {
+  flex: 1;
+}
+
