@@ -1712,6 +1712,16 @@ site-search button[data-close-modal] {
   color: var(--sl-color-gray-3);
 }
 
+.brand-license {
+  max-width: 38rem;
+  margin: 0.25rem 0 0;
+  font-family: var(--sl-font-mono);
+  font-size: 0.72rem;
+  line-height: 1.7;
+  color: var(--sl-color-gray-3);
+  text-align: center;
+}
+
 @media (max-width: 35rem) {
   .brand-preview {
     padding: 1.5rem;
