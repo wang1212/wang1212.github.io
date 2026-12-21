@@ -11,6 +11,11 @@ export const projects: Project[] = [
     href: 'https://github.com/wang1212/skills',
   },
   {
+    name: 'Storytelling Web',
+    description: '用于创建动画丰富的探索式视觉网页的 Agent Skill。',
+    href: 'https://github.com/wang1212/storytelling-web',
+  },
+  {
     name: 'Awesome Favorites List',
     description: '收藏列表，整理开源项目、网站、书籍与软件。',
     href: 'https://wang1212.dev/awesome-favorites-list/',
@@ -24,6 +29,16 @@ export const projects: Project[] = [
     name: 'ReactiveZRender',
     description: '基于 ZRender 的声明式设计绘图库。',
     href: 'https://github.com/wang1212/reactive-zrender',
+  },
+  {
+    name: 'ZRender Inspector',
+    description: 'ZRender 元素检查器，用于辅助开发调试。',
+    href: 'https://wang1212.dev/zrender-inspector/',
+  },
+  {
+    name: 'Mapbox GL Plugin Layer Group',
+    description: 'Mapbox GL 图层组管理插件。',
+    href: 'https://github.com/wang1212/mapbox-gl-plugin-layer-group',
   },
   {
     name: 'Awesome Template',
