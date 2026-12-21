@@ -78,6 +78,22 @@ html:has(.site-shell.has-article-toc) {
   font-size: 1.1rem;
 }
 
+.header .title-wrapper .site-title {
+  gap: 0.5rem;
+}
+
+.header .site-title img {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+@media (max-width: 49.999rem) {
+  .header .site-title img {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+}
+
 .site-title:hover {
   color: var(--sl-color-text-accent);
 }
