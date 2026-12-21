@@ -759,8 +759,8 @@ site-search button[data-close-modal] {
 
 .archive-modes button.active,
 .archive-sort button.active {
-  background: var(--sl-color-text-accent);
-  color: var(--sl-color-text-invert);
+  background: var(--theme-accent);
+  color: var(--theme-accent-contrast);
 }
 
 
