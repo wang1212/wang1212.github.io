@@ -18,7 +18,7 @@
   --sl-color-hairline-light: #d0d7de;
   --sl-color-hairline-shade: #d0d7de;
   --sl-color-text: #3b3f44;
-  --sl-color-text-accent: var(--theme-accent);
+  --sl-color-text-accent: var(--theme-text-accent);
   --sl-color-text-invert: var(--theme-accent-contrast);
   --sl-color-accent-low: var(--theme-accent-low);
   --sl-color-accent: var(--theme-accent);
@@ -69,7 +69,7 @@
   --sl-color-hairline-light: #30363d;
   --sl-color-hairline-shade: #30363d;
   --sl-color-text: #c9d1d9;
-  --sl-color-text-accent: var(--theme-accent);
+  --sl-color-text-accent: var(--theme-text-accent);
   --sl-color-text-invert: var(--theme-accent-contrast);
   --sl-color-accent-low: var(--theme-accent-low);
   --sl-color-accent: var(--theme-accent);

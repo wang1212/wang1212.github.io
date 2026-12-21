@@ -76,7 +76,7 @@ export default defineConfig({
     starlight({
       title: '不如怀念',
       description: '全栈 Builder，探索 AI-native 工作流、独立开发与一人公司实践。',
-      favicon: '/img/favicon.ico',
+      favicon: '/img/favicon.ico?v=2',
       logo: {
         light: './src/assets/logo-light.svg',
         dark: './src/assets/logo-dark.svg',

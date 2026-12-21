@@ -1561,8 +1561,8 @@ site-search button[data-close-modal] {
 }
 
 .card-page-button-primary {
-  border-color: var(--sl-color-text-accent);
-  background-color: var(--sl-color-text-accent);
+  border-color: var(--theme-accent);
+  background-color: var(--theme-accent);
   color: var(--theme-accent-contrast);
 }
 
@@ -1774,8 +1774,8 @@ html[data-theme='light'] .brand-mark-dark {
 }
 
 .home-action-primary {
-  border-color: var(--sl-color-text-accent);
-  background-color: var(--sl-color-text-accent);
+  border-color: var(--theme-accent);
+  background-color: var(--theme-accent);
   color: var(--theme-accent-contrast);
 }
 
