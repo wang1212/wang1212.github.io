@@ -18,7 +18,7 @@ export const products: Product[] = [
     name: 'WeaveFox',
     description: '蚂蚁集团 AI 全栈应用创作平台，用自然语言创造并发布独立应用。',
     href: 'https://www.weavefox.cn/',
-    domain: 'weavefox.cn',
+    domain: 'www.weavefox.cn',
     logo: '/img/products/weavefox.png',
   },
 ];
