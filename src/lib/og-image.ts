@@ -121,7 +121,13 @@ function renderOgSvg({ title, description, date }: OgCardOptions): string {
   <rect width="${WIDTH}" height="${HEIGHT}" fill="${palette.bg}" />
   <rect width="${WIDTH}" height="${HEIGHT}" fill="url(#dot-grid)" />
   <rect width="${WIDTH}" height="${HEIGHT}" fill="url(#accent-glow)" />
-  <text x="${PADDING_X}" y="100" font-family="${MONO_FONT}" font-size="26"><tspan fill="${palette.accent}">&gt;_</tspan><tspan fill="${palette.muted}"> ${escapeXml(author.name)}</tspan></text>
+  <g transform="translate(${PADDING_X} 56) scale(0.72)">
+    <rect width="64" height="64" rx="14" fill="#17181c"/>
+    <rect x="0.5" y="0.5" width="63" height="63" rx="13.5" fill="none" stroke="rgba(240,246,252,0.18)"/>
+    <path d="M14 21 L23 44 L32 28 L41 44 L50 21" fill="none" stroke="${palette.accent}" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="50" cy="21" r="3.4" fill="#ffffff"/>
+  </g>
+  <text x="${PADDING_X + 56}" y="100" font-family="${MONO_FONT}" font-size="26" fill="${palette.muted}">${escapeXml(author.name)}</text>
   <text x="${WIDTH - PADDING_X}" y="100" text-anchor="end" font-family="${MONO_FONT}" font-size="22" fill="${palette.accent}">${escapeXml(author.site)}</text>
   ${titleMarkup}
   ${descMarkup}

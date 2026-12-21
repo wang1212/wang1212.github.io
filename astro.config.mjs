@@ -77,6 +77,10 @@ export default defineConfig({
       title: '不如怀念',
       description: '全栈 Builder，探索 AI-native 工作流、独立开发与一人公司实践。',
       favicon: '/img/favicon.ico',
+      logo: {
+        src: './src/assets/logo.svg',
+        alt: '不如怀念',
+      },
       defaultLocale: 'root',
       locales: {
         root: { label: '简体中文', lang: 'zh-CN' },
@@ -122,6 +126,7 @@ export default defineConfig({
             { label: '首页', url: 'https://wang1212.dev/', description: '个人名片、在做产品、项目与最新文章' },
             { label: '归档', url: 'https://wang1212.dev/archive/', description: '全部文章索引，支持标签筛选与搜索' },
             { label: '名片', url: 'https://wang1212.dev/whoami/', description: '个人名片页，支持下载 PNG 与获取嵌入代码' },
+            { label: '品牌', url: 'https://wang1212.dev/brand/', description: '品牌 Logo、favicon 与素材下载' },
           ],
         }),
       ],

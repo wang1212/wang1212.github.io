@@ -1,0 +1,13 @@
+{
+  "name": "不如怀念",
+  "short_name": "不如怀念",
+  "description": "全栈 Builder，探索 AI-native 工作流、独立开发与一人公司实践。",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#17181c",
+  "theme_color": "#17181c",
+  "icons": [
+    { "src": "/img/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/img/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

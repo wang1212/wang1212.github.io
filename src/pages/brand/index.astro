@@ -1,0 +1,119 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { author } from '../../data/author';
+
+const siteUrl = Astro.site?.origin ?? 'https://wang1212.dev';
+const logoUrl = `${siteUrl}/img/logo.svg`;
+const embedSnippet = `<img src="${logoUrl}" alt="${author.name}" width="64" height="64" />`;
+
+const assets = [
+  { href: '/img/logo.svg', name: 'logo.svg', meta: 'SVG 矢量' },
+  { href: '/img/favicon.svg', name: 'favicon.svg', meta: 'SVG 矢量' },
+  { href: '/img/favicon.ico', name: 'favicon.ico', meta: 'ICO 16 / 32 / 48' },
+  { href: '/img/favicon-16x16.png', name: 'favicon-16x16.png', meta: 'PNG 16×16' },
+  { href: '/img/favicon-32x32.png', name: 'favicon-32x32.png', meta: 'PNG 32×32' },
+  { href: '/img/favicon-48x48.png', name: 'favicon-48x48.png', meta: 'PNG 48×48' },
+  { href: '/img/apple-touch-icon.png', name: 'apple-touch-icon.png', meta: 'PNG 180×180' },
+  { href: '/img/icon-192.png', name: 'icon-192.png', meta: 'PNG 192×192' },
+  { href: '/img/icon-512.png', name: 'icon-512.png', meta: 'PNG 512×512' },
+  { href: '/img/authors/wang1212.jpg', name: 'avatar.jpg', meta: 'JPEG 头像' },
+];
+---
+
+<StarlightPage
+  frontmatter={{
+    title: '品牌',
+    description: `${author.name} 的品牌 Logo 与素材下载`,
+    template: 'splash',
+    pagefind: false,
+  }}
+  hasSidebar={false}
+>
+  <div class="card-page brand-page not-content">
+    <div class="brand-preview" aria-label={`${author.name} 品牌 Logo`}>
+      <div class="brand-preview-main">
+        <img
+          class="brand-preview-mark"
+          src="/img/logo.svg"
+          alt={`${author.name} Logo`}
+          width="104"
+          height="104"
+          loading="eager"
+        />
+        <div>
+          <p class="brand-preview-name">{author.name}</p>
+          <p class="brand-preview-meta">{author.site} · {author.title}</p>
+        </div>
+      </div>
+      <div class="brand-preview-sizes" aria-label="小尺寸预览">
+        <span class="brand-size">
+          <img src="/img/favicon-48x48.png" alt="" width="48" height="48" loading="lazy" />
+          48
+        </span>
+        <span class="brand-size">
+          <img src="/img/favicon-32x32.png" alt="" width="32" height="32" loading="lazy" />
+          32
+        </span>
+        <span class="brand-size">
+          <img src="/img/favicon-16x16.png" alt="" width="16" height="16" loading="lazy" />
+          16
+        </span>
+      </div>
+    </div>
+
+    <div class="card-page-actions">
+      <a class="card-page-button card-page-button-primary" href="/img/logo.svg" download>
+        下载 SVG
+      </a>
+      <a class="card-page-button" href="/img/icon-512.png" download>
+        下载 PNG
+      </a>
+      <button type="button" class="card-page-button" data-copy={logoUrl}>
+        复制 Logo 链接
+      </button>
+      <button type="button" class="card-page-button" data-copy={embedSnippet}>
+        复制嵌入代码
+      </button>
+    </div>
+
+    <p class="card-page-hint">
+      直接引用：
+      <a href={logoUrl} target="_blank" rel="noopener">{logoUrl}</a>
+    </p>
+
+    <ul class="brand-assets" aria-label="品牌素材列表">
+      {assets.map((asset) => (
+        <li>
+          <a class="brand-asset" href={asset.href} download>
+            <span class="brand-asset-name">{asset.name}</span>
+            <span class="brand-asset-meta">{asset.meta}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</StarlightPage>
+
+<script>
+  const flashLabel = (button: HTMLButtonElement, label: string) => {
+    const original = button.dataset.label ?? button.textContent ?? '';
+    button.dataset.label = original;
+    button.textContent = label;
+    window.setTimeout(() => {
+      button.textContent = original;
+    }, 1600);
+  };
+
+  document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((button) => {
+    button.addEventListener('click', async () => {
+      const text = button.dataset.copy;
+      if (!text) return;
+      try {
+        await navigator.clipboard.writeText(text);
+        flashLabel(button, '已复制');
+      } catch {
+        flashLabel(button, '复制失败');
+      }
+    });
+  });
+</script>
