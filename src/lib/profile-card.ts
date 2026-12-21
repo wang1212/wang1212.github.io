@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { author } from '../data/author';
+import { author, getProfileCopy, type ProfileLocale } from '../data/author';
 import { socialIcons } from './social-icons';
 
 export type ProfileCardTheme = 'light' | 'dark';
@@ -67,7 +67,10 @@ function escapeXml(value: string): string {
     .replaceAll("'", '&apos;');
 }
 
-export function renderProfileCardSvg(theme: ProfileCardTheme): string {
+export function renderProfileCardSvg(
+  theme: ProfileCardTheme,
+  locale: ProfileLocale = 'zh'
+): string {
   const c = palettes[theme];
   const avatar = getAvatarDataUri();
   const socialIconsMarkup = author.socials
@@ -78,9 +81,16 @@ export function renderProfileCardSvg(theme: ProfileCardTheme): string {
       return `<g transform="translate(${x} 152) scale(0.75)">${body}</g>`;
     })
     .join('');
-  const bio = `${author.title}，${author.bio}`;
+  const copy = getProfileCopy(locale);
+  const cardLabel = locale === 'en' ? `${author.name} profile card` : `${author.name} 名片`;
+  const bioLinesMarkup = copy.cardBioLines
+    .map(
+      (line, index) =>
+        `<text x="180" y="${202 + index * 24}" font-family="${FONT_STACK}" font-size="14" fill="${c.muted}">${escapeXml(line)}</text>`
+    )
+    .join('\n    ');
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${CARD_WIDTH}" height="${CARD_HEIGHT}" viewBox="0 0 ${CARD_WIDTH} ${CARD_HEIGHT}" role="img" aria-label="${escapeXml(`${author.name} ${author.handle} 名片`)}">
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${CARD_WIDTH}" height="${CARD_HEIGHT}" viewBox="0 0 ${CARD_WIDTH} ${CARD_HEIGHT}" role="img" aria-label="${escapeXml(`${author.name} ${author.handle} ${cardLabel}`)}">
   <title>${escapeXml(`${author.name} ${author.handle}`)}</title>
   <defs>
     <clipPath id="card-clip">
@@ -102,13 +112,15 @@ export function renderProfileCardSvg(theme: ProfileCardTheme): string {
     <rect width="${CARD_WIDTH}" height="${CARD_HEIGHT}" fill="url(#dot-grid)" />
     <rect width="${CARD_WIDTH}" height="${CARD_HEIGHT}" fill="url(#accent-glow)" />
     <text x="44" y="58" font-family="${FONT_STACK}" font-size="13" fill="${c.muted}"><tspan fill="${c.accent}">$</tspan> whoami</text>
-    <text x="676" y="58" text-anchor="end" font-family="${FONT_STACK}" font-size="13" fill="${c.accent}">${escapeXml(author.site)}</text>
+    <a href="${escapeXml(author.siteUrl)}" target="_blank" rel="noopener noreferrer">
+      <text x="676" y="58" text-anchor="end" font-family="${FONT_STACK}" font-size="13" fill="${c.accent}">${escapeXml(author.site)}</text>
+    </a>
     <image href="${avatar}" x="44" y="96" width="112" height="112" preserveAspectRatio="xMidYMid slice" clip-path="url(#avatar-clip)" />
     <circle cx="100" cy="152" r="56" fill="none" stroke="${c.avatarBorder}" />
     <text x="180" y="132" font-family="${FONT_STACK}" font-size="40" font-weight="700" fill="${c.text}" letter-spacing="-0.5">${escapeXml(author.name)}</text>
     <text x="180" y="166" font-family="${FONT_STACK}" font-size="15" fill="${c.accent}">${escapeXml(author.handle)}</text>
     ${socialIconsMarkup}
-    <text x="180" y="202" font-family="${FONT_STACK}" font-size="14" fill="${c.muted}">${escapeXml(bio)}</text>
+    ${bioLinesMarkup}
   </g>
   <rect x="0.5" y="0.5" width="${CARD_WIDTH - 1}" height="${CARD_HEIGHT - 1}" rx="16" fill="none" stroke="${c.border}" />
 </svg>`;

@@ -1,19 +1,31 @@
 ---
 import SocialIcon from './SocialIcon.astro';
-import { author } from '../data/author';
+import { author, getProfileCopy, type ProfileLocale } from '../data/author';
 
 interface Props {
   headingLevel?: 'h1' | 'h2';
+  locale?: ProfileLocale;
 }
 
-const { headingLevel = 'h1' } = Astro.props;
+const { headingLevel = 'h1', locale = 'zh' } = Astro.props;
 const Heading = headingLevel;
+const copy = getProfileCopy(locale);
 ---
 
-<article class="profile-card" aria-label={`${author.name} 的名片`}>
+<article
+  class="profile-card"
+  aria-label={locale === 'en' ? `${author.name} profile card` : `${author.name} 的名片`}
+>
   <div class="profile-card-top">
     <p class="profile-card-eyebrow"><span aria-hidden="true">$</span> whoami</p>
-    <span class="profile-card-site">{author.site}</span>
+    <a
+      class="profile-card-site"
+      href={author.siteUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      {author.site}
+    </a>
   </div>
   <div class="profile-card-main">
     <a
@@ -60,7 +72,7 @@ const Heading = headingLevel;
           }
         </span>
       </div>
-      <p class="profile-card-bio">{author.title}，{author.bio}</p>
+      <p class="profile-card-bio">{copy.cardBioLines.join(' ')}</p>
     </div>
   </div>
 </article>

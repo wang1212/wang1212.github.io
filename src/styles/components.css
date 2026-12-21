@@ -1401,6 +1401,12 @@ site-search button[data-close-modal] {
 .profile-card-site {
   font-size: 0.8rem;
   color: var(--sl-color-text-accent);
+  text-decoration: none;
+}
+
+.profile-card-site:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 .profile-card-main {
