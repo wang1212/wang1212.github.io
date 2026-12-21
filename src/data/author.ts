@@ -4,12 +4,21 @@ export interface AuthorSocial {
   icon: 'github' | 'x' | 'reddit' | 'xiaohongshu';
 }
 
+export type ProfileLocale = 'zh' | 'en';
+
+export interface ProfileCopy {
+  title: string;
+  bio: string;
+  cardBioLines: string[];
+}
+
 export const author = {
   name: '不如怀念',
   handle: '@wang1212',
   title: '全栈 Builder',
   bio: '探索 AI-native 工作流、独立开发与一人公司实践。',
   site: 'wang1212.dev',
+  siteUrl: 'https://wang1212.dev/',
   picture: '/img/authors/wang1212.jpg',
   url: 'https://github.com/wang1212',
   socials: [
@@ -22,4 +31,23 @@ export const author = {
       icon: 'xiaohongshu',
     },
   ] satisfies AuthorSocial[],
+  i18n: {
+    en: {
+      title: 'Full-stack Builder',
+      bio: 'Exploring AI-native workflows, indie development, and one-person business.',
+      cardBioLines: [
+        'Full-stack Builder · Exploring AI-native workflows,',
+        'indie development & one-person business.',
+      ],
+    },
+  } satisfies Record<Exclude<ProfileLocale, 'zh'>, ProfileCopy>,
 };
+
+export function getProfileCopy(locale: ProfileLocale = 'zh'): ProfileCopy {
+  if (locale === 'en') return author.i18n.en;
+  return {
+    title: author.title,
+    bio: author.bio,
+    cardBioLines: [`${author.title}，${author.bio}`],
+  };
+}
