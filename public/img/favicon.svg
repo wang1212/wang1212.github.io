@@ -1,12 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
-  <style>
-    .w { stroke: #4ac959; }
-    .dot { fill: #0d1117; }
-    @media (prefers-color-scheme: dark) {
-      .w { stroke: #7ee787; }
-      .dot { fill: #ffffff; }
-    }
-  </style>
-  <path class="w" d="M14 21 L23 44 L32 28 L41 44 L50 21" fill="none" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle class="dot" cx="50" cy="21" r="3.4"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><style>.w{stroke:#4ac959}.dot{fill:#0d1117}@media (prefers-color-scheme:dark){.w{stroke:#7ee787}.dot{fill:#fff}}</style><path fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="6.5" d="M14 21 L23 44 L32 28 L41 44 L50 21" class="w"/><circle cx="50" cy="21" r="3.4" class="dot"/></svg>
