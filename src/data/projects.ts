@@ -13,12 +13,12 @@ export const projects: Project[] = [
   {
     name: 'Awesome Favorites List',
     description: '收藏列表，整理开源项目、网站、书籍与软件。',
-    href: 'https://wang1212.github.io/awesome-favorites-list/',
+    href: 'https://wang1212.dev/awesome-favorites-list/',
   },
   {
     name: 'Apache ECharts APIs Guide',
     description: 'Apache ECharts API 速查文档。',
-    href: 'https://wang1212.github.io/echarts-api-docs/',
+    href: 'https://wang1212.dev/echarts-api-docs/',
   },
   {
     name: 'ReactiveZRender',
@@ -43,7 +43,7 @@ export const projects: Project[] = [
   {
     name: 'The Book of Ruby',
     description: 'Ruby 入门书中文翻译。',
-    href: 'https://wang1212.github.io/the-book-of-ruby/',
+    href: 'https://wang1212.dev/the-book-of-ruby/',
   },
   {
     name: 'V8 中文',
