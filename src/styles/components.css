@@ -1630,7 +1630,18 @@ site-search button[data-close-modal] {
   display: block;
   width: 6.5rem;
   height: 6.5rem;
-  border-radius: 1rem;
+}
+
+.brand-mark-light {
+  display: none;
+}
+
+html[data-theme='light'] .brand-mark-light {
+  display: block;
+}
+
+html[data-theme='light'] .brand-mark-dark {
+  display: none;
 }
 
 .brand-preview-name {

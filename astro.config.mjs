@@ -78,7 +78,8 @@ export default defineConfig({
       description: '全栈 Builder，探索 AI-native 工作流、独立开发与一人公司实践。',
       favicon: '/img/favicon.ico',
       logo: {
-        src: './src/assets/logo.svg',
+        light: './src/assets/logo-light.svg',
+        dark: './src/assets/logo-dark.svg',
         alt: '不如怀念',
       },
       defaultLocale: 'root',

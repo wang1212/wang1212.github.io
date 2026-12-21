@@ -14,7 +14,8 @@ const links = [
 <footer class="site-footer">
   <div class="inner">
     <div class="topRow">
-      <img class="brand-logo" src="/img/logo.svg" alt="" width="18" height="18" />
+      <img class="brand-logo brand-logo-light" src="/img/logo-light.svg" alt="" width="18" height="18" />
+      <img class="brand-logo brand-logo-dark" src="/img/logo-dark.svg" alt="" width="18" height="18" />
       <span class="site-name">不如怀念</span>
       <span class="sep" aria-hidden="true">·</span>
       <span class="copyright">© {year} Built with Astro &amp; Starlight</span>
@@ -75,7 +76,18 @@ const links = [
     display: block;
     width: 18px;
     height: 18px;
-    border-radius: 4px;
+  }
+
+  .brand-logo-light {
+    display: none;
+  }
+
+  :global(html[data-theme='light']) .brand-logo-light {
+    display: block;
+  }
+
+  :global(html[data-theme='light']) .brand-logo-dark {
+    display: none;
   }
 
   .site-name {

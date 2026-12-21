@@ -7,8 +7,10 @@ const logoUrl = `${siteUrl}/img/logo.svg`;
 const embedSnippet = `<img src="${logoUrl}" alt="${author.name}" width="64" height="64" />`;
 
 const assets = [
-  { href: '/img/logo.svg', name: 'logo.svg', meta: 'SVG 矢量' },
-  { href: '/img/favicon.svg', name: 'favicon.svg', meta: 'SVG 矢量' },
+  { href: '/img/logo.svg', name: 'logo.svg', meta: 'SVG 自适应' },
+  { href: '/img/logo-light.svg', name: 'logo-light.svg', meta: 'SVG 亮色' },
+  { href: '/img/logo-dark.svg', name: 'logo-dark.svg', meta: 'SVG 暗色' },
+  { href: '/img/favicon.svg', name: 'favicon.svg', meta: 'SVG 自适应' },
   { href: '/img/favicon.ico', name: 'favicon.ico', meta: 'ICO 16 / 32 / 48' },
   { href: '/img/favicon-16x16.png', name: 'favicon-16x16.png', meta: 'PNG 16×16' },
   { href: '/img/favicon-32x32.png', name: 'favicon-32x32.png', meta: 'PNG 32×32' },
@@ -33,8 +35,16 @@ const assets = [
     <div class="brand-preview" aria-label={`${author.name} 品牌 Logo`}>
       <div class="brand-preview-main">
         <img
-          class="brand-preview-mark"
-          src="/img/logo.svg"
+          class="brand-preview-mark brand-mark-light"
+          src="/img/logo-light.svg"
+          alt={`${author.name} Logo`}
+          width="104"
+          height="104"
+          loading="eager"
+        />
+        <img
+          class="brand-preview-mark brand-mark-dark"
+          src="/img/logo-dark.svg"
           alt={`${author.name} Logo`}
           width="104"
           height="104"
