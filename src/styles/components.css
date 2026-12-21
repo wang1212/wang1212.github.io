@@ -1632,15 +1632,15 @@ site-search button[data-close-modal] {
   height: 6.5rem;
 }
 
-.brand-mark-light {
+.brand-preview .brand-mark-light {
   display: none;
 }
 
-html[data-theme='light'] .brand-mark-light {
+html[data-theme='light'] .brand-preview .brand-mark-light {
   display: block;
 }
 
-html[data-theme='light'] .brand-mark-dark {
+html[data-theme='light'] .brand-preview .brand-mark-dark {
   display: none;
 }
 
@@ -1675,10 +1675,6 @@ html[data-theme='light'] .brand-mark-dark {
   gap: 0.35rem;
   font-size: 0.7rem;
   color: var(--sl-color-gray-3);
-}
-
-.brand-size img {
-  display: block;
 }
 
 .brand-assets {
