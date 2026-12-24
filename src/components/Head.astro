@@ -9,6 +9,15 @@ const defaultOgImage = new URL('/img/og-default.png', site).toString();
 const rss = new URL('/blog/rss.xml', site).toString();
 const route = Astro.locals.starlightRoute;
 const pathname = Astro.url.pathname;
+const isTagPage = /^\/blog\/tags(?:\/|$)/.test(pathname);
+const hreflangLinks =
+  pathname === '/whoami/' || pathname === '/whoami/en/'
+    ? [
+        { hreflang: 'zh-CN', href: `${origin}/whoami/` },
+        { hreflang: 'en', href: `${origin}/whoami/en/` },
+        { hreflang: 'x-default', href: `${origin}/whoami/` },
+      ]
+    : [];
 const canonical = new URL(pathname, site).toString();
 const isHome = pathname === '/';
 const isPost = isBlogPost(route);
@@ -111,6 +120,12 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
 ---
 
 <DefaultHead />
+{isTagPage && <meta name="robots" content="noindex, follow" />}
+{
+  hreflangLinks.map((link) => (
+    <link rel="alternate" hreflang={link.hreflang} href={link.href} />
+  ))
+}
 <link rel="icon" href="/img/favicon.svg?v=3" type="image/svg+xml" />
 <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32x32.png?v=3" />
 <link rel="icon" type="image/png" sizes="16x16" href="/img/favicon-16x16.png?v=3" />

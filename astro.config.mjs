@@ -2,9 +2,63 @@ import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import starlightImageZoom from 'starlight-image-zoom';
 import starlightLlmsTxt from 'starlight-llms-txt';
+import { readdirSync, readFileSync } from 'node:fs';
 import { readFile, writeFile } from 'node:fs/promises';
 import sitemap from '@astrojs/sitemap';
 import mermaid from 'astro-mermaid';
+
+const blogContentDir = new URL('./src/content/docs/blog/', import.meta.url);
+
+function toBlogPath(relativePath) {
+  const parts = relativePath.replace(/\\/g, '/').replace(/\.(md|mdx)$/, '').split('/');
+  if (parts.at(-1) === 'index') {
+    parts.pop();
+  } else {
+    const match = parts.at(-1).match(/^\d{4}-\d{2}-\d{2}-(.+)$/);
+    if (match) parts[parts.length - 1] = match[1];
+  }
+  return `/blog/${parts.join('/')}/`;
+}
+
+function readFrontmatterValue(frontmatter, key) {
+  const match = frontmatter.match(new RegExp(`^${key}:\\s*(.+)$`, 'm'));
+  if (!match) return undefined;
+  return match[1].trim().replace(/^['"]|['"]$/g, '') || undefined;
+}
+
+function parseLastmod(value) {
+  if (!value) return undefined;
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? undefined : date;
+}
+
+function collectLastmods() {
+  const lastmods = new Map();
+  for (const relativePath of readdirSync(blogContentDir, { recursive: true })) {
+    if (typeof relativePath !== 'string' || !/\.(md|mdx)$/.test(relativePath)) continue;
+    const source = readFileSync(new URL(relativePath.replace(/\\/g, '/'), blogContentDir), 'utf8');
+    const frontmatter = source.match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1];
+    if (!frontmatter) continue;
+    const lastmod = parseLastmod(
+      readFrontmatterValue(frontmatter, 'update') ?? readFrontmatterValue(frontmatter, 'date')
+    );
+    if (lastmod) lastmods.set(toBlogPath(relativePath), lastmod);
+  }
+  const latestPostLastmod = [...lastmods.values()].sort((a, b) => b - a)[0];
+  if (latestPostLastmod) {
+    lastmods.set('/', latestPostLastmod);
+    lastmods.set('/archive/', latestPostLastmod);
+  }
+  return lastmods;
+}
+
+const lastmodByPath = collectLastmods();
+const excludedSitemapPaths = [
+  /^\/record\/?$/,
+  /^\/blog\/?$/,
+  /^\/blog\/tags(?:\/|$)/,
+  /^\/404\/?$/,
+];
 
 const sitemapAlias = {
   name: 'sitemap-alias',
@@ -133,10 +187,15 @@ export default defineConfig({
       ],
     }),
     sitemap({
-      filter: (page) =>
-        !/\/record\/?$/.test(page) &&
-        !/\/blog\/?$/.test(page) &&
-        !/\/blog\/tags\/.+\/page\/\d+\/?$/.test(page),
+      filter: (page) => {
+        const { pathname } = new URL(page);
+        return !excludedSitemapPaths.some((pattern) => pattern.test(pathname));
+      },
+      serialize: (item) => {
+        const pathname = decodeURIComponent(new URL(item.url).pathname);
+        const lastmod = lastmodByPath.get(pathname);
+        return lastmod ? { ...item, lastmod } : item;
+      },
     }),
     sitemapAlias,
   ],
