@@ -54,11 +54,6 @@ const about = isEn
       ],
       focusTitle: 'Focus',
       focus: ['AI Agent Engineering', 'Web Frontend', 'Data Visualization', 'Indie Development', 'Product Design'],
-      siteTitle: 'About this site',
-      siteParagraphs: [
-        'This site collects practice notes, source-code analyses, weekly reviews, and tool tips. Most posts are written in Chinese.',
-        'Subscribe via RSS for updates. Unless otherwise noted, content is licensed under CC BY-SA 4.0.',
-      ],
       contactTitle: 'Contact',
     }
   : {
@@ -69,11 +64,6 @@ const about = isEn
       ],
       focusTitle: '关注方向',
       focus: ['AI Agent 工程', 'Web 前端', '数据可视化', '独立开发', '产品设计'],
-      siteTitle: '关于本站',
-      siteParagraphs: [
-        '这里主要记录 AI Agent 工程、Web 前端、数据可视化、工具实践与每周回顾。内容以中文为主，持续更新。',
-        '可以通过 RSS 订阅更新；除特别说明外，本站内容采用 CC BY-SA 4.0 许可协议。',
-      ],
       contactTitle: '联系',
     };
 ---
@@ -130,10 +120,6 @@ const about = isEn
         <div class="about-focus">
           {about.focus.map((item) => <span>{item}</span>)}
         </div>
-      </section>
-      <section class="about-section">
-        <h2>{about.siteTitle}</h2>
-        {about.siteParagraphs.map((paragraph) => <p>{paragraph}</p>)}
       </section>
       <section class="about-section">
         <h2>{about.contactTitle}</h2>
