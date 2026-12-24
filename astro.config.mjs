@@ -180,7 +180,7 @@ export default defineConfig({
           optionalLinks: [
             { label: '首页', url: 'https://wang1212.dev/', description: '个人名片、在做产品、项目与最新文章' },
             { label: '归档', url: 'https://wang1212.dev/archive/', description: '全部文章索引，支持标签筛选与搜索' },
-            { label: '名片', url: 'https://wang1212.dev/whoami/', description: '个人名片页，支持下载 PNG 与获取嵌入代码' },
+            { label: '关于我', url: 'https://wang1212.dev/whoami/', description: '作者介绍、关注方向、联系方式与个人名片' },
             { label: '品牌', url: 'https://wang1212.dev/brand/', description: '品牌 Logo、favicon 与素材下载' },
           ],
         }),

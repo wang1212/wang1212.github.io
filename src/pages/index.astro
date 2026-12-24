@@ -5,12 +5,25 @@ import PostList from '../components/PostList.astro';
 import ProfileCard from '../components/ProfileCard.astro';
 import { products } from '../data/products';
 import { projects } from '../data/projects';
-import { getPosts } from '../lib/posts';
+import { featuredPostSlugs } from '../data/featured';
+import { formatDate, getPosts, getTagCounts, type BlogPost } from '../lib/posts';
 
 const posts = await getPosts();
 const latestPosts = [...posts]
   .sort((a, b) => b.update.getTime() - a.update.getTime())
   .slice(0, 8);
+const latestUpdate = posts.reduce(
+  (latest, post) => (post.update.getTime() > latest.getTime() ? post.update : latest),
+  new Date(0)
+);
+const featuredPosts = featuredPostSlugs
+  .map((slug) => posts.find((post) => post.slug === slug))
+  .filter((post): post is BlogPost => post !== undefined);
+const tagCounts = getTagCounts(posts);
+const topicTags = ['AI', 'Agent', 'Web 前端', '数据可视化', '每周回顾', '工具'];
+const topics = topicTags
+  .map((tag) => ({ tag, count: tagCounts.find(([name]) => name === tag)?.[1] ?? 0 }))
+  .filter((topic) => topic.count > 0);
 ---
 
 <StarlightPage
@@ -25,11 +38,23 @@ const latestPosts = [...posts]
   <div class="home-page not-content">
     <section class="home-hero">
       <ProfileCard />
+      <p class="home-intro">
+        这里记录我在 AI Agent 工程、Web 前端、数据可视化与独立开发方向的实践和思考，也会整理每周回顾、源码解析和工具笔记。
+      </p>
       <div class="home-actions">
         <a class="home-action home-action-primary" href="/archive/">
           浏览文章 <ArrowIcon />
         </a>
         <a class="home-action" href="/timeline/">历程</a>
+      </div>
+      <div class="home-hero-meta">
+        <span>{posts.length} 篇文章</span>
+        <span aria-hidden="true">·</span>
+        <span>最近更新 {formatDate(latestUpdate)}</span>
+        <span aria-hidden="true">·</span>
+        <a href="/blog/rss.xml">RSS 订阅</a>
+        <span aria-hidden="true">·</span>
+        <a href="/whoami/">关于我</a>
       </div>
     </section>
     <section class="home-products" aria-labelledby="home-products-title">
@@ -87,6 +112,26 @@ const latestPosts = [...posts]
         ))}
       </ul>
     </section>
+    {featuredPosts.length > 0 && (
+      <section class="home-featured" aria-labelledby="home-featured-title">
+        <div class="home-section-head">
+          <h2 id="home-featured-title">精选文章</h2>
+          <span class="home-section-note">featured</span>
+        </div>
+        <div class="featured-grid">
+          {featuredPosts.map((post) => (
+            <a class="featured-item" href={post.url}>
+              <span class="featured-meta">
+                <span>{formatDate(post.update)}</span>
+                {post.tags.length > 0 && <span>{post.tags.slice(0, 2).join(' / ')}</span>}
+              </span>
+              <span class="featured-title">{post.title}</span>
+              <span class="featured-desc">{post.description}</span>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
     <section class="home-latest" aria-labelledby="home-latest-title">
       <div class="home-section-head">
         <h2 id="home-latest-title">最新文章</h2>
@@ -95,6 +140,17 @@ const latestPosts = [...posts]
           <a href="/archive/">全部文章 <ArrowIcon /></a>
         </div>
       </div>
+      {topics.length > 0 && (
+        <nav class="home-topics" aria-label="文章主题">
+          <span class="home-topics-label">主题</span>
+          {topics.map((topic) => (
+            <a href={`/archive/?tag=${encodeURIComponent(topic.tag)}`}>
+              {topic.tag}
+              <span class="home-topic-count">{topic.count}</span>
+            </a>
+          ))}
+        </nav>
+      )}
       <PostList posts={latestPosts} />
     </section>
   </div>

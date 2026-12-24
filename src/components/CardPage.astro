@@ -18,8 +18,8 @@ const embedSnippet = `<picture>
 </picture>`;
 const labels = isEn
   ? {
-      title: 'Profile Card',
-      description: `${author.name} ${author.handle} profile card`,
+      title: 'About',
+      description: `About ${author.name} (${author.handle})`,
       download: 'Download PNG',
       copyEmbed: 'Copy embed code',
       imageUrls: 'Image URLs:',
@@ -32,8 +32,8 @@ const labels = isEn
       copyFailed: 'Copy failed',
     }
   : {
-      title: '名片',
-      description: `${author.name} ${author.handle} 的个人名片`,
+      title: '关于我',
+      description: `${author.name}（${author.handle}）的个人介绍、关注方向与联系方式`,
       download: '下载 PNG',
       copyEmbed: '复制嵌入代码',
       imageUrls: '图片地址：',
@@ -44,6 +44,37 @@ const labels = isEn
       downloadFailed: '下载失败',
       copied: '已复制',
       copyFailed: '复制失败',
+    };
+const about = isEn
+  ? {
+      title: 'About',
+      paragraphs: [
+        `I'm ${author.name} (${author.handle}), a full-stack builder working on products such as AntV and WeaveFox and maintaining open-source projects.`,
+        'I write about AI agent engineering, web frontend, data visualization, indie development, and the tools I use.',
+      ],
+      focusTitle: 'Focus',
+      focus: ['AI Agent Engineering', 'Web Frontend', 'Data Visualization', 'Indie Development'],
+      siteTitle: 'About this site',
+      siteParagraphs: [
+        'This site collects practice notes, source-code analyses, weekly reviews, and tool tips. Most posts are written in Chinese.',
+        'Subscribe via RSS for updates. Unless otherwise noted, content is licensed under CC BY-SA 4.0.',
+      ],
+      contactTitle: 'Contact',
+    }
+  : {
+      title: '关于我',
+      paragraphs: [
+        `我是${author.name}（${author.handle}），一名全栈 Builder。日常参与 AntV、WeaveFox 等产品，也在维护一些开源项目。`,
+        '关注 AI Agent 工程、Web 前端、数据可视化与独立开发，把实践中的踩坑、源码解析和工具用法整理成文章。',
+      ],
+      focusTitle: '关注方向',
+      focus: ['AI Agent 工程', 'Web 前端', '数据可视化', '独立开发'],
+      siteTitle: '关于本站',
+      siteParagraphs: [
+        '这里主要记录 AI Agent 工程、Web 前端、数据可视化、工具实践与每周回顾。内容以中文为主，持续更新。',
+        '可以通过 RSS 订阅更新；除特别说明外，本站内容采用 CC BY-SA 4.0 许可协议。',
+      ],
+      contactTitle: '联系',
     };
 ---
 
@@ -89,6 +120,34 @@ const labels = isEn
       <span aria-hidden="true">·</span>
       <a href={labels.languageHref}>{labels.language}</a>
     </p>
+    <div class="about-sections">
+      <section class="about-section">
+        <h2>{about.title}</h2>
+        {about.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+      </section>
+      <section class="about-section">
+        <h2>{about.focusTitle}</h2>
+        <div class="about-focus">
+          {about.focus.map((item) => <span>{item}</span>)}
+        </div>
+      </section>
+      <section class="about-section">
+        <h2>{about.siteTitle}</h2>
+        {about.siteParagraphs.map((paragraph) => <p>{paragraph}</p>)}
+      </section>
+      <section class="about-section">
+        <h2>{about.contactTitle}</h2>
+        <div class="about-links">
+          <a href="mailto:mrwang1212@126.com">Email</a>
+          {author.socials.map((social) => (
+            <a href={social.href} target="_blank" rel="noopener noreferrer">
+              {social.label}
+            </a>
+          ))}
+          <a href="/blog/rss.xml">RSS</a>
+        </div>
+      </section>
+    </div>
   </div>
 </StarlightPage>
 

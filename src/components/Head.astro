@@ -10,14 +10,14 @@ const rss = new URL('/blog/rss.xml', site).toString();
 const route = Astro.locals.starlightRoute;
 const pathname = Astro.url.pathname;
 const isTagPage = /^\/blog\/tags(?:\/|$)/.test(pathname);
-const hreflangLinks =
-  pathname === '/whoami/' || pathname === '/whoami/en/'
-    ? [
-        { hreflang: 'zh-CN', href: `${origin}/whoami/` },
-        { hreflang: 'en', href: `${origin}/whoami/en/` },
-        { hreflang: 'x-default', href: `${origin}/whoami/` },
-      ]
-    : [];
+const isProfilePage = pathname === '/whoami/' || pathname === '/whoami/en/';
+const hreflangLinks = isProfilePage
+  ? [
+      { hreflang: 'zh-CN', href: `${origin}/whoami/` },
+      { hreflang: 'en', href: `${origin}/whoami/en/` },
+      { hreflang: 'x-default', href: `${origin}/whoami/` },
+    ]
+  : [];
 const canonical = new URL(pathname, site).toString();
 const isHome = pathname === '/';
 const isPost = isBlogPost(route);
@@ -47,6 +47,7 @@ if (!isPost) {
 
 const personId = `${origin}/#person`;
 const websiteId = `${origin}/#website`;
+const blogId = `${origin}/#blog`;
 const siteDescription = `${author.title}，${author.bio}`;
 const graph: Record<string, unknown>[] = [
   {
@@ -58,6 +59,7 @@ const graph: Record<string, unknown>[] = [
     image: new URL(author.picture, site).toString(),
     jobTitle: author.title,
     description: siteDescription,
+    knowsAbout: ['AI Agent 工程', 'Web 前端', '数据可视化', '独立开发'],
     sameAs: author.socials.map((social) => social.href),
   },
   {
@@ -68,8 +70,40 @@ const graph: Record<string, unknown>[] = [
     description: siteDescription,
     inLanguage: 'zh-CN',
     author: { '@id': personId },
+    publisher: { '@id': personId },
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: {
+        '@type': 'EntryPoint',
+        urlTemplate: `${origin}/archive/?search={search_term_string}`,
+      },
+      'query-input': 'required name=search_term_string',
+    },
+  },
+  {
+    '@type': 'Blog',
+    '@id': blogId,
+    name: `${author.name} 的博客`,
+    url: `${origin}/archive/`,
+    description: siteDescription,
+    inLanguage: 'zh-CN',
+    author: { '@id': personId },
+    publisher: { '@id': personId },
+    isPartOf: { '@id': websiteId },
   },
 ];
+
+if (isProfilePage) {
+  graph.push({
+    '@type': 'ProfilePage',
+    '@id': `${canonical}#profile`,
+    url: canonical,
+    name: pathname === '/whoami/en/' ? 'About' : '关于我',
+    inLanguage: pathname === '/whoami/en/' ? 'en' : 'zh-CN',
+    isPartOf: { '@id': websiteId },
+    mainEntity: { '@id': personId },
+  });
+}
 
 let postMeta:
   | { published: string; modified: string; title: string; description?: string }
@@ -95,6 +129,12 @@ if (isPost) {
       title,
       description,
     };
+    const body = route.entry.body ?? '';
+    const segmenter = new Intl.Segmenter('zh', { granularity: 'word' });
+    let wordCount = 0;
+    for (const segment of segmenter.segment(body)) {
+      if (segment.isWordLike) wordCount += 1;
+    }
     graph.push({
       '@type': 'BlogPosting',
       '@id': `${canonical}#article`,
@@ -107,8 +147,20 @@ if (isPost) {
       image: ogImage,
       inLanguage: 'zh-CN',
       keywords: data.tags?.join(', '),
+      articleSection: data.tags?.[0] ?? '博客',
+      ...(wordCount > 0 ? { wordCount } : {}),
+      isPartOf: { '@id': blogId },
       author: { '@id': personId },
       publisher: { '@id': personId },
+    });
+    graph.push({
+      '@type': 'BreadcrumbList',
+      '@id': `${canonical}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: '首页', item: `${origin}/` },
+        { '@type': 'ListItem', position: 2, name: '归档', item: `${origin}/archive/` },
+        { '@type': 'ListItem', position: 3, name: title, item: canonical },
+      ],
     });
   }
 }

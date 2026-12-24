@@ -41,6 +41,27 @@ const descriptions = [
   '我们走过的每一步不一定是完美的，但每一步都有值得深思的意义。',
   '做生活的导演，不成；次之，做演员；再次之，做观众。',
 ];
+const siteOrigin = Astro.site?.origin ?? 'https://wang1212.dev';
+const collectionLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  '@id': `${siteOrigin}/archive/#page`,
+  url: `${siteOrigin}/archive/`,
+  name: '岁月留痕',
+  description: '文章归档与统计',
+  inLanguage: 'zh-CN',
+  isPartOf: { '@id': `${siteOrigin}/#website` },
+  mainEntity: {
+    '@type': 'ItemList',
+    numberOfItems: serialized.length,
+    itemListElement: serialized.map((post, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      url: `${siteOrigin}${post.url}`,
+      name: post.title,
+    })),
+  },
+}).replaceAll('<', '\\u003c');
 ---
 
 <StarlightPage
@@ -153,6 +174,7 @@ const descriptions = [
     </section>
   </div>
 
+  <script type="application/ld+json" set:html={collectionLd} />
   <script type="application/json" id="archive-data" set:html={JSON.stringify(serialized)} />
   <script type="application/json" id="archive-descriptions" set:html={JSON.stringify(descriptions)} />
 </StarlightPage>

@@ -1,6 +1,6 @@
 ---
 import ArrowIcon from './ArrowIcon.astro';
-import { getPosts, tagSlug } from '../lib/posts';
+import { formatDate, getPosts, tagSlug } from '../lib/posts';
 
 const { entry } = Astro.locals.starlightRoute;
 const tags = ((entry.data as { tags?: string[] }).tags ?? []).map(String);
@@ -8,6 +8,22 @@ const posts = await getPosts();
 const index = posts.findIndex((post) => post.id === entry.id);
 const prev = index > 0 ? posts[index - 1] : undefined;
 const next = index >= 0 && index < posts.length - 1 ? posts[index + 1] : undefined;
+const related =
+  tags.length > 0
+    ? posts
+        .filter((post) => post.id !== entry.id)
+        .map((post) => ({
+          post,
+          shared: post.tags.filter((tag) => tags.includes(tag)).length,
+        }))
+        .filter((item) => item.shared > 0)
+        .sort(
+          (a, b) =>
+            b.shared - a.shared || b.post.update.getTime() - a.post.update.getTime()
+        )
+        .slice(0, 3)
+        .map((item) => item.post)
+    : [];
 ---
 
 <footer class="article-footer not-content">
@@ -39,6 +55,23 @@ const next = index >= 0 && index < posts.length - 1 ? posts[index + 1] : undefin
           ))}
         </ul>
       </div>
+    )
+  }
+  {
+    related.length > 0 && (
+      <section class="article-related" aria-labelledby="article-related-title">
+        <h2 id="article-related-title" class="article-related-title">
+          相关文章
+        </h2>
+        <ul class="article-related-list">
+          {related.map((post) => (
+            <li>
+              <a href={post.url}>{post.title}</a>
+              <span>{formatDate(post.update)}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
     )
   }
   {

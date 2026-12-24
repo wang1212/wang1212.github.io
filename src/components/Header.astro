@@ -15,6 +15,7 @@ const isCurrent = (href: string) => pathname === href;
   <nav class="site-nav" aria-label="主导航">
     <a href="/archive/" aria-current={isCurrent('/archive/') ? 'page' : undefined}>归档</a>
     <a href="/timeline/" aria-current={isCurrent('/timeline/') ? 'page' : undefined}>历程</a>
+    <a href="/whoami/" aria-current={isCurrent('/whoami/') ? 'page' : undefined}>关于</a>
   </nav>
   <div class="header-right">
     <ThemeSelect />
@@ -64,6 +65,7 @@ const isCurrent = (href: string) => pathname === href;
   <nav class="mobile-nav-links" aria-label="主导航">
     <a href="/archive/" aria-current={isCurrent('/archive/') ? 'page' : undefined}>归档</a>
     <a href="/timeline/" aria-current={isCurrent('/timeline/') ? 'page' : undefined}>历程</a>
+    <a href="/whoami/" aria-current={isCurrent('/whoami/') ? 'page' : undefined}>关于</a>
   </nav>
 </dialog>
 
