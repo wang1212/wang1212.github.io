@@ -1403,14 +1403,6 @@ site-search button[data-close-modal] {
   margin-top: 1.25rem;
 }
 
-.home-intro {
-  max-width: 45rem;
-  margin: 1.25rem 0 0;
-  font-size: 0.95rem;
-  line-height: 1.8;
-  color: var(--sl-color-gray-2);
-}
-
 /* ========== 名片 ========== */
 
 .profile-card {
