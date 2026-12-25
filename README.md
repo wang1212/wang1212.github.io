@@ -1,4 +1,4 @@
-# My Blog - 不如怀念
+# [不如怀念 - wang1212.dev](https://wang1212.dev/)
 
 <p>
     <img src="https://badgen.net/github/license/wang1212/wang1212.github.io" alt="LICENSE" />
