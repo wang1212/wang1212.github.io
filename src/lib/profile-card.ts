@@ -82,7 +82,7 @@ export function renderProfileCardSvg(
     })
     .join('');
   const copy = getProfileCopy(locale);
-  const cardLabel = locale === 'en' ? `${author.name} profile card` : `${author.name} 名片`;
+  const cardLabel = `${author.name} ${author.handle} — ${copy.cardBioLines.join(' ')}`;
   const bioLinesMarkup = copy.cardBioLines
     .map(
       (line, index) =>
@@ -90,8 +90,8 @@ export function renderProfileCardSvg(
     )
     .join('\n    ');
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${CARD_WIDTH}" height="${CARD_HEIGHT}" viewBox="0 0 ${CARD_WIDTH} ${CARD_HEIGHT}" role="img" aria-label="${escapeXml(`${author.name} ${author.handle} ${cardLabel}`)}">
-  <title>${escapeXml(`${author.name} ${author.handle}`)}</title>
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${CARD_WIDTH}" height="${CARD_HEIGHT}" viewBox="0 0 ${CARD_WIDTH} ${CARD_HEIGHT}" role="img" aria-label="${escapeXml(cardLabel)}">
+  <title>${escapeXml(cardLabel)}</title>
   <defs>
     <clipPath id="card-clip">
       <rect x="0.5" y="0.5" width="${CARD_WIDTH - 1}" height="${CARD_HEIGHT - 1}" rx="16" />

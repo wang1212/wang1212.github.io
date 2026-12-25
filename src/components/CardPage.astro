@@ -1,7 +1,7 @@
 ---
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import ProfileCard from './ProfileCard.astro';
-import { author, type ProfileLocale } from '../data/author';
+import { author, getProfileCopy, type ProfileLocale } from '../data/author';
 
 interface Props {
   locale?: ProfileLocale;
@@ -14,7 +14,7 @@ const svgPathBase = isEn ? '/whoami/en' : '/whoami';
 const svgUrlBase = `${siteUrl}${svgPathBase}`;
 const embedSnippet = `<picture>
   <source media="(prefers-color-scheme: dark)" srcset="${svgUrlBase}/dark.svg">
-  <img alt="${author.name} ${author.handle}" src="${svgUrlBase}/light.svg">
+  <img alt="${author.name} ${author.handle} — ${getProfileCopy('zh').cardBioLines.join('')} ${getProfileCopy('en').cardBioLines.join(' ')}" src="${svgUrlBase}/light.svg">
 </picture>`;
 const labels = isEn
   ? {
