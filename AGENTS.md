@@ -1,6 +1,39 @@
 # AGENTS.md
 
-This is a personal blog project built with Astro + Starlight, named "不如怀念".
+## Project Overview
+
+"不如怀念" (https://wang1212.dev) is a personal site built with Astro + Starlight, covering the blog, mini tools, and tech commentary. Project sites are also deployed under subpaths of the same domain.
+
+## Tech Stack
+
+- Astro + Starlight
+- Pagefind
+- starlight-llms-txt
+- astro-mermaid
+- starlight-image-zoom
+- @astrojs/rss
+- @astrojs/sitemap
+
+## Local Development
+
+Use Node 24, matching CI (package.json requires `>=22.23.4`).
+
+```bash
+npm ci
+npm run dev
+npm run build
+npm run preview
+```
+
+## Project Structure
+
+- `src/content/docs/blog/`: blog posts
+- `src/pages/`: standalone pages and routes
+- `src/components/`: shared Astro components
+- `src/styles/`: global theme and component styles
+- `src/data/`: site data and curated lists
+- `src/lib/`: post, routing, and SEO helpers
+- `public/`: static assets, icons, and site files
 
 ## Blog Structure
 
@@ -30,6 +63,27 @@ Each blog post contains front matter with the following fields:
 
 **Important**: When updating blog post content, the `update` and `lastUpdated` fields must be updated to reflect the modification time.
 
+## SEO & Content Conventions
+
+- Meta descriptions should be one natural sentence describing the page; avoid keyword lists, brand repetition, article counts, or filler phrases.
+- Only canonical, indexable pages belong in `/sitemap.xml`; tag pages use `noindex, follow` and are excluded from the sitemap, as is `/record/`.
+- Sitemap `lastmod` uses post `update` / `date`; pages without a reliable date omit it.
+- Structured data: `Person` / `WebSite` / `Blog` globally, `BlogPosting` + `BreadcrumbList` on posts, `CollectionPage` + `ItemList` on archive, `ProfilePage` on `/whoami/`.
+- `/whoami/` and `/whoami/en/` use reciprocal `hreflang` with `x-default`.
+- Keep `/llms.txt` links updated when adding key pages.
+
+## Git Conventions
+
+Use [Conventional Commits](https://www.conventionalcommits.org/) and `npm run commit` (commitizen + commitlint). Commit messages are written in English.
+
+## Deployment
+
+Pushing to `master` triggers `.github/workflows/deploy.yml`, which builds the site and publishes `dist` to the `gh-pages` branch for GitHub Pages. Do not edit `gh-pages` directly.
+
+## License
+
+See `README.md`.
+
 ---
 
-*Last updated: 2026-12-20*
+*Last updated: 2026-12-26*
