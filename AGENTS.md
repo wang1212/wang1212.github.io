@@ -37,16 +37,10 @@ npm run preview
 
 ## Blog Structure
 
-Blog posts are located in the `src/content/docs/blog/` directory with the following categories:
-- `awesome/`: Featured technical articles
-- `business/`: Business-related content
-- `computer-technology/`: Technology articles
-- `finance-economics/`: Finance and economics content
-- `life/`: Life records and experiences
-- `tools/`: Tools and tutorials
-- `weekly/`: Weekly reviews
-
-Post URLs are generated from the file path under `src/content/docs/blog/`, with a leading `YYYY-MM-DD-` date prefix and trailing `index` removed (see `src/content.config.ts`).
+- New posts MUST be placed under `src/content/docs/blog/<category>/`.
+- Use existing category directories only.
+- Adding or renaming a category requires confirmation.
+- Keep the existing URL generation rules unchanged (see `src/content.config.ts`).
 
 ## Blog Post Front Matter
 
@@ -55,7 +49,7 @@ Each blog post contains front matter with the following fields:
 - `date`: The creation date in YYYY-MM-DD HH:mm:ss format
 - `update`: The last update date in YYYY-MM-DD HH:mm:ss format (must be updated when content changes)
 - `lastUpdated`: Same value as `update`; used by Starlight to display the last update time
-- `authors`: Author key defined in `astro.config.mjs`
+- `authors`: Author identifier, e.g. `wang1212`
 - `tags`: Array of tags for categorization
 - `description`: Brief description of the post
 - `excerpt`: Summary shown in blog lists (usually same as `description`)
@@ -63,26 +57,28 @@ Each blog post contains front matter with the following fields:
 
 **Important**: When updating blog post content, the `update` and `lastUpdated` fields must be updated to reflect the modification time.
 
-## SEO & Content Conventions
+## SEO & Content Rules
 
-- Meta descriptions should be one natural sentence describing the page; avoid keyword lists, brand repetition, article counts, or filler phrases.
-- Only canonical, indexable pages belong in `/sitemap.xml`; tag pages use `noindex, follow` and are excluded from the sitemap, as is `/record/`.
-- Sitemap `lastmod` uses post `update` / `date`; pages without a reliable date omit it.
-- Structured data: `Person` / `WebSite` / `Blog` globally, `BlogPosting` + `BreadcrumbList` on posts, `CollectionPage` + `ItemList` on archive, `ProfilePage` on `/whoami/`.
-- `/whoami/` and `/whoami/en/` use reciprocal `hreflang` with `x-default`.
-- Keep `/llms.txt` links updated when adding key pages.
+- Meta descriptions MUST be one natural sentence describing the page; do NOT use keyword lists, repeated site names, article counts, or filler phrases.
+- The homepage description MUST NOT be limited to a fixed topic list or future subpath contents.
+- Only canonical, indexable pages belong in `/sitemap.xml`; MUST exclude tag pages, `/record/`, redirects, 404, and pagination pages.
+- Tag pages MUST output `noindex, follow`; `/record/` MUST output `noindex`. Do NOT block these pages in `robots.txt`.
+- Sitemap `lastmod` MUST come from actual content dates (post `update` / `date`); omit it when no reliable date exists. NEVER use build time.
+- Keep structured data consistent: `Person` / `WebSite` / `Blog` globally, `BlogPosting` + `BreadcrumbList` on posts, `CollectionPage` + `ItemList` on archive, `ProfilePage` on `/whoami/` and `/whoami/en/`.
+- `/whoami/` and `/whoami/en/` MUST keep reciprocal `hreflang` links including `x-default`.
+- When adding key pages, update the `/llms.txt` links accordingly.
 
 ## Git Conventions
 
-Use [Conventional Commits](https://www.conventionalcommits.org/) and `npm run commit` (commitizen + commitlint). Commit messages are written in English.
+Use [Conventional Commits](https://www.conventionalcommits.org/) and `npm run commit` (commitizen + `cz-conventional-changelog`). Commit messages MUST be written in English.
 
 ## Deployment
 
-Pushing to `master` triggers `.github/workflows/deploy.yml`, which builds the site and publishes `dist` to the `gh-pages` branch for GitHub Pages. Do not edit `gh-pages` directly.
+Pushing to `master` triggers `.github/workflows/deploy.yml`, which builds the site and publishes `dist` to the `gh-pages` branch for GitHub Pages. NEVER edit `gh-pages` directly.
 
 ## License
 
-See `README.md`.
+Content is licensed under CC BY-SA 4.0; keep `README.md`, the site footer, and `LICENSE` consistent.
 
 ---
 

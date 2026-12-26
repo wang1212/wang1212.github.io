@@ -3,14 +3,15 @@
 <p>
     <img src="https://badgen.net/github/license/wang1212/wang1212.github.io" alt="LICENSE" />
     <img src="https://badgen.net/github/last-commit/wang1212/wang1212.github.io?label=last%20update" alt="LAST UPDATE" />
-    <img src="https://img.shields.io/badge/commitizen-friendly-brightgreen.svg" alt="Commitizen friendly">
 </p>
+
+个人站点：博客、小工具与技术观察。
 
 ## 构建工具
 
-我的博客中使用的开源工具。
+站点使用的开源工具。
 
-_Open source tools used in my blog._
+_Open source tools used on this site._
 
 - [Astro](https://astro.build/)
 - [Starlight](https://starlight.astro.build/)
@@ -28,6 +29,6 @@ _Open source tools used in my blog._
 
 [![Creative Commons License](https://i.creativecommons.org/l/by-sa/4.0/88x31.png)](https://creativecommons.org/licenses/by-sa/4.0/)
 
-这些文章根据 [Creative Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/) 获得许可。
+本站内容根据 [Creative Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/) 获得许可。
 
-_These articles are licensed under a [Creative Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/)._
+_Content on this site is licensed under a [Creative Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/)._
