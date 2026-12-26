@@ -6,10 +6,6 @@
     <img src="https://img.shields.io/badge/commitizen-friendly-brightgreen.svg" alt="Commitizen friendly">
 </p>
 
-分享与交流是我获得提升的最佳途径。
-
-<small>Sharing and communication are the best way for me to improve.<small>
-
 ## 构建工具
 
 我的博客中使用的开源工具。
