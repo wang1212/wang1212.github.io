@@ -291,17 +291,48 @@ a:hover {
   padding: 0.4rem 0.8rem;
 }
 
-.sl-markdown-content table th {
+/* Starlight 将表格设为 display:block 以支持横向滚动，但内部 thead/tbody
+   组成的匿名表格会按内容收缩，外层 width:100% 无法约束，故恢复 table 布局。 */
+.sl-markdown-content.sl-markdown-content table:not(:where(.not-content *)) {
+  display: table;
+  width: 100%;
+}
+
+/* 表头：透明底 + accent 粗底线，mono 弱化字色。 */
+.sl-markdown-content.sl-markdown-content table th {
   font-family: var(--sl-font-mono);
-  font-weight: 700;
-  font-size: 0.88em;
-  background-color: var(--sl-color-gray-6);
-  border-bottom: 1px solid var(--sl-color-hairline);
+  font-weight: 600;
+  font-size: 0.82em;
+  letter-spacing: 0.04em;
+  color: var(--sl-color-gray-3);
+  background-color: transparent;
+  border-bottom: 2px solid var(--sl-color-text-accent);
+}
+
+/* 单元格内边距，覆盖 Starlight 首尾列贴边样式。 */
+.sl-markdown-content.sl-markdown-content :is(th, td):not(:where(.not-content *)) {
+  padding: 0.65rem 0.9rem;
+}
+
+.sl-markdown-content.sl-markdown-content :is(th, td):first-child:not(:where(.not-content *)) {
+  padding-inline-start: 0.9rem;
+}
+
+.sl-markdown-content.sl-markdown-content :is(th, td):last-child:not(:where(.not-content *)) {
+  padding-inline-end: 0.9rem;
 }
 
 .sl-markdown-content table td {
   border-bottom: 1px solid var(--sl-color-hairline);
   font-size: 0.92em;
+}
+
+.sl-markdown-content.sl-markdown-content table :is(tbody, thead + tbody) tr {
+  transition: background-color 0.15s ease;
+}
+
+.sl-markdown-content.sl-markdown-content table tbody tr:hover {
+  background-color: var(--sl-color-gray-7);
 }
 
 .sl-markdown-content table tr:nth-child(2n) {

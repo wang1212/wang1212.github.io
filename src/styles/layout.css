@@ -7,7 +7,7 @@
   --layout-nav-height: 3rem;
   --layout-nav-gap: 0.5rem;
   --layout-nav-clearance: calc(var(--layout-nav-top) + var(--layout-nav-height) + var(--layout-nav-gap));
-  --layout-article-width: 50rem;
+  --layout-article-width: 58rem;
   --layout-article-pad-x: 1rem;
   --layout-article-gap: 1.5rem;
   --layout-toc-width: 15rem;
