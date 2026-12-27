@@ -12,7 +12,7 @@ const latestPosts = [...posts]
   .sort((a, b) => b.update.getTime() - a.update.getTime())
   .slice(0, 8);
 const tagCounts = getTagCounts(posts);
-const topicTags = ['AI', 'Agent', 'Web 前端', '数据可视化', '每周回顾', '工具'];
+const topicTags = ['AI', 'Agent', 'Web 前端', '数据可视化', '工具', '实践案例', '源码解析'];
 const topics = topicTags
   .map((tag) => ({ tag, count: tagCounts.find(([name]) => name === tag)?.[1] ?? 0 }))
   .filter((topic) => topic.count > 0);
